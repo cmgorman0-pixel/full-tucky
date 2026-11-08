@@ -135,3 +135,8 @@ a:hover {
   text-transform: uppercase;
   color: oklch(97% .01 85 / .9);
 }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

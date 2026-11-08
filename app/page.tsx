@@ -4,14 +4,49 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import HeroVideo from "@/components/HeroVideo";
 import ProductCard from "@/components/ProductCard";
-import { getCatalog } from "@/lib/catalog";
+import EmailSignup from "@/components/EmailSignup";
+import { getCatalog, categoriesFrom } from "@/lib/catalog";
+import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
+import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
+import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
 
 // Pick up new products added in Stripe without a redeploy.
 export const revalidate = 60;
 
+// Every claim here mirrors a setting in lib/commerce.ts — keep them in step.
+const VALUES = [
+  { Icon: Truck, title: "Free Shipping", body: "On every order, no minimum." },
+  { Icon: RefreshCw, title: "Free Exchanges", body: `Wrong size? Swap it within ${RETURN_WINDOW_DAYS} days.` },
+  { Icon: MapPin, title: "Kentucky Born", body: `Designed in ${SITE_LOCATION}.` },
+  { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Stripe." },
+];
+
+// Real shoot photography only — never stock images of people in the product.
+const COMMUNITY = [
+  { src: "/images/lifestyle/hat-back.jpg", alt: "Full'Tucky trucker hat, seen from behind" },
+  { src: "/images/dispatch/campfire.jpg", alt: "Backyard fire on a Kentucky evening" },
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full'Tucky crew on a Louisville street" },
+  { src: "/images/dispatch/backroad.jpg", alt: "A Kentucky back road" },
+  { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
+  { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
+];
+
 export default async function Home() {
   const { items } = await getCatalog();
   const featured = items.slice(0, 4);
+
+  // One tile per category (photo from its first item), plus a "shop all" tile.
+  const tiles = [
+    ...categoriesFrom(items)
+      .map((c) => ({
+        label: c,
+        href: `/shop?category=${encodeURIComponent(c)}`,
+        image: items.find((i) => i.category === c && i.image)?.image,
+      }))
+      .filter((t): t is { label: string; href: string; image: string } => !!t.image)
+      .slice(0, 2),
+    { label: "Shop All", href: "/shop", image: "/images/lifestyle/downtown-group.jpg" },
+  ];
 
   return (
     <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
@@ -52,6 +87,55 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* VALUES STRIP */}
+      <section className="border-b border-[var(--line)]">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
+          {VALUES.map(({ Icon, title, body }) => (
+            <li key={title} className="flex items-start gap-4 px-6 md:px-10 py-8 bg-[var(--cream-2)]">
+              <Icon className="shrink-0 mt-0.5 text-[var(--amber-dark)]" size={22} strokeWidth={1.6} />
+              <div>
+                <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--espresso)]">
+                  {title}
+                </div>
+                <div className="text-[13.5px] text-[var(--espresso-2)] mt-1 leading-snug">{body}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* SHOP BY CATEGORY */}
+      {tiles.length > 1 && (
+        <section className="px-8 md:px-14 pt-24">
+          <div className="eyebrow">Shop By Category</div>
+          <h2 className="text-[42px] mt-2 leading-none mb-12">Find Your Fit</h2>
+          <div className="grid sm:grid-cols-3 gap-4 md:gap-6">
+            {tiles.map((t) => (
+              <Link
+                key={t.label}
+                href={t.href}
+                className="group relative block aspect-[16/10] sm:aspect-[4/5] overflow-hidden bg-[var(--espresso)]"
+              >
+                <Image
+                  src={t.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(20,14,10,.75)] via-[rgba(20,14,10,.1)] to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex items-end justify-between">
+                  <span className="font-display text-[34px] leading-none text-[var(--cream)]">{t.label}</span>
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[var(--cream)] border-b border-[var(--amber)] pb-1 group-hover:text-[var(--amber)]">
+                    Shop
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FEATURED */}
       <section className="px-8 md:px-14 pt-24 pb-28">
@@ -138,6 +222,39 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* COMMUNITY GRID */}
+      <section className="px-8 md:px-14 pt-24 pb-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <div className="eyebrow">Out In The Wild</div>
+            <h2 className="text-[42px] mt-2 leading-none">Live Full. Wear It Proud.</h2>
+          </div>
+          {INSTAGRAM_URL && (
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
+            >
+              Follow along on Instagram
+            </a>
+          )}
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
+          {COMMUNITY.map((c) => (
+            <div key={c.src} className="group relative aspect-square overflow-hidden bg-[var(--cream-2)]">
+              <Image
+                src={c.src}
+                alt={c.alt}
+                fill
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* DISPATCH TEASER */}
       <section className="px-8 md:px-14 py-20 border-b border-[var(--line)]">
         <div className="max-w-3xl">
@@ -155,16 +272,30 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CONTACT TEASER */}
-      <section className="px-8 md:px-14 py-24 text-center">
-        <div className="eyebrow">Get In Touch</div>
-        <h2 className="text-[36px] mt-2.5">We&apos;d Love To Hear From You</h2>
-        <p className="text-[var(--espresso-2)] mt-3.5 max-w-md mx-auto leading-relaxed">
-          Questions about an order, wholesale, or just want to talk Kentucky &mdash; reach out.
-        </p>
-        <Link href="/contact" className="btn mt-7 inline-flex">
-          Go to Contact
-        </Link>
+      {/* EMAIL SIGNUP */}
+      <section className="bg-[var(--espresso)] px-8 md:px-14 py-20 md:py-24 border-b border-[oklch(35%_.03_50)]">
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div className="eyebrow text-[var(--amber)]">Join The Family</div>
+            <h2 className="text-[40px] md:text-[48px] mt-2.5 leading-[0.95] text-[var(--cream)]">
+              First Look At Every Drop.
+            </h2>
+            <p className="text-[15.5px] leading-relaxed text-[var(--cream-2)] mt-4 max-w-md">
+              New releases, restocks, and stories from the Bluegrass Dispatch &mdash; straight to
+              your inbox. No spam, just Kentucky.
+            </p>
+          </div>
+          <div className="md:justify-self-end w-full md:max-w-md">
+            <EmailSignup />
+            <p className="mt-5 text-[13px] text-[oklch(93%_.02_80_/_.7)]">
+              Questions or wholesale?{" "}
+              <Link href="/contact" className="underline text-[var(--cream)] hover:text-[var(--amber)]">
+                Get in touch
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
       </section>
 
       <Footer />

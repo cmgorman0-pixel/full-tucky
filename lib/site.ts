@@ -27,3 +27,6 @@ export const MAILING_ADDRESS = "[YOUR BUSINESS MAILING ADDRESS]";
 
 /** Date the legal pages were last edited. Bump when their text changes. */
 export const LEGAL_LAST_UPDATED = "August 27, 2026";
+
+/** Instagram profile URL. Leave empty to hide the "Follow along" link. */
+export const INSTAGRAM_URL = "";
