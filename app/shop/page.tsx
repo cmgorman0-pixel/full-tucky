@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Hills from "@/components/Hills";
 import ProductCard from "@/components/ProductCard";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
@@ -135,6 +136,8 @@ export default async function Shop({
         </div>
       </section>
 
+      <Hills from="var(--cream-2)" />
+
       {/* CLOSING */}
       <section className="bg-[var(--espresso)] text-[var(--cream)] px-8 md:px-14 py-20 text-center">
         <h2 className="text-[38px]">WHAT&apos;S YOUR TUCKY?</h2>
@@ -146,7 +149,7 @@ export default async function Shop({
         </Link>
       </section>
 
-      <Footer />
+      <Footer hills={false} />
     </div>
   );
 }

@@ -3,15 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --cream: oklch(97% 0.015 85);
-  --cream-2: oklch(93% 0.02 80);
-  --espresso: oklch(22% 0.03 50);
-  --espresso-2: oklch(35% 0.03 50);
-  --amber: oklch(58% 0.15 55);
-  --amber-dark: oklch(48% 0.15 55);
-  --barnred: oklch(45% 0.15 25);
+  /* Limestone paper, charred oak, bourbon and copper, with bluegrass for the hills. */
+  --cream: oklch(96.5% 0.018 85);
+  --cream-2: oklch(92% 0.026 78);
+  --espresso: oklch(20% 0.028 48);
+  --espresso-2: oklch(34% 0.03 50);
+  --amber: oklch(60% 0.135 58);
+  --amber-dark: oklch(46% 0.115 52);
+  --copper: oklch(63% 0.11 48);
+  --barnred: oklch(43% 0.14 27);
   --forest: oklch(45% 0.15 150);
-  --line: oklch(85% 0.02 80);
+  --bluegrass: oklch(38% 0.055 152);
+  --bluegrass-2: oklch(60% 0.055 148);
+  --line: oklch(84% 0.025 78);
 }
 
 body {
@@ -38,11 +42,20 @@ a:hover {
    dark photography render amber-on-brown. */
 @layer components {
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     font-size: 12px;
     color: var(--amber-dark);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1.5px;
+    background: var(--copper);
   }
 }
 
@@ -139,4 +152,40 @@ a:hover {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
+}
+
+/* ---- Bourbon-label details ------------------------------------------- */
+
+/* Serif italic for the dressed-up lines: the "cleans up nicely" half. */
+.accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Thick-over-thin rule, the way a bottle label is ruled off. */
+.label-rule {
+  height: 6px;
+  border-top: 2px solid var(--espresso);
+  border-bottom: 1px solid var(--espresso);
+}
+.label-rule-light {
+  border-color: var(--copper);
+}
+
+/* Double keyline frame, like a label's border. */
+.label-frame {
+  border: 1.5px solid var(--espresso);
+  outline: 1px solid var(--espresso);
+  outline-offset: 6px;
+  background: var(--cream);
+}
+
+.diamond {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--copper);
+  transform: rotate(45deg);
 }

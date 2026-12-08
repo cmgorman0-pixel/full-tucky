@@ -1,9 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import Hills from "@/components/Hills";
 import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib/site";
 
-export default function Footer() {
+export default function Footer({ hills = true }: { hills?: boolean }) {
   return (
+    <>
+      {hills && <Hills />}
     <footer className="bg-[var(--espresso)] text-[var(--cream-2)] px-8 md:px-14 pt-14 pb-7">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-[1440px] mx-auto">
         <div>
@@ -61,5 +64,6 @@ export default function Footer() {
         &copy;{new Date().getFullYear()} Full&apos;Tucky. All Rights Reserved.
       </div>
     </footer>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Libre_Franklin } from "next/font/google";
+import { Bebas_Neue, Libre_Franklin, Playfair_Display } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import CartProvider from "@/components/CartProvider";
@@ -14,6 +14,13 @@ const body = Libre_Franklin({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-body",
+});
+
+const accent = Playfair_Display({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["500"],
+  variable: "--font-accent",
 });
 
 export const metadata: Metadata = {
@@ -65,7 +72,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${body.variable} antialiased`}>
+      <body className={`${display.variable} ${body.variable} ${accent.variable} antialiased`}>
         <AnnouncementBar />
         <CartProvider>{children}</CartProvider>
       </body>

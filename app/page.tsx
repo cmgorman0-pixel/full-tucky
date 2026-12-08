@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import HeroVideo from "@/components/HeroVideo";
 import ProductCard from "@/components/ProductCard";
+import Hills from "@/components/Hills";
 import EmailSignup from "@/components/EmailSignup";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
@@ -65,7 +66,7 @@ export default async function Home() {
         <Header active="/" overlay />
 
         <div className="relative z-10 mt-auto px-8 md:px-14 pb-16 max-w-2xl">
-          <div className="eyebrow text-[var(--cream-2)]">Louisville, KY</div>
+          <div className="accent text-[19px] text-[var(--cream)]">Louisville, Kentucky &mdash; Beyond Southern</div>
           <h1 className="text-5xl md:text-6xl leading-[0.98] text-[var(--cream)] mt-2.5">
             IT&apos;S NOT JUST SOUTHERN.
             <br />
@@ -156,6 +157,30 @@ export default async function Home() {
           {featured.map((p, i) => (
             <ProductCard key={p.slug} product={p} priority={i < 3} />
           ))}
+        </div>
+      </section>
+
+      {/* THE OLD FASHIONED — the brand in one label */}
+      <section className="px-8 md:px-14 pb-28">
+        <div className="label-frame max-w-3xl mx-auto text-center px-7 py-14 md:px-16 md:py-16">
+          <div className="accent text-[19px] text-[var(--amber-dark)]">Like a good old fashioned</div>
+          <h2 className="text-[44px] md:text-[58px] leading-[0.95] mt-3">
+            Blue Collar.
+            <br />
+            Cleans Up Nicely.
+          </h2>
+          <div className="label-rule w-40 mx-auto my-8" />
+          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-lg mx-auto">
+            Built for the work week and the weekend after it. Wear it to the tailgate, the back
+            porch, or a decent dinner downtown &mdash; nothing fussy, nothing watered down.
+          </p>
+          <ul className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3 text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--espresso)]">
+            <li>Honest Work</li>
+            <li className="diamond !hidden sm:!inline-block" aria-hidden="true" />
+            <li>Good Company</li>
+            <li className="diamond !hidden sm:!inline-block" aria-hidden="true" />
+            <li>A Little Smoke</li>
+          </ul>
         </div>
       </section>
 
@@ -257,7 +282,7 @@ export default async function Home() {
       </section>
 
       {/* DISPATCH TEASER */}
-      <section className="px-8 md:px-14 py-20 border-b border-[var(--line)]">
+      <section className="px-8 md:px-14 py-20">
         <div className="max-w-3xl">
           <div className="eyebrow">The Bluegrass Dispatch</div>
           <h2 className="text-[36px] mt-2.5 leading-tight">
@@ -272,6 +297,8 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      <Hills />
 
       {/* EMAIL SIGNUP */}
       <section className="bg-[var(--espresso)] px-8 md:px-14 py-20 md:py-24 border-b border-[oklch(35%_.03_50)]">
@@ -299,7 +326,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <Footer />
+      <Footer hills={false} />
     </div>
   );
 }
