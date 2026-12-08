@@ -2,21 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL, SITE_LOCATION } from "@/lib/site";
-import { PROCESSING_TIME, SHIP_TO_COUNTRIES } from "@/lib/commerce";
+import {
+  PROCESSING_TIME,
+  SHIP_TO_COUNTRIES,
+  SHIPPING_FLAT_LABEL,
+  FREE_SHIPPING_MIN_LABEL,
+} from "@/lib/commerce";
 
 export const metadata: Metadata = {
   title: "Shipping",
   description:
-    "Free shipping on every Full'Tucky order, shipped from Louisville, Kentucky.",
+    "Full'Tucky shipping: one flat rate in the US, free on bigger orders. Shipped from Louisville, Kentucky.",
 };
 
 export default function Shipping() {
   return (
     <LegalPage title="Shipping" active="/shipping" eyebrow="Customer Care">
-      <p>
-        <strong>Shipping is free on every order.</strong> No minimum, no threshold to hit, no
-        surprise line at checkout. It&apos;s built into what you already paid.
-      </p>
+      {FREE_SHIPPING_MIN_LABEL ? (
+        <p>
+          <strong>
+            Shipping is a flat {SHIPPING_FLAT_LABEL}, and free on orders of{" "}
+            {FREE_SHIPPING_MIN_LABEL} or more.
+          </strong>{" "}
+          One price anywhere in the US, shown at checkout before you pay. The{" "}
+          {FREE_SHIPPING_MIN_LABEL} is counted on the items in your cart.
+        </p>
+      ) : (
+        <p>
+          <strong>Shipping is free on every order.</strong> No minimum, no threshold to hit, no
+          surprise line at checkout.
+        </p>
+      )}
 
       <h2>Where we ship</h2>
       <p>

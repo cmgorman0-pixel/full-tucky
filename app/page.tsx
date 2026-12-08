@@ -9,7 +9,7 @@ import Seal from "@/components/Seal";
 import EmailSignup from "@/components/EmailSignup";
 import { getCatalog } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
-import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
+import { RETURN_WINDOW_DAYS, SHIPPING_FLAT_LABEL, FREE_SHIPPING_MIN_LABEL } from "@/lib/commerce";
 import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
 import { sortedPosts } from "@/lib/dispatch";
 import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
@@ -19,7 +19,13 @@ export const revalidate = 60;
 
 // Every claim here mirrors a setting in lib/commerce.ts — keep them in step.
 const VALUES = [
-  { Icon: Truck, title: "Free Shipping", body: "On every order, no minimum." },
+  {
+    Icon: Truck,
+    title: FREE_SHIPPING_MIN_LABEL ? `Free Shipping At ${FREE_SHIPPING_MIN_LABEL}` : "Free Shipping",
+    body: FREE_SHIPPING_MIN_LABEL
+      ? `${SHIPPING_FLAT_LABEL} flat on smaller orders.`
+      : "On every order, no minimum.",
+  },
   { Icon: RefreshCw, title: "Free Exchanges", body: `Wrong size? Swap it within ${RETURN_WINDOW_DAYS} days.` },
   { Icon: MapPin, title: "Kentucky Born", body: `Designed in ${SITE_LOCATION}.` },
   { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Stripe." },

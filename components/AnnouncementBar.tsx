@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SHIPPING_FLAT_CENTS } from "@/lib/commerce";
-import { SITE_LOCATION, SITE_TAGLINE } from "@/lib/site";
+import { FREE_SHIPPING_LINE } from "@/lib/commerce";
+import { SITE_TAGLINE } from "@/lib/site";
 
 // Only claims the store actually honors, read from the same settings checkout uses.
 const MESSAGES = [
-  `Born in ${SITE_LOCATION}`,
+  "Born in Kentucky",
   SITE_TAGLINE,
-  SHIPPING_FLAT_CENTS === 0 ? "Free shipping on every order" : null,
+  FREE_SHIPPING_LINE,
 ].filter(Boolean) as string[];
 
 export default function AnnouncementBar() {

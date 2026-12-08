@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL, CONTACT_EMAIL, SITE_LOCATION } from "@/lib/site";
-import { PROCESSING_TIME, RETURN_WINDOW_DAYS } from "@/lib/commerce";
+import {
+  PROCESSING_TIME,
+  RETURN_WINDOW_DAYS,
+  SHIPPING_FLAT_LABEL,
+  FREE_SHIPPING_MIN_LABEL,
+} from "@/lib/commerce";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -28,7 +33,16 @@ export default function Faq() {
 
       <h2>What does shipping cost?</h2>
       <p>
-        Nothing. <Link href="/shipping">Shipping is free</Link> on every order, no minimum.
+        {FREE_SHIPPING_MIN_LABEL ? (
+          <>
+            A flat {SHIPPING_FLAT_LABEL} anywhere in the US, and{" "}
+            <Link href="/shipping">free on orders of {FREE_SHIPPING_MIN_LABEL} or more</Link>.
+          </>
+        ) : (
+          <>
+            Nothing. <Link href="/shipping">Shipping is free</Link> on every order, no minimum.
+          </>
+        )}
       </p>
 
       <h2>How fast will I get it?</h2>

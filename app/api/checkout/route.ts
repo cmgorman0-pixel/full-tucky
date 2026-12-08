@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getCatalog, findItem } from "@/lib/catalog";
 import {
-  SHIPPING_FLAT_CENTS,
+  shippingCentsFor,
   SHIP_TO_COUNTRIES,
   AUTOMATIC_TAX_ENABLED,
 } from "@/lib/commerce";
@@ -103,6 +103,14 @@ export async function POST(request: Request) {
     summary.push(`${quantity} x ${name}`);
   }
 
+  // Shipping is worked out here, from the prices the server just looked up,
+  // never from anything the browser sent.
+  const subtotalCents = lineItems.reduce(
+    (sum, l) => sum + (l.price_data?.unit_amount ?? 0) * (l.quantity ?? 1),
+    0
+  );
+  const shippingCents = shippingCentsFor(subtotalCents);
+
   // What to pack, readable on the payment in the Stripe dashboard.
   const order = summary.join("; ").slice(0, 500);
 
@@ -116,16 +124,16 @@ export async function POST(request: Request) {
       shipping_address_collection: {
         allowed_countries: [...SHIP_TO_COUNTRIES],
       },
-      ...(typeof SHIPPING_FLAT_CENTS === "number"
+      ...(typeof shippingCents === "number"
         ? {
             shipping_options: [
               {
                 shipping_rate_data: {
                   type: "fixed_amount" as const,
                   display_name:
-                    SHIPPING_FLAT_CENTS === 0 ? "Free shipping" : "Standard shipping",
+                    shippingCents === 0 ? "Free shipping" : "Standard shipping",
                   fixed_amount: {
-                    amount: SHIPPING_FLAT_CENTS,
+                    amount: shippingCents,
                     currency: "usd",
                   },
                 },

@@ -6,6 +6,19 @@ import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
 import { useCart, MAX_QTY_PER_LINE } from "@/components/CartProvider";
 import { formatPrice } from "@/lib/products";
+import { shippingCentsFor, FREE_SHIPPING_MIN_CENTS } from "@/lib/commerce";
+
+// The cart's shipping line, from the same rule checkout charges by.
+function shippingNote(subtotalCents: number): string {
+  const shipping = shippingCentsFor(subtotalCents);
+  if (typeof shipping !== "number") return "Shipping is added at checkout.";
+  if (shipping === 0) return "Free shipping.";
+  if (typeof FREE_SHIPPING_MIN_CENTS === "number") {
+    const short = FREE_SHIPPING_MIN_CENTS - subtotalCents;
+    return `Shipping ${formatPrice(shipping)}. Add ${formatPrice(short)} more and it ships free.`;
+  }
+  return `Shipping ${formatPrice(shipping)}.`;
+}
 
 export default function CartDrawer() {
   const { lines, subtotalCents, isOpen, close, setQty, remove } = useCart();
@@ -157,7 +170,7 @@ export default function CartDrawer() {
                 <span>{formatPrice(subtotalCents)}</span>
               </div>
               <p className="text-[12.5px] text-[var(--espresso-2)] mt-1.5">
-                Free shipping. The final total is confirmed at checkout.
+                {shippingNote(subtotalCents)} The final total is confirmed at checkout.
               </p>
               <button
                 onClick={checkout}

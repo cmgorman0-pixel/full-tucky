@@ -11,7 +11,7 @@ import AddToCart from "@/components/AddToCart";
 import { getCatalog, findItem } from "@/lib/catalog";
 import Image from "next/image";
 import { formatPrice, productGridClass, splitName } from "@/lib/products";
-import { RETURN_WINDOW_DAYS, PROCESSING_TIME } from "@/lib/commerce";
+import { RETURN_WINDOW_DAYS, PROCESSING_TIME, SHIPPING_LINE } from "@/lib/commerce";
 import { SHIRT_SIZE_GUIDE, SIZE_GUIDE_CATEGORIES } from "@/lib/sizeGuide";
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description =
     product.description ??
-    `${product.name} from Full'Tucky. Free shipping and free exchanges within ${RETURN_WINDOW_DAYS} days.`;
+    `${product.name} from Full'Tucky. ${SHIPPING_LINE}, and free exchanges within ${RETURN_WINDOW_DAYS} days.`;
 
   return {
     title: product.name,
@@ -175,7 +175,9 @@ export default async function ProductPage({ params }: Props) {
           <ul className="mt-7 space-y-3 text-[13.5px] text-[var(--espresso-2)]">
             <li className="flex gap-3">
               <Truck size={18} strokeWidth={1.6} className="shrink-0 text-[var(--amber-dark)]" />
-              Free shipping. Leaves within {PROCESSING_TIME}.
+              <span>
+                {SHIPPING_LINE}. Leaves within {PROCESSING_TIME}.
+              </span>
             </li>
             <li className="flex gap-3">
               <RefreshCw size={18} strokeWidth={1.6} className="shrink-0 text-[var(--amber-dark)]" />

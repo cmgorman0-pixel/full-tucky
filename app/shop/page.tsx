@@ -7,7 +7,7 @@ import Hills from "@/components/Hills";
 import ProductCard from "@/components/ProductCard";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
-import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
+import { RETURN_WINDOW_DAYS, FREE_SHIPPING_LINE, SHIPPING_LINE } from "@/lib/commerce";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -57,7 +57,7 @@ export default async function Shop({
           </h1>
           <p className="text-[var(--cream-2)] mt-4 max-w-lg text-[15px] leading-relaxed">
             {anyPriced
-              ? "Clean fits, bold detail. Free shipping on every order."
+              ? `Clean fits, bold detail.${FREE_SHIPPING_LINE ? ` ${FREE_SHIPPING_LINE}.` : ""}`
               : "Clean fits, bold detail. An early look — pricing and checkout aren't live yet."}
           </p>
         </div>
@@ -126,7 +126,7 @@ export default async function Shop({
             </li>
             <li className="flex gap-3">
               <Dot />
-              Free shipping on every order
+              {SHIPPING_LINE}
             </li>
             <li className="flex gap-3">
               <Dot />
