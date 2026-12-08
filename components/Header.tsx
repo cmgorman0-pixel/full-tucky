@@ -74,11 +74,11 @@ function HeaderBar({
         // Grid on desktop so the logo is truly centred regardless of how wide the
         // nav is; flex on mobile where the logo is absolutely positioned instead.
         overlay
-          ? `relative z-20 flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 ${pad}`
-          : `relative flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 ${pad} border-b border-[var(--line)]`
+          ? `relative z-20 flex xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-between px-6 md:px-14 ${pad}`
+          : `relative flex xl:grid xl:grid-cols-[1fr_auto_1fr] items-center justify-between px-6 md:px-14 ${pad} border-b border-[var(--line)]`
       }
     >
-      <nav className="hidden md:flex items-center gap-8">
+      <nav className="hidden xl:flex items-center gap-8 whitespace-nowrap">
         {navLinks.map((link) => (
           <Link
             key={link.href}
@@ -95,7 +95,7 @@ function HeaderBar({
       </nav>
 
       <button
-        className="md:hidden flex flex-col justify-center items-start gap-1.5 w-11 h-11 -ml-1"
+        className="xl:hidden flex flex-col justify-center items-start gap-1.5 w-11 h-11 -ml-1"
         aria-label="Toggle menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
@@ -122,7 +122,7 @@ function HeaderBar({
 
       <Link
         href="/"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 md:justify-self-center"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 xl:static xl:translate-x-0 xl:translate-y-0 xl:justify-self-center"
       >
         {/* The logo file has a wide empty margin around the badge. The frame crops
             that away (the image is scaled up inside it) so the badge itself
@@ -151,7 +151,7 @@ function HeaderBar({
 
       {open && (
         <div
-          className="md:hidden absolute top-full left-0 right-0 flex flex-col py-4 px-6 gap-1 z-30"
+          className="xl:hidden absolute top-full left-0 right-0 flex flex-col py-4 px-6 gap-1 z-30"
           style={{
             background: overlay ? "var(--espresso)" : "var(--cream)",
             borderBottom: overlay ? "none" : "1px solid var(--line)",

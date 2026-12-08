@@ -59,6 +59,27 @@ const PAIR_TWO: Frame[] = [
   },
 ];
 
+const DETAILS: Frame[] = [
+  {
+    src: "/images/lifestyle/slate-detail.jpg",
+    alt: "A slate Full'Tucky hoodie with sunglasses hung on the collar",
+    caption: "Shades on the collar, nowhere to be.",
+    tags: [HOODIES],
+  },
+  {
+    src: "/images/lifestyle/sage-hat-back.jpg",
+    alt: "A sage Full'Tucky trucker hat worn backwards, leather patch showing",
+    caption: "Worn backwards, patch out.",
+    tags: [HATS],
+  },
+];
+const STONE: Frame = {
+  src: "/images/lifestyle/stone-detail.jpg",
+  alt: "The chest patch on a stone Full'Tucky hoodie",
+  caption: "The patch, up close.",
+  tags: [HOODIES],
+};
+
 function Caption({ frame }: { frame: Frame }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-4">
@@ -159,7 +180,9 @@ export default function Lookbook() {
         <Wide frame={MAIN_STREET} />
         <Pair frames={PAIR_ONE} />
         <Wide frame={FIRE} />
+        <Pair frames={DETAILS} />
         <Pair frames={PAIR_TWO} />
+        <Wide frame={STONE} />
       </div>
 
       <section className="px-8 md:px-14 pb-24 text-center">
