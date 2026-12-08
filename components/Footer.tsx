@@ -18,7 +18,7 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
             className="object-contain"
           />
           <p className="text-[13.5px] leading-relaxed mt-3 max-w-xs text-[oklch(80%_.01_80)]">
-            Apparel built from the same dirt, sweat, and bourbon that make Kentucky what it is.
+            Built from the same dirt, sweat, and bourbon that make Kentucky what it is.
           </p>
         </div>
 

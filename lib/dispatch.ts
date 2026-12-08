@@ -59,7 +59,7 @@ export const posts: Post[] = [
     image: "/images/dispatch/horses.jpg",
     body: [
       "We didn't make this to fit in — we made it to stand out. Kentucky has a culture all its own, and we're not watering it down. Our designs pull from what's real: the rolling hills, the horse barns, the Friday night lights, the sound of gravel under your boots.",
-      "We keep things simple — premium fabrics, clean fits, bold detail. Because when you live Full'Tucky, you don't have to shout to be heard. You just have to wear it.",
+      "We keep things simple — clean fits, bold detail. Because when you live Full'Tucky, you don't have to shout to be heard. You just have to wear it.",
       "Full'Tucky was born out of pride — pride in where we're from, how we were raised, and what we stand for. We didn't want another cookie-cutter brand pretending to understand Kentucky. We wanted something real. Something built from the same dirt roads, smoky barrooms, and Friday night lights that raised us.",
       "So, we made it ourselves. What started as a local idea turned into a movement — a lifestyle that celebrates Kentucky's grit, its heart, and its no-BS way of living. We didn't follow a trend; we built our own. Because this isn't just southern — it's beyond southern.",
     ],
@@ -76,7 +76,7 @@ export const posts: Post[] = [
     // they are true of, matching its label.
     body: [
       "We wouldn't be Full'Tucky if we cut corners. Every piece is designed here in Louisville, and it isn't just clothing — it's a statement. You're wearing Kentucky pride and a commitment to doing things better.",
-      "Every piece we design is built with purpose. Premium fabrics, soft feel, and details that mean something. We don't overthink it — we just do it right. Whether it's a hat that breaks in perfectly or a hoodie that feels like it's been yours for years, everything we make is meant to last and meant to represent.",
+      "Every piece we design is built with purpose. Details that mean something. We don't overthink it — we just do it right. Whether it's a hat that breaks in perfectly or a hoodie that feels like it's been yours for years, everything we make is meant to last and meant to represent.",
       "Our inspiration runs deep — bourbon barrels, horse fences, gravel drives, and that unmistakable Kentucky toughness. We're not chasing mass-produced style; we're creating something that feels like home.",
     ],
   },

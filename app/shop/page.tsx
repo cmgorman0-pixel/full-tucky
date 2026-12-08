@@ -57,8 +57,8 @@ export default async function Shop({
           </h1>
           <p className="text-[var(--cream-2)] mt-4 max-w-lg text-[15px] leading-relaxed">
             {anyPriced
-              ? "Premium fabrics, clean fits, bold detail. Free shipping on every order."
-              : "Premium fabrics, clean fits, bold detail. An early look — pricing and checkout aren't live yet."}
+              ? "Clean fits, bold detail. Free shipping on every order."
+              : "Clean fits, bold detail. An early look — pricing and checkout aren't live yet."}
           </p>
         </div>
       </section>

@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SHIPPING_FLAT_CENTS, FREE_EXCHANGE_SHIPPING, RETURN_WINDOW_DAYS } from "@/lib/commerce";
-import { SITE_LOCATION } from "@/lib/site";
+import { SHIPPING_FLAT_CENTS } from "@/lib/commerce";
+import { SITE_LOCATION, SITE_TAGLINE } from "@/lib/site";
 
 // Only claims the store actually honors, read from the same settings checkout uses.
 const MESSAGES = [
-  SHIPPING_FLAT_CENTS === 0 ? "Free shipping on every order" : null,
-  FREE_EXCHANGE_SHIPPING ? `Free exchanges within ${RETURN_WINDOW_DAYS} days` : null,
   `Born in ${SITE_LOCATION}`,
+  SITE_TAGLINE,
+  SHIPPING_FLAT_CENTS === 0 ? "Free shipping on every order" : null,
 ].filter(Boolean) as string[];
 
 export default function AnnouncementBar() {
