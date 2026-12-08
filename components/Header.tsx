@@ -8,6 +8,7 @@ import CartButton from "@/components/CartButton";
 const navLinks = [
   { href: "/about", label: "About" },
   { href: "/shop", label: "Shop" },
+  { href: "/lookbook", label: "Lookbook" },
   { href: "/bluegrass-dispatch", label: "Bluegrass Dispatch" },
   { href: "/contact", label: "Contact" },
 ];

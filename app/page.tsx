@@ -5,6 +5,7 @@ import Image from "next/image";
 import HeroVideo from "@/components/HeroVideo";
 import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
+import Seal from "@/components/Seal";
 import EmailSignup from "@/components/EmailSignup";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
@@ -67,28 +68,35 @@ export default async function Home() {
 
         <Header active="/" overlay />
 
-        <div className="relative z-10 mt-auto px-8 md:px-14 pb-16 max-w-2xl">
-          <div className="accent text-[19px] text-[var(--cream)]">Louisville, Kentucky &mdash; Beyond Southern</div>
-          <h1 className="text-5xl md:text-6xl leading-[0.98] text-[var(--cream)] mt-2.5">
-            IT&apos;S NOT JUST SOUTHERN.
-            <br />
-            IT&apos;S FULL&apos;TUCKY.
-          </h1>
-          <p className="text-base leading-relaxed text-[var(--cream-2)] mt-5 max-w-lg">
-            We&apos;re built from the same dirt, sweat, and bourbon that make Kentucky what it
-            is. Every hoodie and hat is made to feel like that favorite spot &mdash; the
-            tailgate, the backyard fire, the back road you know by heart. Comfortable as hell,
-            tough enough to keep up, and proud enough to wear anywhere.
-          </p>
-          <div className="mt-7">
-            <Link href="/shop" className="btn btn-cream">
-              Shop the Collection
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="M13 5l7 7-7 7" />
-              </svg>
-            </Link>
+        {/* Short on purpose: the film does the talking. */}
+        <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 md:pb-16 flex items-end justify-between gap-8">
+          <div>
+            <div className="accent text-[19px] text-[var(--cream)]">
+              Louisville, Kentucky &mdash; Beyond Southern
+            </div>
+            <h1 className="text-[58px] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
+              IT&apos;S NOT JUST
+              <br />
+              SOUTHERN.
+              <br />
+              IT&apos;S FULL&apos;TUCKY.
+            </h1>
+            <p className="text-[16px] md:text-[17px] leading-relaxed text-[var(--cream-2)] mt-5 max-w-md">
+              Hats and hoodies built for the tailgate, the backyard fire, and the back road home.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/shop" className="btn btn-cream">
+                Shop the Collection
+              </Link>
+              <Link
+                href="/lookbook"
+                className="btn btn-ghost"
+              >
+                See the Lookbook
+              </Link>
+            </div>
           </div>
+          <Seal size={148} spin className="hidden lg:block shrink-0 opacity-90" />
         </div>
       </section>
 
@@ -165,6 +173,7 @@ export default async function Home() {
       {/* THE OLD FASHIONED — the brand in one label */}
       <section className="px-8 md:px-14 pb-28">
         <div className="label-frame max-w-3xl mx-auto text-center px-7 py-14 md:px-16 md:py-16">
+          <Seal size={84} color="var(--espresso)" className="mx-auto mb-6" />
           <div className="accent text-[19px] text-[var(--amber-dark)]">Like a good old fashioned</div>
           <h2 className="text-[44px] md:text-[58px] leading-[0.95] mt-3">
             Blue Collar.

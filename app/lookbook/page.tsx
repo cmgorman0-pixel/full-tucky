@@ -1,0 +1,181 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Seal from "@/components/Seal";
+
+export const metadata: Metadata = {
+  title: "Lookbook",
+  description:
+    "The first Full'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
+};
+
+// Real stills from the May 2026 shoot only. Tags name the kind of product in
+// the frame and link to that part of the shop.
+const HOODIES = { label: "Hoodies", href: "/shop?category=Hoodies" };
+const HATS = { label: "Hats", href: "/shop?category=Hats" };
+type Tag = typeof HOODIES;
+type Frame = { src: string; alt: string; caption: string; tags: Tag[] };
+
+const MAIN_STREET: Frame = {
+  src: "/images/lifestyle/downtown-group.jpg",
+  alt: "Three friends in Full'Tucky hoodies and hats on a downtown street",
+  caption: "Main street, late light.",
+  tags: [HOODIES, HATS],
+};
+const PAIR_ONE: Frame[] = [
+  {
+    src: "/images/lifestyle/hat-back.jpg",
+    alt: "The back of a Full'Tucky cap, embroidered Beyond Southern",
+    caption: "Beyond Southern, stitched on the back.",
+    tags: [HATS],
+  },
+  {
+    src: "/images/lifestyle/statement-band.jpg",
+    alt: "A woman in a Full'Tucky hoodie and trucker hat downtown at dusk",
+    caption: "Nobody doing anything special.",
+    tags: [HOODIES, HATS],
+  },
+];
+const FIRE: Frame = {
+  src: "/images/dispatch/campfire.jpg",
+  alt: "Friends around a backyard fire pit in Full'Tucky gear",
+  caption: "Backyard fire, until the light went.",
+  tags: [HOODIES, HATS],
+};
+const PAIR_TWO: Frame[] = [
+  {
+    src: "/images/lifestyle/street-band.jpg",
+    alt: "Full'Tucky gear worn on a Kentucky main street",
+    caption: "People who actually know each other.",
+    tags: [HATS],
+  },
+  {
+    src: "/images/lifestyle/downtown-walk.jpg",
+    alt: "Three friends in Full'Tucky gear crossing a downtown street",
+    caption: "Crossing at the light.",
+    tags: [HOODIES, HATS],
+  },
+];
+
+function Caption({ frame }: { frame: Frame }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-4">
+      <p className="accent text-[17px] text-[var(--espresso)]">{frame.caption}</p>
+      <div className="flex gap-4">
+        {frame.tags.map((t) => (
+          <Link
+            key={t.label}
+            href={t.href}
+            className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[var(--espresso)] border-b border-[var(--copper)] pb-0.5 hover:text-[var(--barnred)]"
+          >
+            Shop {t.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Wide({ frame }: { frame: Frame }) {
+  return (
+    <figure className="px-4 md:px-14">
+      <div className="relative aspect-[4/3] md:aspect-[16/8] overflow-hidden bg-[var(--cream-2)]">
+        <Image src={frame.src} alt={frame.alt} fill sizes="100vw" className="object-cover" />
+      </div>
+      <figcaption>
+        <Caption frame={frame} />
+      </figcaption>
+    </figure>
+  );
+}
+
+function Pair({ frames }: { frames: Frame[] }) {
+  return (
+    <div className="grid md:grid-cols-2 gap-x-6 gap-y-12 px-4 md:px-14">
+      {frames.map((f) => (
+        <figure key={f.src}>
+          <div className="relative aspect-[4/5] overflow-hidden bg-[var(--cream-2)]">
+            <Image
+              src={f.src}
+              alt={f.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption>
+            <Caption frame={f} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export default function Lookbook() {
+  return (
+    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+      {/* COVER */}
+      <section className="relative min-h-[78vh] flex flex-col overflow-hidden bg-[var(--espresso)]">
+        <Image
+          src="/images/hero-poster.jpg"
+          alt="Friends around a backyard fire in Full'Tucky gear"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(20,14,10,.82), rgba(20,14,10,.1) 55%, rgba(20,14,10,.5))",
+          }}
+        />
+        <Header active="/lookbook" overlay />
+        <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 flex items-end justify-between gap-8">
+          <div>
+            <div className="accent text-[19px] text-[var(--cream)]">Louisville, Kentucky &mdash; May 2026</div>
+            <h1 className="text-[64px] md:text-[112px] leading-[0.88] text-[var(--cream)] mt-2">
+              THE FIRST
+              <br />
+              SHOOT
+            </h1>
+          </div>
+          <Seal size={132} spin className="hidden md:block shrink-0 opacity-90" />
+        </div>
+      </section>
+
+      <section className="px-8 md:px-14 py-16 md:py-20 max-w-3xl">
+        <p className="text-[19px] md:text-[22px] leading-relaxed text-[var(--espresso)]">
+          Start downtown while the light is still good. End around a fire once it isn&apos;t.
+          One evening, a few friends, nobody hired who didn&apos;t already know each other.
+        </p>
+      </section>
+
+      <div className="space-y-16 md:space-y-24 pb-24">
+        <Wide frame={MAIN_STREET} />
+        <Pair frames={PAIR_ONE} />
+        <Wide frame={FIRE} />
+        <Pair frames={PAIR_TWO} />
+      </div>
+
+      <section className="px-8 md:px-14 pb-24 text-center">
+        <Seal size={96} color="var(--espresso)" className="mx-auto" />
+        <h2 className="text-[40px] md:text-[52px] leading-[0.95] mt-6">Wear It Proud.</h2>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/shop" className="btn">
+            Shop the Collection
+          </Link>
+          <Link href="/bluegrass-dispatch/behind-the-shoot-golden-hour" className="btn btn-outline">
+            Behind the Shoot
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
