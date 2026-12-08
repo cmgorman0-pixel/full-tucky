@@ -37,7 +37,7 @@ export default function Seal({
           style={{ fontFamily: "var(--font-body), sans-serif" }}
         >
           <textPath href="#seal-ring" textLength="470" lengthAdjust="spacing">
-            FULL&apos;TUCKY • LOUISVILLE, KENTUCKY • BEYOND SOUTHERN •
+            FULL&apos;TUCKY • BORN IN KENTUCKY • BEYOND SOUTHERN •
           </textPath>
         </text>
       </g>

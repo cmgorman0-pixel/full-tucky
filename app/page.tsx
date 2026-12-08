@@ -91,7 +91,7 @@ export default async function Home() {
         <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 md:pb-16 flex items-end justify-between gap-8">
           <div>
             <div className="accent text-[19px] text-[var(--cream)]">
-              Louisville, Kentucky &mdash; Beyond Southern
+              Kentucky &mdash; Beyond Southern
             </div>
             <h1 className="text-[58px] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
               IT&apos;S NOT JUST
