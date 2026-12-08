@@ -25,7 +25,8 @@ const VALUES = [
   { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Stripe." },
 ];
 
-// Lines from the Full'Tucky Brand Bible, word for word.
+// Lines from the Full'Tucky Brand Bible, word for word. Phones show six: the
+// ones in WIDE_ONLY appear from the two-column layout up.
 const IS_LINES = [
   "Steel-toed boots on concrete at 6 AM.",
   "A truck bed full of tools on Friday, and coolers on Saturday.",
@@ -47,6 +48,12 @@ const COMMUNITY = [
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
   { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
 ];
+
+const WIDE_ONLY = new Set([
+  "A truck bed full of tools on Friday, and coolers on Saturday.",
+  "Bonfires that burn till the guitars come out.",
+  "Passing down the old rod and reel from your granddad.",
+]);
 
 export default async function Home() {
   const { items } = await getCatalog();
@@ -115,7 +122,7 @@ export default async function Home() {
             {IS_LINES.map((line) => (
               <li
                 key={line}
-                className="bg-[var(--espresso)] px-7 py-8 md:px-9 md:py-10 font-display text-[23px] md:text-[26px] leading-[1.15] text-[var(--cream)]"
+                className={`${WIDE_ONLY.has(line) ? "hidden sm:block " : ""}bg-[var(--espresso)] px-7 py-8 md:px-9 md:py-10 font-display text-[23px] md:text-[26px] leading-[1.15] text-[var(--cream)]`}
               >
                 {line}
               </li>
