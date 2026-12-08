@@ -116,7 +116,7 @@ function Pair({ frames }: { frames: Frame[] }) {
 
 export default function Lookbook() {
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       {/* COVER */}
       <section className="relative min-h-[78vh] flex flex-col overflow-hidden bg-[var(--espresso)]">
         <Image

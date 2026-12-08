@@ -54,7 +54,7 @@ export default async function Home() {
   ];
 
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       {/* HERO */}
       <section className="relative min-h-[92vh] flex flex-col overflow-hidden bg-gradient-to-br from-[oklch(62%_.14_60)] to-[oklch(28%_.05_40)]">
         <HeroVideo />

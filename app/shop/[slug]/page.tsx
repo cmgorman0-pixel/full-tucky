@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Props) {
       : null;
 
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       <Header active="/shop" />
 
       {jsonLd && (

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       <div className="relative">
         <div className="absolute inset-0">
           <Image

@@ -229,3 +229,18 @@ body::after {
   background: var(--cream);
   color: var(--espresso);
 }
+
+/* Wide screens: photos and colour bands run edge to edge, while anything in
+   the standard page gutter stays lined up in a centred 1440px column. */
+@media (min-width: 1440px) {
+  /* "body" lifts this above the Tailwind rule, which is emitted later. */
+  body .md\:px-14:not([class*="max-w-"]) {
+    padding-left: calc((100vw - 1440px) / 2 + 3.5rem);
+    padding-right: calc((100vw - 1440px) / 2 + 3.5rem);
+  }
+  /* A block with its own width limit keeps its padding and is pushed in by a
+     margin, so the gutter never eats the text column. */
+  body .md\:px-14[class*="max-w-"]:not(.mx-auto) {
+    margin-left: calc((100vw - 1440px) / 2);
+  }
+}

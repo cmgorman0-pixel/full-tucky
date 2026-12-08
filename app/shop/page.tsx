@@ -30,7 +30,7 @@ export default async function Shop({
   const anyPriced = items.some((i) => typeof i.priceCents === "number");
 
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       <Header active="/shop" />
 
       {/* EDITORIAL HEADER */}

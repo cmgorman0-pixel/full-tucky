@@ -43,7 +43,7 @@ export default function Header({
       <HeaderBar active={active} overlay={overlay} />
       {pinned && (
         <div className="fixed top-0 inset-x-0 z-40">
-          <div className="max-w-[1440px] mx-auto bg-[var(--cream)] shadow-[0_1px_14px_rgba(20,14,10,.12)]">
+          <div className="bg-[var(--cream)] shadow-[0_1px_14px_rgba(20,14,10,.12)]">
             <HeaderBar active={active} pinned />
           </div>
         </div>

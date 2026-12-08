@@ -22,7 +22,7 @@ export default function BluegrassDispatch({
   const [lead, ...rest] = posts;
 
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       <Header active="/bluegrass-dispatch" />
 
       {/* MASTHEAD */}

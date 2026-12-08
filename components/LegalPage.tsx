@@ -16,7 +16,7 @@ export default function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+    <div className="bg-[var(--cream)]">
       <Header active={active} />
 
       <div className="max-w-3xl mx-auto px-8 pt-14 pb-4">

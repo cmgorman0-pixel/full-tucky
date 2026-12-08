@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="max-w-[1440px] mx-auto bg-[var(--cream)] min-h-screen flex flex-col">
+    <div className="bg-[var(--cream)] min-h-screen flex flex-col">
       <Header />
 
       <section className="flex-1 flex items-center justify-center px-8 py-28 text-center">
