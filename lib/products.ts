@@ -94,6 +94,16 @@ export function productGridClass(count: number) {
   return "grid-cols-2 lg:grid-cols-3";
 }
 
+/**
+ * "Lightweight Outdoor Hoodie — Slate" → style "Lightweight Outdoor Hoodie",
+ * colour "Slate". Products that share a style are colours of one another.
+ */
+export function splitName(name: string) {
+  const i = name.lastIndexOf(" — ");
+  if (i < 0) return { style: name, colour: undefined as string | undefined };
+  return { style: name.slice(0, i).trim(), colour: name.slice(i + 3).trim() || undefined };
+}
+
 export function formatPrice(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
 }

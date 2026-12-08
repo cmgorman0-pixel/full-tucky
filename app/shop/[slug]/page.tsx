@@ -9,7 +9,8 @@ import ProductGallery from "@/components/ProductGallery";
 import PlaceholderPhoto from "@/components/PlaceholderPhoto";
 import AddToCart from "@/components/AddToCart";
 import { getCatalog, findItem } from "@/lib/catalog";
-import { formatPrice, productGridClass } from "@/lib/products";
+import Image from "next/image";
+import { formatPrice, productGridClass, splitName } from "@/lib/products";
 import { RETURN_WINDOW_DAYS, PROCESSING_TIME } from "@/lib/commerce";
 import { SHIRT_SIZE_GUIDE, SIZE_GUIDE_CATEGORIES } from "@/lib/sizeGuide";
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site";
@@ -55,6 +56,10 @@ export default async function ProductPage({ params }: Props) {
     { label: "Care", value: product.care },
     { label: "Fit", value: product.fit },
   ].filter((f): f is { label: string; value: string } => !!f.value);
+
+  // Other colours of this same style, this one included, in catalog order.
+  const { style, colour } = splitName(product.name);
+  const colours = colour ? items.filter((i) => splitName(i.name).style === style) : [];
 
   // Same category first, then the rest of the lineup.
   const others = items.filter((i) => i.slug !== product.slug);
@@ -118,7 +123,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="md:pt-4 md:max-w-[480px]">
           <div className="eyebrow">{product.category}</div>
-          <h1 className="text-[44px] md:text-[52px] leading-[0.98] mt-2">{product.name}</h1>
+          <h1 className="text-[44px] md:text-[52px] leading-[0.98] mt-2">{style}</h1>
           {typeof product.priceCents === "number" && (
             <div className="text-[22px] mt-4 text-[var(--espresso)]">
               {formatPrice(product.priceCents)}
@@ -129,6 +134,40 @@ export default async function ProductPage({ params }: Props) {
             <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 whitespace-pre-line">
               {product.description}
             </p>
+          )}
+
+          {colour && (
+            <div className="mt-7">
+              <div className="text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--espresso)]">
+                Color: <span className="font-medium normal-case tracking-normal text-[14px]">{colour}</span>
+              </div>
+              {colours.length > 1 && (
+                <ul className="mt-3 flex flex-wrap gap-2.5">
+                  {colours.map((c) => {
+                    const current = c.slug === product.slug;
+                    return (
+                      <li key={c.slug}>
+                        <Link
+                          href={`/shop/${c.slug}`}
+                          aria-label={splitName(c.name).colour}
+                          aria-current={current ? "true" : undefined}
+                          title={splitName(c.name).colour}
+                          className="relative block w-14 h-14 overflow-hidden bg-[var(--cream-2)]"
+                          style={{
+                            outline: current ? "2px solid var(--espresso)" : "1px solid var(--line)",
+                            outlineOffset: current ? "2px" : "0",
+                          }}
+                        >
+                          {c.image && (
+                            <Image src={c.image} alt="" fill sizes="56px" className="object-cover" />
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
           )}
 
           <AddToCart product={product} />

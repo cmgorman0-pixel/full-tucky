@@ -10,6 +10,7 @@ import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
 import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
 import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
+import { sortedPosts } from "@/lib/dispatch";
 import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
 
 // Pick up new products added in Stripe without a redeploy.
@@ -36,6 +37,7 @@ const COMMUNITY = [
 export default async function Home() {
   const { items } = await getCatalog();
   const featured = items.slice(0, 4);
+  const stories = sortedPosts().slice(0, 3);
 
   // One tile per category (photo from its first item), plus a "shop all" tile.
   const tiles = [
@@ -281,20 +283,47 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* DISPATCH TEASER */}
-      <section className="px-8 md:px-14 py-20">
-        <div className="max-w-3xl">
-          <div className="eyebrow">The Bluegrass Dispatch</div>
-          <h2 className="text-[36px] mt-2.5 leading-tight">
-            Stories Worth Telling. Miles Worth Driving.
-          </h2>
-          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-xl">
-            Trail tips, tailgate lore, bourbon runs, and backroad finds &mdash; from the people
-            who make Kentucky what it is.
-          </p>
-          <Link href="/bluegrass-dispatch" className="btn btn-outline mt-7 inline-flex">
+      {/* DISPATCH — photo-led story tiles */}
+      <section className="px-8 md:px-14 pt-8 pb-24">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <div className="eyebrow">The Bluegrass Dispatch</div>
+            <h2 className="text-[36px] md:text-[42px] mt-2 leading-none">
+              Stories Worth Telling.
+            </h2>
+          </div>
+          <Link
+            href="/bluegrass-dispatch"
+            className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
+          >
             Read the Dispatch
           </Link>
+        </div>
+        <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+          {stories.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/bluegrass-dispatch/${s.slug}`}
+              className="group relative block aspect-[4/3] md:aspect-[4/5] overflow-hidden bg-[var(--espresso)]"
+            >
+              {s.image && (
+                <Image
+                  src={s.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(20,14,10,.88)] via-[rgba(20,14,10,.25)] to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
+                <div className="accent text-[15px] text-[var(--cream-2)]">{s.category}</div>
+                <h3 className="text-[26px] md:text-[28px] leading-[1.05] mt-1.5 text-[var(--cream)]">
+                  {s.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 

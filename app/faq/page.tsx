@@ -77,8 +77,14 @@ export default function Faq() {
 
       <h2>Still need something?</h2>
       <p>
-        Email <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a> for anything order-related,
-        or <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for everything else. A real
+        Email <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>
+        {CONTACT_EMAIL !== ORDERS_EMAIL && (
+          <>
+            {" "}for anything order-related, or{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for everything else
+          </>
+        )}
+        . A real
         person reads both.
       </p>
     </LegalPage>
