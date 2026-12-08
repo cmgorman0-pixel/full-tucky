@@ -18,15 +18,15 @@ export default function Faq() {
       eyebrow="Customer Care"
       showUpdated={false}
     >
-      <h2>How do the shirts fit?</h2>
+      <h2>How do the hoodies fit?</h2>
       <p>
-        Our hooded sun shirts are a unisex retail cut &mdash; not boxy, not slim. If you&apos;re
+        Our lightweight outdoor hoodies are a unisex retail cut &mdash; not boxy, not slim. If you&apos;re
         between sizes or want more room to layer, size up. A full size guide with real garment
         measurements is coming; until then, email us and we&apos;ll tell you straight what
         we&apos;d order.
       </p>
 
-      <h2>What do the shirts cost to ship?</h2>
+      <h2>What does shipping cost?</h2>
       <p>
         Nothing. <Link href="/shipping">Shipping is free</Link> on every order, no minimum.
       </p>
@@ -44,10 +44,11 @@ export default function Faq() {
         <Link href="/returns">returns page</Link>.
       </p>
 
-      <h2>Where is the gear made?</h2>
+      <h2>What is the gear made of?</h2>
       <p>
-        Our tees are made in the USA from 100% organic combed ring-spun cotton, sweatshop free.
-        We&apos;re a few bucks more than a blank you&apos;d find anywhere, and that&apos;s why.
+        Every piece is designed in {SITE_LOCATION}. If you want the fabric, care, or sourcing
+        details on a specific piece, email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll tell you straight.
       </p>
 
       <h2>Do you sell wholesale or do bulk orders?</h2>

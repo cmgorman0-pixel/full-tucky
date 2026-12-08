@@ -6,11 +6,12 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
 import { productGridClass } from "@/lib/products";
+import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
 
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Shop the Full'Tucky lineup — Kentucky-built hats and hooded sun shirts from Louisville.",
+    "Shop the Full'Tucky lineup — Kentucky-built hats and lightweight outdoor hoodies from Louisville.",
 };
 
 // Pick up new products added in Stripe without a redeploy.
@@ -106,31 +107,29 @@ export default async function Shop({
         <div className="flex flex-col justify-center px-8 md:px-16 py-16 bg-[var(--cream-2)]">
           <div className="eyebrow">Made the Right Way</div>
           <h2 className="text-[38px] mt-2.5 leading-tight">
-            A Few Bucks More,
+            Built To Be
             <br />
-            For Good Reason
+            Lived In
           </h2>
+          {/* No fabric or country-of-origin claims here. Those are facts about one
+              specific garment and belong on that product (Stripe metadata `fabric`),
+              where they can match its label. "Made in USA" is a regulated claim. */}
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            We wouldn&apos;t be Full&apos;Tucky if we cut corners. Our tees are sourced from our
-            native land &mdash; proudly made in the USA from 100% organic cotton. Soft, durable,
-            and crafted the right way.
+            We wouldn&apos;t be Full&apos;Tucky if we cut corners. Every piece is designed here
+            in Louisville and made for the tailgate, the backyard fire, and the back road home.
           </p>
           <ul className="mt-7 space-y-3 text-[14.5px] text-[var(--espresso-2)]">
             <li className="flex gap-3">
               <Dot />
-              100% organic combed ring-spun cotton
+              Designed in Louisville, Kentucky
             </li>
             <li className="flex gap-3">
               <Dot />
-              Made in the USA, sweatshop free
+              Free shipping on every order
             </li>
             <li className="flex gap-3">
               <Dot />
-              Unisex retail cut, lightweight comfort
-            </li>
-            <li className="flex gap-3">
-              <Dot />
-              Premium print front &amp; back
+              Free exchanges within {RETURN_WINDOW_DAYS} days
             </li>
           </ul>
         </div>

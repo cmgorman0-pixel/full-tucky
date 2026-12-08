@@ -43,7 +43,7 @@ export const posts: Post[] = [
     image: "/images/dispatch/campfire.jpg",
     body: [
       "The first real Full'Tucky shoot happened in May, and it ran the way most good Kentucky evenings do — start downtown while the light is still good, end around a fire once it isn't.",
-      "The afternoon half was simple: friends walking a main street in [TOWN], crossing at the light, storefronts and brick behind them, nobody doing anything special. Sun shirts in slate and stone, trucker hats in cream and sage. The kind of footage that only works if the people in it actually know each other, which is why we didn't hire anybody who didn't.",
+      "The afternoon half was simple: friends walking a downtown main street, crossing at the light, storefronts and brick behind them, nobody doing anything special. Lightweight hoodies in slate and stone, trucker hats in cream and sage. The kind of footage that only works if the people in it actually know each other, which is why we didn't hire anybody who didn't.",
       "By early evening we moved to a backyard fire pit and stayed until the light went. Adirondack chairs, a cooler doing double duty as a seat, somebody always getting up to move a log around. That stretch is where the footage got good — nobody performing, just a group of people who'd been at it long enough to forget the camera was running.",
       "It was shot on a cinema camera in Canon RAW, which is a technical way of saying the files are enormous and the color holds up. Forty-one clips came out of that evening, a little over ninety minutes of footage and roughly two hundred gigabytes of it. Most of what you see across this site — the hero on the homepage, the shots on the shop page, the product photos — came from that one night's work.",
       "There's more in there than we've used. The full edit is still in progress, and we'll put the good stuff up here as it comes back.",
@@ -66,16 +66,17 @@ export const posts: Post[] = [
   },
   {
     slug: "made-the-right-way",
-    title: "A Few Bucks More, For Good Reason",
+    title: "Built With Purpose",
     category: "Field Notes",
     date: "2026-08-28",
     excerpt:
-      "We wouldn't be Full'Tucky if we cut corners. Here's what actually goes into the gear, and why it costs what it costs.",
+      "We wouldn't be Full'Tucky if we cut corners. What we care about when we make the gear.",
     image: "/images/dispatch/rickhouse.jpg",
+    // No fabric or "made in" claims in this post: those belong on the product
+    // they are true of, matching its label.
     body: [
-      "We're a few bucks extra, but we wouldn't be Full'Tucky if we cut corners. That's why our tees are sourced from our native land — proudly made in the USA from 100% organic cotton.",
-      "Soft, durable, and crafted the right way, this shirt isn't just clothing — it's a statement. You're wearing Kentucky pride, American craftsmanship, and a commitment to doing things better.",
-      "Every piece we design is built with purpose. Premium fabrics, soft feel, and details that mean something. We don't overthink it — we just do it right. Whether it's a classic tee that breaks in perfectly or a hoodie that feels like it's been yours for years, everything we make is meant to last and meant to represent.",
+      "We wouldn't be Full'Tucky if we cut corners. Every piece is designed here in Louisville, and it isn't just clothing — it's a statement. You're wearing Kentucky pride and a commitment to doing things better.",
+      "Every piece we design is built with purpose. Premium fabrics, soft feel, and details that mean something. We don't overthink it — we just do it right. Whether it's a hat that breaks in perfectly or a hoodie that feels like it's been yours for years, everything we make is meant to last and meant to represent.",
       "Our inspiration runs deep — bourbon barrels, horse fences, gravel drives, and that unmistakable Kentucky toughness. We're not chasing mass-produced style; we're creating something that feels like home.",
     ],
   },

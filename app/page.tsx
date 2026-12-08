@@ -73,7 +73,7 @@ export default async function Home() {
           </h1>
           <p className="text-base leading-relaxed text-[var(--cream-2)] mt-5 max-w-lg">
             We&apos;re built from the same dirt, sweat, and bourbon that make Kentucky what it
-            is. Every shirt, hoodie, and hat is made to feel like that favorite spot &mdash; the
+            is. Every hoodie and hat is made to feel like that favorite spot &mdash; the
             tailgate, the backyard fire, the back road you know by heart. Comfortable as hell,
             tough enough to keep up, and proud enough to wear anywhere.
           </p>

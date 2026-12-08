@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Kentucky apparel",
     "Louisville clothing brand",
     "Beyond Southern",
-    "Kentucky t-shirts",
+    "Kentucky hoodies",
     "Kentucky hats",
   ],
   openGraph: {

@@ -59,7 +59,7 @@ export default function About() {
         </p>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-5">
           Full&apos;Tucky is for the ones who show up early, stay late, and don&apos;t need an
-          excuse to have a good time. Every shirt, hoodie, and hat is made to feel like that
+          excuse to have a good time. Every hoodie and hat is made to feel like that
           favorite spot &mdash; the tailgate, the backyard fire, the back road you know by heart.
         </p>
       </section>
@@ -134,14 +134,13 @@ export default function About() {
       <section className="grid md:grid-cols-2">
         <div className="flex flex-col justify-center px-8 md:px-16 py-16 order-2 md:order-1">
           <div className="eyebrow">How It&apos;s Made</div>
-          <h2 className="text-[38px] mt-2.5 leading-tight">A Few Bucks More</h2>
+          <h2 className="text-[38px] mt-2.5 leading-tight">No Cut Corners</h2>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            We wouldn&apos;t be Full&apos;Tucky if we cut corners. Our tees are sourced from our
-            native land &mdash; made in the USA from 100% organic cotton, sweatshop free. Soft,
-            durable, crafted the right way.
+            We wouldn&apos;t be Full&apos;Tucky if we cut corners. Every piece is designed here
+            in Louisville, with details that mean something.
           </p>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-            Whether it&apos;s a classic tee that breaks in perfectly or a hoodie that feels like
+            Whether it&apos;s a hat that breaks in perfectly or a hoodie that feels like
             it&apos;s been yours for years, everything we make is meant to last and meant to
             represent. We don&apos;t overthink it &mdash; we just do it right.
           </p>

@@ -59,24 +59,24 @@ export const products: Product[] = [
     // priceCents: 2800,
   },
   {
-    slug: "hooded-sun-shirt-slate",
-    name: "Hooded Sun Shirt — Slate",
-    category: "Shirts",
+    slug: "outdoor-hoodie-slate",
+    name: "Lightweight Outdoor Hoodie — Slate",
+    category: "Hoodies",
     image: "/images/products/shirt-slate.jpg",
     sizes: SHIRT_SIZES,
     // priceCents: 4800,
   },
   {
-    slug: "hooded-sun-shirt-stone",
-    name: "Hooded Sun Shirt — Stone",
-    category: "Shirts",
+    slug: "outdoor-hoodie-stone",
+    name: "Lightweight Outdoor Hoodie — Stone",
+    category: "Hoodies",
     image: "/images/products/shirt-stone.jpg",
     sizes: SHIRT_SIZES,
     // priceCents: 4800,
   },
 ];
 
-export const categories = ["Hats", "Shirts"];
+export const categories = ["Hats", "Hoodies"];
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

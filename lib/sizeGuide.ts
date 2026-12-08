@@ -1,5 +1,5 @@
 /**
- * Size guide for shirts, in inches, measured on the real garments laid flat.
+ * Size guide for hoodies, in inches, measured on the real garments laid flat.
  *
  * EMPTY ON PURPOSE. The product page shows the table only once rows exist, so
  * nothing is ever published from a blank's spec sheet or a guess. Fill it from
@@ -16,4 +16,4 @@ export type SizeRow = { size: string; chest: number; length: number; sleeve?: nu
 export const SHIRT_SIZE_GUIDE: SizeRow[] = [];
 
 /** Categories the shirt guide applies to. */
-export const SIZE_GUIDE_CATEGORIES = ["Shirts"];
+export const SIZE_GUIDE_CATEGORIES = ["Hoodies", "Shirts"];

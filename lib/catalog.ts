@@ -9,7 +9,7 @@ import { products as localProducts, slugify, type Product } from "@/lib/products
  *   - Name          → shown on the card
  *   - Image         → the product photo (first image is used)
  *   - Default price → the price shown and charged
- *   - Metadata `category` → e.g. "Hats" or "Shirts" (defaults to "Shop")
+ *   - Metadata `category` → e.g. "Hats" or "Hoodies" (defaults to "Shop")
  *   - Metadata `sizes`    → comma-separated, e.g. "S,M,L,XL,XXL" (omit for one-size)
  *
  * If Stripe isn't configured or returns nothing, the local list in products.ts
