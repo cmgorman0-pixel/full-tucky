@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { formatPrice, splitName } from "@/lib/products";
 import { useCart } from "@/components/CartProvider";
 import type { CatalogItem } from "@/lib/catalog";
 
@@ -9,6 +10,21 @@ export default function AddToCart({ product }: { product: CatalogItem }) {
   // No size is picked for the customer: a silent default ships the wrong shirt.
   const [size, setSize] = useState("");
   const [needSize, setNeedSize] = useState(false);
+  // Phones: once the main button is off screen, a slim bar keeps it in reach.
+  const mainRef = useRef<HTMLDivElement>(null);
+  const [offScreen, setOffScreen] = useState(false);
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOffScreen(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // Leave room at the foot of the page so the bar never covers the last line.
+  useEffect(() => {
+    document.body.classList.add("has-buybar");
+    return () => document.body.classList.remove("has-buybar");
+  }, []);
 
   // No price set yet — say so plainly rather than showing a dead button.
   if (typeof product.priceCents !== "number") {
@@ -19,6 +35,8 @@ export default function AddToCart({ product }: { product: CatalogItem }) {
   function addToCart() {
     if (product.sizes && !size) {
       setNeedSize(true);
+      // From the bar, bring the size buttons back into view.
+      mainRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     add({
@@ -31,7 +49,7 @@ export default function AddToCart({ product }: { product: CatalogItem }) {
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-8" ref={mainRef}>
       {product.sizes && (
         <fieldset className="mb-6">
           <legend className="text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--espresso)]">
@@ -69,6 +87,26 @@ export default function AddToCart({ product }: { product: CatalogItem }) {
       <button onClick={addToCart} className="btn w-full justify-center h-[54px]">
         Add to cart
       </button>
+
+      {offScreen && (
+        <div
+          className="md:hidden fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 px-5 pt-3 bg-[var(--cream)] border-t border-[var(--line)] shadow-[0_-6px_20px_rgba(20,14,10,.10)]"
+          style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
+        >
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-semibold leading-tight truncate text-[var(--espresso)]">
+              {splitName(product.name).style}
+            </div>
+            <div className="text-[13px] text-[var(--espresso-2)] mt-0.5">
+              {formatPrice(priceCents)}
+              {size ? ` · Size ${size}` : ""}
+            </div>
+          </div>
+          <button onClick={addToCart} className="btn justify-center h-12 px-5 shrink-0">
+            {product.sizes && !size ? "Pick a size" : "Add to cart"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
