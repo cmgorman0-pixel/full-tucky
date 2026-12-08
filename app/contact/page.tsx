@@ -80,7 +80,8 @@ export default function Contact() {
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
             Best backroad, best pour, best tailgate. The{" "}
             <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link> runs stories from people
-            who actually live here.
+            who actually live here. <Link href="/your-tucky">Tell us yours</Link> and send a
+            photo.
           </p>
         </div>
       </div>

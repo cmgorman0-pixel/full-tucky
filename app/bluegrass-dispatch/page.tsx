@@ -134,7 +134,7 @@ export default function BluegrassDispatch({
           Best backroad you&apos;ve driven, best pour you&apos;ve had, best tailgate you&apos;ve
           thrown &mdash; send it our way and we&apos;ll run it.
         </p>
-        <Link href="/contact" className="btn btn-cream mt-7 inline-flex">
+        <Link href="/your-tucky" className="btn btn-cream mt-7 inline-flex">
           Send It In
         </Link>
       </section>

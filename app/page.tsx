@@ -160,7 +160,7 @@ export default async function Home() {
               We run the good ones in the Bluegrass Dispatch.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/contact" className="btn btn-outline">
+              <Link href="/your-tucky" className="btn btn-outline">
                 Tell Us Yours
               </Link>
               {INSTAGRAM_URL && (
