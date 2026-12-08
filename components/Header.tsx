@@ -62,7 +62,7 @@ function HeaderBar({
   pinned?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const pad = pinned ? "py-1.5" : "py-5";
+  const pad = pinned ? "py-1" : "py-3";
 
   const idleColor = overlay ? "var(--cream)" : "var(--espresso)";
   const activeColor = overlay ? "var(--amber)" : "var(--barnred)";
@@ -122,20 +122,27 @@ function HeaderBar({
 
       <Link
         href="/"
-        className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:justify-self-center"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 md:justify-self-center"
       >
-        <Image
-          src={overlay ? "/images/fulltucky-logo-light.png" : "/images/fulltucky-logo-dark.png"}
-          alt="Full'Tucky"
-          width={54}
-          height={54}
-          priority={!pinned}
+        {/* The logo file has a wide empty margin around the badge. The frame crops
+            that away (the image is scaled up inside it) so the badge itself
+            fills the space and the wordmark is readable. */}
+        <span
           className={
             pinned
-              ? "object-contain w-[42px] h-[42px]"
-              : "object-contain md:w-[66px] md:h-[66px]"
+              ? "relative block overflow-hidden w-[46px] h-[46px] md:w-[54px] md:h-[54px]"
+              : "relative block overflow-hidden w-[62px] h-[62px] md:w-[96px] md:h-[96px]"
           }
-        />
+        >
+          <Image
+            src={overlay ? "/images/fulltucky-logo-light.png" : "/images/fulltucky-logo-dark.png"}
+            alt="Full'Tucky"
+            fill
+            sizes="96px"
+            priority={!pinned}
+            className="object-contain scale-[1.3]"
+          />
+        </span>
       </Link>
 
       {/* Sign In lived here too. Pulled deliberately: there are no accounts, so
