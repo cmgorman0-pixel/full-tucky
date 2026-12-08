@@ -80,7 +80,8 @@ export default function Privacy() {
 
       <h2>Contact</h2>
       <p>
-        Questions about your privacy? Reach us at {CONTACT_EMAIL} or {MAILING_ADDRESS}.
+        Questions about your privacy? Reach us at {CONTACT_EMAIL}
+        {MAILING_ADDRESS ? ` or ${MAILING_ADDRESS}` : ""}.
       </p>
     </LegalPage>
   );

@@ -5,11 +5,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
+import { productGridClass } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "An early look at the Full'Tucky lineup — Kentucky-built hats and hooded sun shirts from Louisville.",
+    "Shop the Full'Tucky lineup — Kentucky-built hats and hooded sun shirts from Louisville.",
 };
 
 // Pick up new products added in Stripe without a redeploy.
@@ -83,7 +84,7 @@ export default async function Shop({
             Nothing in this category yet.
           </p>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-16">
+          <div className={`grid ${productGridClass(shown.length)} gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-16`}>
             {shown.map((p, i) => (
               <ProductCard key={p.slug} product={p} priority={i < 3} />
             ))}

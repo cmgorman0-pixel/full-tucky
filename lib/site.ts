@@ -22,11 +22,16 @@ export const CONTACT_EMAIL = "sales@fulltucky.com";
  */
 export const ORDERS_EMAIL = "sales@fulltucky.com";
 
-export const CONTACT_PHONE = "[YOUR PHONE NUMBER]";
-export const MAILING_ADDRESS = "[YOUR BUSINESS MAILING ADDRESS]";
+/**
+ * Business phone and mailing address. Leave empty until real ones exist: an
+ * empty value hides the line everywhere, so a placeholder never reaches a
+ * customer. Use a business address (PO box or registered agent), not a home.
+ */
+export const CONTACT_PHONE = "";
+export const MAILING_ADDRESS = "";
 
 /** Date the legal pages were last edited. Bump when their text changes. */
-export const LEGAL_LAST_UPDATED = "August 27, 2026";
+export const LEGAL_LAST_UPDATED = "December 8, 2026";
 
 /** Instagram profile URL. Leave empty to hide the "Follow along" link. */
 export const INSTAGRAM_URL = "";

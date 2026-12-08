@@ -58,6 +58,16 @@ export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
 
+/**
+ * Grid columns for a product grid, by how many products it holds, so a small
+ * catalog never leaves a row half empty (one or two items) or one orphan (four).
+ */
+export function productGridClass(count: number) {
+  if (count <= 2) return "grid-cols-2 max-w-[820px]";
+  if (count === 4) return "grid-cols-2 lg:grid-cols-4";
+  return "grid-cols-2 lg:grid-cols-3";
+}
+
 export function formatPrice(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
 }

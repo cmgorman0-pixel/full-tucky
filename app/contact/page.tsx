@@ -57,7 +57,7 @@ export default function Contact() {
             <div>
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </div>
-            <div className="text-[var(--espresso-2)]">{CONTACT_PHONE}</div>
+            {CONTACT_PHONE && <div className="text-[var(--espresso-2)]">{CONTACT_PHONE}</div>}
             <div className="text-[var(--espresso-2)]">{SITE_LOCATION}</div>
           </div>
 

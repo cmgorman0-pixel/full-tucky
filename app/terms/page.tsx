@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { LEGAL_ENTITY, CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
 
@@ -23,11 +24,19 @@ export default function Terms() {
         breaks the law.
       </p>
 
-      <h2>Products and pricing</h2>
+      <h2>Orders and pricing</h2>
       <p>
-        Product listings on this site are currently previews. Online ordering and checkout are
-        not yet available, and no prices shown here are final or binding. Product details,
-        availability, and pricing may change at any time without notice.
+        Prices are in US dollars. We ship within the United States only. Payment is taken at
+        checkout by Stripe, our payment processor; we never see or store your card number. If a
+        price or listing is wrong, or an item turns out to be out of stock, we may cancel the
+        order and refund you in full. Product details, availability, and pricing may change at
+        any time without notice.
+      </p>
+
+      <h2>Shipping and returns</h2>
+      <p>
+        Our <Link href="/shipping">shipping</Link> and{" "}
+        <Link href="/returns">returns and exchanges</Link> pages are part of these terms.
       </p>
 
       <h2>Our content</h2>
@@ -70,7 +79,8 @@ export default function Terms() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms? Reach us at {CONTACT_EMAIL} or {MAILING_ADDRESS}.
+        Questions about these terms? Reach us at {CONTACT_EMAIL}
+        {MAILING_ADDRESS ? ` or ${MAILING_ADDRESS}` : ""}.
       </p>
     </LegalPage>
   );

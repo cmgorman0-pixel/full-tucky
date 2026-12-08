@@ -51,7 +51,7 @@ export default function Footer() {
                 {CONTACT_EMAIL}
               </a>
             )}
-            <span>{CONTACT_PHONE}</span>
+            {CONTACT_PHONE && <span>{CONTACT_PHONE}</span>}
             <span>{SITE_LOCATION}</span>
           </div>
         </div>

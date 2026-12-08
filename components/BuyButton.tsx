@@ -4,7 +4,8 @@ import { useState } from "react";
 import type { CatalogItem } from "@/lib/catalog";
 
 export default function BuyButton({ product }: { product: CatalogItem }) {
-  const [size, setSize] = useState(product.sizes?.[2] ?? "");
+  // No size is picked for the customer: a silent default ships the wrong shirt.
+  const [size, setSize] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -18,6 +19,11 @@ export default function BuyButton({ product }: { product: CatalogItem }) {
   }
 
   async function buy() {
+    if (product.sizes && !size) {
+      setStatus("error");
+      setMessage("Pick a size first.");
+      return;
+    }
     setStatus("loading");
     setMessage("");
     try {
@@ -60,6 +66,9 @@ export default function BuyButton({ product }: { product: CatalogItem }) {
             onChange={(e) => setSize(e.target.value)}
             className="w-full h-11 px-3 border-[1.5px] border-[var(--line)] bg-[var(--cream-2)] text-sm text-[var(--espresso)]"
           >
+            <option value="" disabled>
+              Select size
+            </option>
             {product.sizes.map((s) => (
               <option key={s} value={s}>
                 Size {s}

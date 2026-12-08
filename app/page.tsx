@@ -6,6 +6,7 @@ import HeroVideo from "@/components/HeroVideo";
 import ProductCard from "@/components/ProductCard";
 import EmailSignup from "@/components/EmailSignup";
 import { getCatalog, categoriesFrom } from "@/lib/catalog";
+import { productGridClass } from "@/lib/products";
 import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
 import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
 import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
@@ -110,12 +111,12 @@ export default async function Home() {
         <section className="px-8 md:px-14 pt-24">
           <div className="eyebrow">Shop By Category</div>
           <h2 className="text-[42px] mt-2 leading-none mb-12">Find Your Fit</h2>
-          <div className="grid sm:grid-cols-3 gap-4 md:gap-6">
+          <div className={`grid ${tiles.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-4 md:gap-6`}>
             {tiles.map((t) => (
               <Link
                 key={t.label}
                 href={t.href}
-                className="group relative block aspect-[16/10] sm:aspect-[4/5] overflow-hidden bg-[var(--espresso)]"
+                className={`group relative block aspect-[16/10] ${tiles.length === 2 ? "" : "sm:aspect-[4/5]"} overflow-hidden bg-[var(--espresso)]`}
               >
                 <Image
                   src={t.image}
@@ -151,7 +152,7 @@ export default async function Home() {
             See the full collection
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 md:gap-x-10">
+        <div className={`grid ${productGridClass(featured.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
           {featured.map((p, i) => (
             <ProductCard key={p.slug} product={p} priority={i < 3} />
           ))}
