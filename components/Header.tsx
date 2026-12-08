@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import CartButton from "@/components/CartButton";
@@ -12,6 +12,15 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+/** How far down the page before the pinned bar takes over from the header. */
+const PIN_AFTER_PX = 150;
+
+/**
+ * The header as it sits at the top of the page, plus a slim copy pinned to the
+ * top of the screen once that one has scrolled away — so the menu and the cart
+ * are always one tap off. A copy rather than `position: sticky` because the
+ * home page's header lives inside the hero, which clips and ends.
+ */
 export default function Header({
   active,
   overlay = false,
@@ -19,7 +28,40 @@ export default function Header({
   active?: string;
   overlay?: boolean;
 }) {
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPinned(window.scrollY > PIN_AFTER_PX);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <>
+      <HeaderBar active={active} overlay={overlay} />
+      {pinned && (
+        <div className="fixed top-0 inset-x-0 z-40">
+          <div className="max-w-[1440px] mx-auto bg-[var(--cream)] shadow-[0_1px_14px_rgba(20,14,10,.12)]">
+            <HeaderBar active={active} pinned />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function HeaderBar({
+  active,
+  overlay = false,
+  pinned = false,
+}: {
+  active?: string;
+  overlay?: boolean;
+  pinned?: boolean;
+}) {
   const [open, setOpen] = useState(false);
+  const pad = pinned ? "py-1.5" : "py-5";
 
   const idleColor = overlay ? "var(--cream)" : "var(--espresso)";
   const activeColor = overlay ? "var(--amber)" : "var(--barnred)";
@@ -31,8 +73,8 @@ export default function Header({
         // Grid on desktop so the logo is truly centred regardless of how wide the
         // nav is; flex on mobile where the logo is absolutely positioned instead.
         overlay
-          ? "relative z-20 flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 py-5"
-          : "relative flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 py-5 border-b border-[var(--line)]"
+          ? `relative z-20 flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 ${pad}`
+          : `relative flex md:grid md:grid-cols-3 items-center justify-between px-6 md:px-14 ${pad} border-b border-[var(--line)]`
       }
     >
       <nav className="hidden md:flex items-center gap-8">
@@ -86,8 +128,12 @@ export default function Header({
           alt="Full'Tucky"
           width={54}
           height={54}
-          priority
-          className="object-contain md:w-[66px] md:h-[66px]"
+          priority={!pinned}
+          className={
+            pinned
+              ? "object-contain w-[42px] h-[42px]"
+              : "object-contain md:w-[66px] md:h-[66px]"
+          }
         />
       </Link>
 
