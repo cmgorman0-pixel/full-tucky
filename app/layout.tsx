@@ -47,21 +47,12 @@ export const metadata: Metadata = {
       "Kentucky-built apparel for the ones who show up early, stay late, and live full.",
     url: SITE_URL,
     locale: "en_US",
-    images: [
-      {
-        url: "/images/hero-poster.jpg",
-        width: 1600,
-        height: 844,
-        alt: "Friends around a backyard fire in Full'Tucky gear",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Full'Tucky | Beyond Southern",
     description:
       "Kentucky-built apparel for the ones who show up early, stay late, and live full.",
-    images: ["/images/hero-poster.jpg"],
   },
 };
 

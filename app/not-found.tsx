@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Seal from "@/components/Seal";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -15,7 +16,8 @@ export default function NotFound() {
 
       <section className="flex-1 flex items-center justify-center px-8 py-28 text-center">
         <div className="max-w-lg">
-          <div className="eyebrow">404</div>
+          <Seal size={104} color="var(--espresso)" className="mx-auto mb-7" />
+          <div className="accent text-[19px] text-[var(--amber-dark)]">Page not found</div>
           <h1 className="text-[56px] md:text-[68px] leading-[0.95] mt-3">
             YOU TOOK A
             <br />
