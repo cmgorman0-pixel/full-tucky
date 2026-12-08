@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ClearCartOnSuccess from "@/components/ClearCartOnSuccess";
 
 export const metadata: Metadata = {
   title: "Order Confirmed",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function CheckoutSuccess() {
   return (
     <div className="max-w-[1440px] mx-auto bg-[var(--cream)]">
+      <ClearCartOnSuccess />
       <Header active="/shop" />
 
       <div className="max-w-xl mx-auto px-8 py-28 text-center">

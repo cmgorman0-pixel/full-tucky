@@ -15,7 +15,31 @@ export type Product = {
   sizes?: string[];
   /** Gradient placeholder used only when there is no photo yet. */
   variant?: "amber" | "red" | "espresso" | "green";
+  /**
+   * Product-page content. Every field is optional and its section is simply
+   * left off the page when empty — nothing here is ever filled with a guess.
+   */
+  /** Every photo, first one is the main shot. Falls back to `image`. */
+  images?: string[];
+  /** A sentence or two about the product. */
+  description?: string;
+  /** Short bullet points (features). */
+  details?: string[];
+  /** Fabric content, e.g. "88% polyester, 12% spandex". Must match the garment label. */
+  fabric?: string;
+  /** Care instructions. */
+  care?: string;
+  /** Fit note, e.g. "Model is 6'0 and wears a Large." */
+  fit?: string;
 };
+
+export function slugify(name: string) {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 const SHIRT_SIZES = ["S", "M", "L", "XL", "XXL"];
 

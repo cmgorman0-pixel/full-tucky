@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import CartButton from "@/components/CartButton";
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -90,11 +91,9 @@ export default function Header({
         />
       </Link>
 
-      {/* Sign In and the cart icon lived here. Pulled deliberately: there are no
-          accounts and no cart, so they were dead affordances visitors would tap.
-          Bring Sign In back with the Bluegrass Dispatch forum, and the cart when
-          checkout moves off Stripe's hosted page. */}
-      <div className="hidden md:block" aria-hidden="true" />
+      {/* Sign In lived here too. Pulled deliberately: there are no accounts, so
+          it was a dead affordance. Bring it back with the Bluegrass Dispatch forum. */}
+      <CartButton color={barColor} />
 
       {open && (
         <div

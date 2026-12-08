@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Libre_Franklin } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import AnnouncementBar from "@/components/AnnouncementBar";
+import CartProvider from "@/components/CartProvider";
 import "./globals.css";
 
 const display = Bebas_Neue({
@@ -66,7 +67,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${display.variable} ${body.variable} antialiased`}>
         <AnnouncementBar />
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
