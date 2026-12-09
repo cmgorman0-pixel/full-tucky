@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import { FogHills } from "@/components/FenceHills";
 import HeroVideo from "@/components/HeroVideo";
 import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
@@ -117,28 +118,33 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FULL'TUCKY IS… — the way of life, in the brand's own lines */}
-      <section className="bg-[var(--espresso)] px-8 md:px-14 py-24 md:py-28">
-        <div className="max-w-[1240px] mx-auto">
-          <div className="accent text-[19px] text-[var(--amber)]">A way of life</div>
-          <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--cream)] mt-2">
-            FULL&apos;TUCKY IS&hellip;
-          </h2>
-          <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[oklch(35%_.03_50)] border border-[oklch(35%_.03_50)]">
-            {IS_LINES.map((line) => (
-              <li
-                key={line}
-                className={`${WIDE_ONLY.has(line) ? "hidden sm:block " : ""}bg-[var(--espresso)] px-7 py-8 md:px-9 md:py-10 font-display text-[23px] md:text-[26px] leading-[1.15] text-[var(--cream)]`}
-              >
-                {line}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 text-[15.5px] leading-relaxed text-[var(--cream-2)] max-w-xl">
-            From farm fences and bonfires to bourbon pours, ball games, and city streets. It&apos;s
-            about more than where you&apos;re from &mdash; it&apos;s the pride, the community, and
-            the everyday moments that make Kentucky home.
-          </p>
+      {/* FULL'TUCKY IS… — the way of life, in the brand's own lines, set on a
+          foggy Kentucky morning: mist behind the words, hills and fences
+          coming up out of it underneath. */}
+      <section className="relative overflow-hidden bg-[oklch(94%_0.012_90)]">
+        <FogHills className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[max(100%,900px)] max-w-none h-auto" />
+        <div className="relative z-10 px-8 md:px-14 pt-20 md:pt-24 pb-[290px] lg:pb-[calc(29vw+40px)]">
+          <div className="max-w-[1240px] mx-auto">
+            <div className="accent text-[19px] text-[var(--bluegrass)]">A way of life</div>
+            <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] mt-2">
+              FULL&apos;TUCKY IS&hellip;
+            </h2>
+            <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 border-t border-[oklch(20%_0.03_48_/_0.22)]">
+              {IS_LINES.map((line) => (
+                <li
+                  key={line}
+                  className={`${WIDE_ONLY.has(line) ? "hidden sm:block " : ""}border-b border-[oklch(20%_0.03_48_/_0.22)] py-6 font-display text-[22px] md:text-[25px] leading-[1.18] text-[var(--espresso)]`}
+                >
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 text-[15.5px] leading-relaxed text-[var(--espresso)] max-w-xl">
+              From farm fences and bonfires to bourbon pours, ball games, and city streets. It&apos;s
+              about more than where you&apos;re from &mdash; it&apos;s the pride, the community, and
+              the everyday moments that make Kentucky home.
+            </p>
+          </div>
         </div>
       </section>
 

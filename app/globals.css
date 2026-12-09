@@ -16,6 +16,9 @@
   --bluegrass: oklch(38% 0.055 152);
   --bluegrass-2: oklch(60% 0.055 148);
   --line: oklch(84% 0.025 78);
+  /* Charcoal: near-black with no brown in it. Used behind "Full'Tucky is…". */
+  --ink: oklch(17% 0.005 70);
+  --ink-line: oklch(33% 0.008 70);
 }
 
 body {
