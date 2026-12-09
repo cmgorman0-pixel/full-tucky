@@ -162,7 +162,7 @@ function HeaderBar({
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-[13px] font-semibold uppercase tracking-wide py-4 border-b last:border-b-0"
+              className="text-[13px] font-semibold uppercase tracking-wide py-4 border-b"
               style={{
                 color: active === link.href ? activeColor : idleColor,
                 borderColor: overlay ? "oklch(35% .02 50)" : "var(--line)",
@@ -171,6 +171,15 @@ function HeaderBar({
               {link.label}
             </Link>
           ))}
+          {/* The brand's one question. Phone menu only: the desktop bar has no room. */}
+          <Link
+            href="/your-tucky"
+            onClick={() => setOpen(false)}
+            className="accent text-[19px] py-4"
+            style={{ color: active === "/your-tucky" ? activeColor : overlay ? "var(--amber)" : "var(--barnred)" }}
+          >
+            What&apos;s your Tucky?
+          </Link>
         </div>
       )}
     </header>
