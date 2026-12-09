@@ -25,6 +25,23 @@ export default function CheckoutSuccess() {
         <Link href="/shop" className="btn mt-8 inline-flex">
           Back to the Shop
         </Link>
+
+        <div className="mt-16 pt-10 border-t border-[var(--line)]">
+          <div className="eyebrow">While You Wait</div>
+          <h2 className="text-[30px] mt-2">What&apos;s Your Tucky?</h2>
+          <p className="text-[var(--espresso-2)] mt-4 leading-relaxed">
+            The gear is just how we show it. Tell us about your corner of Kentucky and send a
+            photo &mdash; we run the good ones in the Bluegrass Dispatch.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/your-tucky" className="btn btn-outline">
+              Tell Us Yours
+            </Link>
+            <Link href="/bluegrass-dispatch" className="btn btn-outline">
+              Read the Dispatch
+            </Link>
+          </div>
+        </div>
       </div>
 
       <Footer />

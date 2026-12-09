@@ -132,7 +132,7 @@ export default function BluegrassDispatch({
         <h2 className="text-[34px]">Got a Story?</h2>
         <p className="text-[var(--cream-2)] max-w-lg mx-auto mt-4 leading-relaxed">
           Best backroad you&apos;ve driven, best pour you&apos;ve had, best tailgate you&apos;ve
-          thrown &mdash; send it our way and we&apos;ll run it.
+          thrown &mdash; send it our way with a photo. We run the good ones.
         </p>
         <Link href="/your-tucky" className="btn btn-cream mt-7 inline-flex">
           Send It In

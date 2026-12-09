@@ -142,11 +142,17 @@ export default async function Shop({
       <section className="bg-[var(--espresso)] text-[var(--cream)] px-8 md:px-14 py-20 text-center">
         <h2 className="text-[38px]">WHAT&apos;S YOUR TUCKY?</h2>
         <p className="text-[var(--cream-2)] max-w-lg mx-auto mt-4 leading-relaxed">
-          More styles, more stories, and the rest of the lineup are on the way.
+          The gear is how we show it. The stories are why. Tell us about your corner of
+          Kentucky &mdash; more styles are on the way either way.
         </p>
-        <Link href="/about" className="btn btn-cream mt-7 inline-flex">
-          Our Story
-        </Link>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/your-tucky" className="btn btn-cream">
+            Tell Us Yours
+          </Link>
+          <Link href="/about" className="btn btn-ghost">
+            Our Story
+          </Link>
+        </div>
       </section>
 
       <Footer hills={false} />
