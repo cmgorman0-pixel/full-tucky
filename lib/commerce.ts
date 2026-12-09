@@ -89,4 +89,4 @@ export const FREE_REFUND_SHIPPING = false;
  * promise — confirm it matches how fast orders can realistically be packed
  * before launch, and shorten or lengthen it here.
  */
-export const PROCESSING_TIME = "1–3 business days";
+export const PROCESSING_TIME = "1–2 business days";
