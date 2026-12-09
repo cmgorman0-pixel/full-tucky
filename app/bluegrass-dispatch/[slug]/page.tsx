@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getPost, posts, sortedPosts, formatPostDate } from "@/lib/dispatch";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -24,6 +25,7 @@ export function generateMetadata({
       title: post.title,
       description: post.excerpt,
       type: "article",
+      publishedTime: post.date,
       images: post.image ? [{ url: post.image }] : undefined,
     },
   };
@@ -37,15 +39,35 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
+  // Tells search engines this page is an article, as product pages do for products.
+  const url = `${SITE_URL}/bluegrass-dispatch/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    articleSection: post.category,
+    mainEntityOfPage: url,
+    url,
+    ...(post.image ? { image: [`${SITE_URL}${post.image}`] } : {}),
+    author: { "@type": "Organization", name: "Full'Tucky", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "Full'Tucky", url: SITE_URL },
+  };
+
   return (
     <div className="bg-[var(--cream)]">
       <Header active="/bluegrass-dispatch" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
 
       <article>
         <div className="max-w-3xl mx-auto px-8 pt-14">
           <Link
             href="/bluegrass-dispatch"
-            className="text-[12px] font-semibold uppercase tracking-[0.12em]"
+            className="block w-fit text-[12px] font-semibold uppercase tracking-[0.12em]"
           >
             &larr; The Bluegrass Dispatch
           </Link>

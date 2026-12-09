@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getCatalog } from "@/lib/catalog";
+import { sortedPosts } from "@/lib/dispatch";
 
 // Pick up products added in Stripe without a redeploy.
 export const revalidate = 3600;
@@ -23,9 +24,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${SITE_URL}/bluegrass-dispatch`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
+      changeFrequency: "weekly",
+      priority: 0.6,
     },
+    ...sortedPosts().map((p) => ({
+      url: `${SITE_URL}/bluegrass-dispatch/${p.slug}`,
+      lastModified: new Date(p.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     { url: `${SITE_URL}/your-tucky`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },

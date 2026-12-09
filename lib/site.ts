@@ -34,4 +34,4 @@ export const MAILING_ADDRESS = "";
 export const LEGAL_LAST_UPDATED = "December 8, 2026";
 
 /** Instagram profile URL. Leave empty to hide the "Follow along" link. */
-export const INSTAGRAM_URL = "";
+export const INSTAGRAM_URL = "https://www.instagram.com/fulltucky/";

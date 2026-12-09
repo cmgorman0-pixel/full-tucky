@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Hills from "@/components/Hills";
-import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib/site";
+import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
 
 export default function Footer({ hills = true }: { hills?: boolean }) {
   return (
@@ -31,6 +31,16 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
             <Link href="/bluegrass-dispatch" className="text-[var(--cream-2)] py-3">Bluegrass Dispatch</Link>
             <Link href="/your-tucky" className="text-[var(--cream-2)] py-3">What&apos;s Your Tucky?</Link>
             <Link href="/contact" className="text-[var(--cream-2)] py-3">Contact</Link>
+            {INSTAGRAM_URL && (
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--cream-2)] py-3"
+              >
+                Instagram
+              </a>
+            )}
           </div>
         </div>
 
