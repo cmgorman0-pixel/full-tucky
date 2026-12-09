@@ -8,7 +8,7 @@ import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch
 export const metadata: Metadata = {
   title: "The Bluegrass Dispatch",
   description:
-    "Stories worth telling. Miles worth driving. Trail tips, tailgate lore, bourbon runs, and backroad finds from the people who make Kentucky what it is.",
+    "Stories worth telling. Miles worth driving. Work, land, people, and pride — Kentucky life told honestly, by the people living it.",
 };
 
 export default function BluegrassDispatch({

@@ -5,7 +5,7 @@
  * Categories come from the Bluegrass Dispatch positioning doc.
  *
  * NOTE: the seeded entries below are drawn from Full'Tucky's own existing brand
- * copy (the website content and t-shirt description docs) — not invented stories.
+ * copy (the website content and brand docs) — not invented stories.
  * Replace or expand them with real trail tips, tailgate lore, and road finds.
  */
 

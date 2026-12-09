@@ -83,18 +83,18 @@ export default function ContactForm() {
         className="absolute left-[-9999px] w-px h-px opacity-0"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5">
         <div>
           <label className={label} htmlFor="firstName">
             First Name
           </label>
-          <input id="firstName" name="firstName" className={field} type="text" required />
+          <input id="firstName" name="firstName" className={field} type="text" autoComplete="given-name" required />
         </div>
         <div>
           <label className={label} htmlFor="lastName">
             Last Name
           </label>
-          <input id="lastName" name="lastName" className={field} type="text" />
+          <input id="lastName" name="lastName" className={field} type="text" autoComplete="family-name" />
         </div>
       </div>
 
@@ -103,21 +103,21 @@ export default function ContactForm() {
           <label className={label} htmlFor="email">
             Email
           </label>
-          <input id="email" name="email" className={field} type="email" required />
+          <input id="email" name="email" className={field} type="email" autoComplete="email" required />
         </div>
         <div>
           <label className={label} htmlFor="phone">
-            Phone
+            Phone <span className="normal-case tracking-normal font-normal opacity-70">(optional)</span>
           </label>
-          <input id="phone" name="phone" className={field} type="tel" />
+          <input id="phone" name="phone" className={field} type="tel" autoComplete="tel" />
         </div>
       </div>
 
       <div>
         <label className={label} htmlFor="company">
-          Company Name
+          Company <span className="normal-case tracking-normal font-normal opacity-70">(optional)</span>
         </label>
-        <input id="company" name="company" className={field} type="text" />
+        <input id="company" name="company" className={field} type="text" autoComplete="organization" />
       </div>
 
       <div>
