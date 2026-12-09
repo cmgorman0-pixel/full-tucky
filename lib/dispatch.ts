@@ -34,6 +34,23 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "cats-cards-and-the-handshake-after",
+    title: "Cats, Cards, and the Handshake After",
+    category: "Beyond Southern Stories",
+    date: "2026-12-08",
+    excerpt:
+      "The only argument in Kentucky that ends with both sides still invited to supper.",
+    image: "/images/lifestyle/downtown-group.jpg",
+    body: [
+      "There are houses in this state where a marriage is described as mixed, and nobody means religion.",
+      "Blue or red. You're born into it, or you marry into it, or you moved here and somebody handed you a side before you'd finished unpacking. There's no opting out. Saying you don't follow basketball in Kentucky is like saying you don't have a preference about weather.",
+      "For one week a year it gets loud. Group texts go quiet between certain people. Somebody's uncle says something at the table that he'll be reminded of until spring. Flags go up on porches that face each other across the same street.",
+      "And then the game ends, and here's the part outsiders miss: everybody still shows up. The same two people who wouldn't speak on Saturday are under the same truck hood on Sunday, because the truck doesn't care who won. The same families fill the same pews, the same bleachers, the same folding chairs in the same backyard.",
+      "That's the thing about this place that doesn't fit on a map. East to west, city to country, we'll argue about nearly anything: basketball, barbecue, which county has the best lake. But the argument was never the point. It's how we keep talking to each other.",
+      "Pick your color. Wear it loud. Shake hands after.",
+    ],
+  },
+  {
     slug: "behind-the-shoot-golden-hour",
     title: "Behind the Shoot: Golden Hour, One Fire, Forty-One Clips",
     category: "Field Notes",
