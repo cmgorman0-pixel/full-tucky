@@ -40,8 +40,8 @@ export default function BluegrassDispatch({
           Stories worth telling. Miles worth driving.
         </p>
         <p className="text-[var(--espresso-2)] mt-4 max-w-xl leading-relaxed text-[15px]">
-          The storytelling heart of Full&apos;Tucky &mdash; favorite trails, campfire memories,
-          hidden gems, and slices of Kentucky life.
+          Documenting a way of life that doesn&apos;t need dressing up &mdash; work, land, people,
+          stories, mistakes, pride, and progress, told honestly.
         </p>
       </section>
 
@@ -128,6 +128,39 @@ export default function BluegrassDispatch({
           )}
         </section>
       )}
+
+      {/* WHAT THE DISPATCH IS (AND ISN'T) — from the Dispatch's own pinned post */}
+      <section className="px-8 md:px-14 py-20 border-t border-[var(--line)]">
+        <div className="max-w-[1000px] mx-auto grid md:grid-cols-2 gap-x-16 gap-y-10">
+          <div>
+            <div className="eyebrow">House Rules</div>
+            <h2 className="text-[34px] mt-2.5 leading-none">What The Dispatch Is</h2>
+            <p className="text-[var(--espresso-2)] mt-5 leading-relaxed">
+              Photos, short essays, observations, local stories, and conversations. Some polished.
+              Some rough. All real.
+            </p>
+            <p className="text-[var(--espresso-2)] mt-4 leading-relaxed">
+              If you&apos;re here because you respect craft, community, independence, and the long
+              view &mdash; you&apos;re in the right place.
+            </p>
+          </div>
+          <div>
+            <div className="eyebrow">And What It Isn&apos;t</div>
+            <ul className="mt-4 border-t border-[var(--line)]">
+              {["Political posturing", "Culture-war bait", "Merch spam", "Influencer noise"].map(
+                (line) => (
+                  <li
+                    key={line}
+                    className="border-b border-[var(--line)] py-4 font-display text-[21px] text-[var(--espresso)]"
+                  >
+                    Not {line.toLowerCase()}.
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* COMMUNITY NOTE */}
       <section className="bg-[var(--espresso)] text-[var(--cream)] px-8 md:px-14 py-20 text-center">

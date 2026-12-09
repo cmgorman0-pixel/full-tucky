@@ -27,6 +27,7 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
           <div className="flex flex-col mt-2 text-sm">
             <Link href="/shop" className="text-[var(--cream-2)] py-3">Shop</Link>
             <Link href="/about" className="text-[var(--cream-2)] py-3">About</Link>
+            <Link href="/lookbook" className="text-[var(--cream-2)] py-3">Lookbook</Link>
             <Link href="/bluegrass-dispatch" className="text-[var(--cream-2)] py-3">Bluegrass Dispatch</Link>
             <Link href="/your-tucky" className="text-[var(--cream-2)] py-3">What&apos;s Your Tucky?</Link>
             <Link href="/contact" className="text-[var(--cream-2)] py-3">Contact</Link>

@@ -57,7 +57,7 @@ export default async function Shop({
           </h1>
           <p className="text-[var(--cream-2)] mt-4 max-w-lg text-[15px] leading-relaxed">
             {anyPriced
-              ? `Clean fits, bold detail.${FREE_SHIPPING_LINE ? ` ${FREE_SHIPPING_LINE}.` : ""}`
+              ? `Kentucky born. Everywhere worn.${FREE_SHIPPING_LINE ? ` ${FREE_SHIPPING_LINE}.` : ""}`
               : "Clean fits, bold detail. An early look — pricing and checkout aren't live yet."}
           </p>
         </div>

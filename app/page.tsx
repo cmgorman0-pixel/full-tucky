@@ -40,7 +40,7 @@ const IS_LINES = [
   "Arguing Cats vs. Cards, but shaking hands after.",
   "Calling in “sick” for Derby Friday.",
   "Bonfires that burn till the guitars come out.",
-  "Passing down the old rod and reel from your granddad.",
+  "Leaning on a horse fence, talking about tomorrow.",
   "Neighbors who show up when your truck won’t start.",
   "“Where you from?” answered with pride, not a map.",
   "Kentucky roots, worn like your favorite hat.",
@@ -59,7 +59,7 @@ const COMMUNITY = [
 const WIDE_ONLY = new Set([
   "A truck bed full of tools on Friday, and coolers on Saturday.",
   "Bonfires that burn till the guitars come out.",
-  "Passing down the old rod and reel from your granddad.",
+  "Leaning on a horse fence, talking about tomorrow.",
 ]);
 
 export default async function Home() {
@@ -149,7 +149,10 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-10 text-[15.5px] leading-relaxed text-[var(--espresso)] max-w-xl">
+            <p className="accent mt-10 text-[21px] md:text-[24px] leading-snug text-[var(--bluegrass)] max-w-2xl">
+              Where hard work meets good bourbon, and the view always ends in rolling hills.
+            </p>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--espresso)] max-w-xl">
               From farm fences and bonfires to bourbon pours, ball games, and city streets. It&apos;s
               about more than where you&apos;re from &mdash; it&apos;s the pride, the community, and
               the everyday moments that make Kentucky home.
@@ -345,9 +348,9 @@ export default async function Home() {
             BE KENTUCKY.
           </h2>
           <p className="text-base leading-relaxed text-[var(--cream-2)] mt-6 max-w-lg">
-            A brand every Kentuckian can see themselves in &mdash; east to west, city to country,
-            Cards and Cats, young and old. Told straight, worn with pride, and built into a
-            community that feels like family.
+            For the ones who take pride in where they&apos;re from, who live full and stand a
+            little taller because of it. A reminder that pride, grit, and good times still mean
+            something.
           </p>
           <Link href="/about" className="btn btn-cream mt-8 inline-flex">
             Read Our Story

@@ -190,19 +190,11 @@ export default function About() {
             Cards and Cats, young and old. Welcome to the Full&apos;Tucky Collective.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mt-9">
-            <Link href="/shop" className="btn btn-cream">
-              Shop the Collection
+            <Link href="/your-tucky" className="btn btn-cream">
+              Tell Us Yours
             </Link>
-            <Link
-              href="/bluegrass-dispatch"
-              className="btn"
-              style={{
-                background: "transparent",
-                border: "1.5px solid var(--cream-2)",
-                color: "var(--cream)",
-              }}
-            >
-              Read the Dispatch
+            <Link href="/shop" className="btn btn-ghost">
+              Shop the Collection
             </Link>
           </div>
         </div>
