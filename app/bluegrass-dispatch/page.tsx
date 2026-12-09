@@ -19,6 +19,8 @@ export default function BluegrassDispatch({
   const all = sortedPosts();
   const active = searchParams?.category;
   const posts = active ? all.filter((p) => p.category === active) : all;
+  // Only offer a category once it has a story in it: an empty tab is a dead end.
+  const categories = DISPATCH_CATEGORIES.filter((c) => all.some((p) => p.category === c));
   const [lead, ...rest] = posts;
 
   return (
@@ -47,7 +49,7 @@ export default function BluegrassDispatch({
       <div className="px-8 md:px-14 pt-8">
         <div className="flex flex-wrap items-center gap-2.5">
           <Chip href="/bluegrass-dispatch" label="All" active={!active} />
-          {DISPATCH_CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <Chip
               key={c}
               href={`/bluegrass-dispatch?category=${encodeURIComponent(c)}`}

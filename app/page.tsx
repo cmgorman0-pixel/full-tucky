@@ -49,10 +49,10 @@ const IS_LINES = [
 // Real shoot photography only — never stock images of people in the product.
 const COMMUNITY = [
   { src: "/images/lifestyle/hat-back.jpg", alt: "Full'Tucky trucker hat, seen from behind" },
-  { src: "/images/dispatch/campfire.jpg", alt: "Backyard fire on a Kentucky evening" },
+  { src: "/images/lifestyle/slate-walk.jpg", alt: "Full'Tucky hoodie, walking downtown" },
   { src: "/images/lifestyle/street-band.jpg", alt: "Full'Tucky crew on a Louisville street" },
-  { src: "/images/dispatch/backroad.jpg", alt: "A Kentucky back road" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
+  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full'Tucky hat on a Kentucky main street" },
   { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
 ];
 
@@ -122,8 +122,18 @@ export default async function Home() {
           foggy Kentucky morning: mist behind the words, hills and fences
           coming up out of it underneath. */}
       <section className="relative overflow-hidden bg-[oklch(94%_0.012_90)]">
-        <FogHills className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[max(100%,900px)] max-w-none h-auto" />
-        <div className="relative z-10 px-8 md:px-14 pt-20 md:pt-24 pb-[290px] lg:pb-[calc(29vw+40px)]">
+        <FogHills className="absolute inset-0 w-full h-full" />
+        {/* A wash of the mist colour over the drawing, heavier at the top, so
+            the words read cleanly with the hills still showing behind them. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, oklch(94% 0.012 90 / .92), oklch(94% 0.012 90 / .82) 55%, oklch(94% 0.012 90 / .62))",
+          }}
+        />
+        <div className="relative z-10 px-8 md:px-14 pt-20 md:pt-24 pb-28 md:pb-40">
           <div className="max-w-[1240px] mx-auto">
             <div className="accent text-[19px] text-[var(--bluegrass)]">A way of life</div>
             <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] mt-2">
@@ -266,35 +276,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ROOTED WHERE IT MATTERS */}
-      <section className="grid md:grid-cols-2">
-        <div className="relative min-h-[340px] md:min-h-[520px]">
-          <Image
-            src="/images/lifestyle/downtown-walk.jpg"
-            alt="Three friends in Full'Tucky gear crossing a downtown Kentucky street"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col justify-center px-8 md:px-16 py-16 bg-[var(--cream-2)]">
-          <div className="eyebrow">Our Roots</div>
-          <h2 className="text-[40px] mt-2.5">Rooted Where It Matters</h2>
-          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4.5 max-w-md">
-            We didn&apos;t make this to fit in &mdash; we made it to stand out. Kentucky has a
-            culture all its own, and we&apos;re not watering it down. Our designs pull from
-            what&apos;s real: the rolling hills, the horse barns, the Friday night lights, the
-            sound of gravel under your boots.
-          </p>
-          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-3.5 max-w-md">
-            We keep things simple &mdash; clean fits, bold detail. Because when you live
-            Full&apos;Tucky, you don&apos;t have to shout to be heard. You just have to wear it.
-          </p>
-        </div>
-      </section>
-
       {/* WEAR IT PROUD — the gear, after the way of life */}
-      <section className="px-8 md:px-14 pt-24 pb-20">
+      <section className="px-8 md:px-14 pt-4 pb-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-14">
           <div>
             <div className="eyebrow">The Gear</div>
