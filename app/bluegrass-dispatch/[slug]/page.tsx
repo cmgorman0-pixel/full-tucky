@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DispatchInvite from "@/components/DispatchInvite";
+import BrandFilm from "@/components/BrandFilm";
 import ShareStory from "@/components/ShareStory";
 import { getPost, posts, sortedPosts, formatPostDate } from "@/lib/dispatch";
 import { SITE_URL } from "@/lib/site";
@@ -102,6 +103,11 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
               {para}
             </p>
           ))}
+          {post.film && (
+            <div className="mt-10">
+              <BrandFilm />
+            </div>
+          )}
           <div className="mt-10">
             <ShareStory title={post.title} url={url} />
           </div>

@@ -130,7 +130,7 @@ function HeaderBar({
           className={
             pinned
               ? "relative block overflow-hidden w-[46px] h-[46px] md:w-[54px] md:h-[54px]"
-              : "relative block overflow-hidden w-[62px] h-[62px] md:w-[96px] md:h-[96px]"
+              : "relative block overflow-hidden w-[56px] h-[56px] md:w-[96px] md:h-[96px]"
           }
         >
           <Image

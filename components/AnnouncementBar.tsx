@@ -31,7 +31,8 @@ export default function AnnouncementBar() {
           </span>
         ))}
       </div>
-      <div className="md:hidden" aria-live="polite">
+      {/* Not announced: a line that changes every few seconds would talk over the page. */}
+      <div className="md:hidden">
         <span key={i} className="inline-block animate-[fadeIn_.5s_ease]">
           {MESSAGES[i]}
         </span>

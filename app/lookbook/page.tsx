@@ -4,6 +4,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Seal from "@/components/Seal";
+import { STORE_LINKS } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Lookbook",
@@ -11,51 +12,52 @@ export const metadata: Metadata = {
     "The first Full'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
 };
 
-// Real stills from the May 2026 shoot only. Tags name the kind of product in
-// the frame and link to that part of the shop.
-const HOODIES = { label: "Hoodies", href: "/shop?category=Hoodies" };
-const HATS = { label: "Hats", href: "/shop?category=Hats" };
-type Tag = typeof HOODIES;
+// Real stills from the May 2026 shoot only. Tags name what is worn in the
+// frame and open that item in the store.
+const HOODIE = { label: "Sun Hoodie", href: STORE_LINKS.hoodie };
+const TRUCKER = { label: "Bluegrass Trucker", href: STORE_LINKS.trucker };
+const BOURBON = { label: "Bourbon Hat", href: STORE_LINKS.bourbon };
+type Tag = typeof HOODIE;
 type Frame = { src: string; alt: string; caption: string; tags: Tag[] };
 
 const MAIN_STREET: Frame = {
   src: "/images/lifestyle/downtown-group.jpg",
   alt: "Three friends in Full'Tucky hoodies and hats on a downtown street",
   caption: "Main street, late light.",
-  tags: [HOODIES, HATS],
+  tags: [HOODIE, TRUCKER, BOURBON],
 };
 const PAIR_ONE: Frame[] = [
   {
     src: "/images/lifestyle/hat-back.jpg",
     alt: "The back of a Full'Tucky cap, embroidered Beyond Southern",
     caption: "Beyond Southern, stitched on the back.",
-    tags: [HATS],
+    tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/statement-band.jpg",
     alt: "A woman in a Full'Tucky hoodie and trucker hat downtown at dusk",
     caption: "Nobody doing anything special.",
-    tags: [HOODIES, HATS],
+    tags: [HOODIE, TRUCKER],
   },
 ];
 const FIRE: Frame = {
   src: "/images/dispatch/campfire.jpg",
   alt: "Friends around a backyard fire pit in Full'Tucky gear",
   caption: "Backyard fire, until the light went.",
-  tags: [HOODIES, HATS],
+  tags: [HOODIE, BOURBON],
 };
 const PAIR_TWO: Frame[] = [
   {
     src: "/images/lifestyle/street-band.jpg",
     alt: "Full'Tucky gear worn on a Kentucky main street",
     caption: "People who actually know each other.",
-    tags: [HATS],
+    tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/downtown-walk.jpg",
     alt: "Three friends in Full'Tucky gear crossing a downtown street",
     caption: "Crossing at the light.",
-    tags: [HOODIES, HATS],
+    tags: [HOODIE, TRUCKER, BOURBON],
   },
 ];
 
@@ -64,34 +66,35 @@ const DETAILS: Frame[] = [
     src: "/images/lifestyle/slate-detail.jpg",
     alt: "A slate Full'Tucky hoodie with sunglasses hung on the collar",
     caption: "Shades on the collar, nowhere to be.",
-    tags: [HOODIES],
+    tags: [HOODIE],
   },
   {
     src: "/images/lifestyle/sage-hat-back.jpg",
     alt: "A sage Full'Tucky trucker hat worn backwards, leather patch showing",
     caption: "Worn backwards, patch out.",
-    tags: [HATS],
+    tags: [TRUCKER],
   },
 ];
 const STONE: Frame = {
   src: "/images/lifestyle/stone-detail.jpg",
   alt: "The chest patch on a stone Full'Tucky hoodie",
   caption: "The patch, up close.",
-  tags: [HOODIES],
+  tags: [HOODIE],
 };
 
 function Caption({ frame }: { frame: Frame }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-4">
       <p className="accent text-[17px] text-[var(--espresso)]">{frame.caption}</p>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
         {frame.tags.map((t) => (
           <Link
             key={t.label}
             href={t.href}
-            className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[var(--espresso)] border-b border-[var(--copper)] pb-0.5 hover:text-[var(--barnred)]"
+            aria-label={`Shop the ${t.label}`}
+            className="py-1.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[var(--espresso)] underline decoration-[var(--copper)] underline-offset-4 hover:text-[var(--barnred)]"
           >
-            Shop {t.label}
+            {t.label}
           </Link>
         ))}
       </div>

@@ -29,7 +29,9 @@ export const metadata: Metadata = {
     template: "%s | Full'Tucky",
   },
   description:
-    "It's not just southern, it's Full'Tucky. Kentucky-built apparel for the ones who show up early, stay late, and live full. Based in Louisville, KY.",
+    "It's not just southern, it's Full'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full. Based in Louisville, KY.",
+  // "./" is each page's own address on the one real domain.
+  alternates: { canonical: "./" },
   keywords: [
     "Full'Tucky",
     "Kentucky apparel",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     siteName: "Full'Tucky",
     title: "Full'Tucky | Beyond Southern",
     description:
-      "Kentucky-built apparel for the ones who show up early, stay late, and live full.",
+      "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
     url: SITE_URL,
     locale: "en_US",
   },
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Full'Tucky | Beyond Southern",
     description:
-      "Kentucky-built apparel for the ones who show up early, stay late, and live full.",
+      "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
   },
 };
 
@@ -63,8 +65,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${display.variable} ${body.variable} ${accent.variable} antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--cream)] focus:px-5 focus:py-3 focus:font-semibold focus:text-[var(--espresso)]"
+        >
+          Skip to content
+        </a>
         <AnnouncementBar />
-        {children}
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
       </body>
     </html>
   );

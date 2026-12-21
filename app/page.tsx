@@ -9,11 +9,18 @@ import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
 import Seal from "@/components/Seal";
 import EmailSignup from "@/components/EmailSignup";
-import { STORE_ITEMS } from "@/lib/store";
+import { STORE_ITEMS, STORE_URL } from "@/lib/store";
 import { questionOfTheWeek } from "@/lib/porch";
 import { productGridClass } from "@/lib/products";
 import { RETURN_WINDOW_DAYS, SHIPPING_FLAT_LABEL, FREE_SHIPPING_MIN_LABEL } from "@/lib/commerce";
-import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  INSTAGRAM_URL,
+  LEGAL_ENTITY,
+  SITE_LOCATION,
+  SITE_TAGLINE,
+  SITE_URL,
+} from "@/lib/site";
 import { sortedPosts } from "@/lib/dispatch";
 import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
 
@@ -62,8 +69,32 @@ const WIDE_ONLY = new Set([
   "Leaning on a horse fence, talking about tomorrow.",
 ]);
 
-export default function Home() {
+// Tells search engines who this is and which store and Instagram are ours.
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: "Full'Tucky",
+      legalName: LEGAL_ENTITY,
+      slogan: SITE_TAGLINE,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/fulltucky-logo-dark.png`,
+      email: CONTACT_EMAIL,
+      sameAs: [INSTAGRAM_URL, STORE_URL].filter(Boolean),
+    },
+    {
+      "@type": "WebSite",
+      name: "Full'Tucky",
+      alternateName: "Full Tucky",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#org` },
+    },
+  ],
+};
 
+export default function Home() {
   // Lead with the community post; the brand's own posts follow.
   const all = sortedPosts();
   const stories = [
@@ -73,6 +104,11 @@ export default function Home() {
 
   return (
     <div className="bg-[var(--cream)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c") }}
+      />
+
       {/* HERO */}
       <section className="relative min-h-[92vh] flex flex-col overflow-hidden bg-gradient-to-br from-[oklch(62%_.14_60)] to-[oklch(28%_.05_40)]">
         <HeroVideo />
@@ -93,9 +129,9 @@ export default function Home() {
               Kentucky &mdash; Beyond Southern
             </div>
             <h1 className="text-[58px] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
-              IT&apos;S NOT JUST
+              IT&apos;S NOT JUST{" "}
               <br />
-              SOUTHERN.
+              SOUTHERN.{" "}
               <br />
               IT&apos;S FULL&apos;TUCKY.
             </h1>
