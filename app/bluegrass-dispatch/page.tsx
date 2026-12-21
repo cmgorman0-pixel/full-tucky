@@ -4,6 +4,8 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DispatchInvite from "@/components/DispatchInvite";
+import FrontPorch from "@/components/FrontPorch";
+import { answers, questionOfTheWeek } from "@/lib/porch";
 import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch";
 
 export const metadata: Metadata = {
@@ -45,6 +47,8 @@ export default function BluegrassDispatch({
           stories, mistakes, pride, and progress, told honestly.
         </p>
       </section>
+
+      {!active && <FrontPorch question={questionOfTheWeek()} answers={answers} />}
 
       {/* CATEGORY FILTER */}
       <div className="px-8 md:px-14 pt-8">
@@ -148,7 +152,7 @@ export default function BluegrassDispatch({
           <div>
             <div className="eyebrow">And What It Isn&apos;t</div>
             <ul className="mt-4 border-t border-[var(--line)]">
-              {["Political posturing", "Culture-war bait", "Merch spam", "Influencer noise"].map(
+              {["Political posturing", "Culture-war bait", "Picking on people", "Merch spam", "Influencer noise"].map(
                 (line) => (
                   <li
                     key={line}

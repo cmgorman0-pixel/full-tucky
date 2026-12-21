@@ -54,6 +54,8 @@ export async function POST(req: Request) {
   const rawStory = form.get("story");
   const story = (typeof rawStory === "string" ? rawStory : "").trim().slice(0, 3000);
   const mayShare = form.get("share") === "yes";
+  // Set only by the Front Porch: the question of the week this answers.
+  const question = oneLine(form.get("question"), 200);
 
   if (!name || !email || !story) {
     return NextResponse.json(
@@ -94,9 +96,10 @@ export async function POST(req: Request) {
   <div style="max-width:520px;margin:32px auto;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     <div style="background:#2A211A;padding:20px 28px;">
       <div style="font-size:16px;font-weight:700;color:#FAF4E8;letter-spacing:0.5px;">FULL&#39;TUCKY</div>
-      <div style="font-size:11px;color:rgba(250,244,232,0.6);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">What&#39;s Your Tucky? &mdash; a new story</div>
+      <div style="font-size:11px;color:rgba(250,244,232,0.6);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">${question ? "The Front Porch &mdash; a new answer" : "What&#39;s Your Tucky? &mdash; a new story"}</div>
     </div>
     <div style="padding:24px 28px;font-size:14px;color:#2A211A;line-height:1.6;">
+      ${question ? `<p style="margin:0 0 8px;"><strong>Question:</strong> ${escHtml(question)}</p>` : ""}
       <p style="margin:0 0 8px;"><strong>Name:</strong> ${escHtml(name)}</p>
       ${town ? `<p style="margin:0 0 8px;"><strong>Where:</strong> ${escHtml(town)}</p>` : ""}
       <p style="margin:0 0 8px;"><strong>Email:</strong> ${escHtml(email)}</p>
@@ -123,7 +126,7 @@ export async function POST(req: Request) {
         from: fromEmail,
         to: [CONTACT_EMAIL],
         reply_to: email,
-        subject: `Full'Tucky — a Tucky story from ${name}${town ? ` (${town})` : ""}`,
+        subject: `Full'Tucky — ${question ? "a porch answer" : "a Tucky story"} from ${name}${town ? ` (${town})` : ""}`,
         html,
         ...(photo
           ? { attachments: [{ filename: "tucky-photo.jpg", content: photo.toString("base64") }] }

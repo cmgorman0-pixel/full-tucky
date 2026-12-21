@@ -29,7 +29,7 @@ export default function Privacy() {
         </li>
         <li>
           <strong>What&apos;s Your Tucky?:</strong> your name, email address, town, story, and a
-          photo if you add one.
+          photo if you add one. The question of the week asks for the same, without the photo.
         </li>
         <li>
           <strong>Email signup:</strong> your email address.
