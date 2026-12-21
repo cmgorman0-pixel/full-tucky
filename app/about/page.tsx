@@ -140,7 +140,7 @@ export default function About() {
           <h2 className="text-[38px] mt-2.5 leading-tight">No Cut Corners</h2>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
             We wouldn&apos;t be Full&apos;Tucky if we cut corners. Every piece is designed here
-            in Louisville, with details that mean something.
+            in Kentucky, with details that mean something.
           </p>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
             Whether it&apos;s a hat that breaks in perfectly or a hoodie that feels like

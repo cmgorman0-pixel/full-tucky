@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     template: "%s | Full'Tucky",
   },
   description:
-    "It's not just southern, it's Full'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full. Based in Louisville, KY.",
+    "It's not just southern, it's Full'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full.",
   // "./" is each page's own address on the one real domain.
   alternates: { canonical: "./" },
   keywords: [
     "Full'Tucky",
     "Kentucky apparel",
-    "Louisville clothing brand",
+    "Kentucky clothing brand",
     "Beyond Southern",
     "Kentucky hoodies",
     "Kentucky hats",

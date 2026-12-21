@@ -11,7 +11,7 @@ import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib
 export const metadata = pageMeta({
   title: "Contact",
   description:
-    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full'Tucky in Louisville, KY.",
+    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full'Tucky.",
   path: "/contact",
 });
 

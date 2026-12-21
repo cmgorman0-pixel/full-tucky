@@ -57,7 +57,7 @@ const IS_LINES = [
 const COMMUNITY = [
   { src: "/images/lifestyle/hat-back.jpg", alt: "Full'Tucky trucker hat, seen from behind" },
   { src: "/images/lifestyle/slate-walk.jpg", alt: "Full'Tucky hoodie, walking downtown" },
-  { src: "/images/lifestyle/street-band.jpg", alt: "Full'Tucky crew on a Louisville street" },
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full'Tucky crew on a Kentucky main street" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
   { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full'Tucky hat on a Kentucky main street" },
   { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },

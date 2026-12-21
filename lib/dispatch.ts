@@ -95,7 +95,7 @@ export const posts: Post[] = [
     // No fabric or "made in" claims in this post: those belong on the product
     // they are true of, matching its label.
     body: [
-      "We wouldn't be Full'Tucky if we cut corners. Every piece is designed here in Louisville, and it isn't just clothing — it's a statement. You're wearing Kentucky pride and a commitment to doing things better.",
+      "We wouldn't be Full'Tucky if we cut corners. Every piece is designed here in Kentucky, and it isn't just clothing — it's a statement. You're wearing Kentucky pride and a commitment to doing things better.",
       "Every piece we design is built with purpose. Details that mean something. We don't overthink it — we just do it right. Whether it's a hat that breaks in perfectly or a hoodie that feels like it's been yours for years, everything we make is meant to last and meant to represent.",
       "Our inspiration runs deep — bourbon barrels, horse fences, gravel drives, and that unmistakable Kentucky toughness. We're not chasing mass-produced style; we're creating something that feels like home.",
     ],

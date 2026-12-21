@@ -163,7 +163,7 @@ export default function Lookbook() {
         <Header active="/lookbook" overlay />
         <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 flex items-end justify-between gap-8">
           <div>
-            <div className="accent text-[19px] text-[var(--cream)]">Louisville, Kentucky &mdash; May 2026</div>
+            <div className="accent text-[19px] text-[var(--cream)]">Kentucky &mdash; May 2026</div>
             <h1 className="text-[64px] md:text-[112px] leading-[0.88] text-[var(--cream)] mt-2">
               THE FIRST
               <br />
