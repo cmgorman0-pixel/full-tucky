@@ -26,9 +26,8 @@ export default function Faq() {
       <h2>How do the hoodies fit?</h2>
       <p>
         Our lightweight outdoor hoodies are a unisex retail cut &mdash; not boxy, not slim. If you&apos;re
-        between sizes or want more room to layer, size up. A full size guide with real garment
-        measurements is coming; until then, email us and we&apos;ll tell you straight what
-        we&apos;d order.
+        between sizes or want more room to layer, size up. Still not sure? Email us
+        and we&apos;ll tell you straight what we&apos;d order.
       </p>
 
       <h2>Is there a deal on hats?</h2>

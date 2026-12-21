@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import DispatchInvite from "@/components/DispatchInvite";
 import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch";
 
 export const metadata: Metadata = {
@@ -162,17 +163,7 @@ export default function BluegrassDispatch({
         </div>
       </section>
 
-      {/* COMMUNITY NOTE */}
-      <section className="bg-[var(--espresso)] text-[var(--cream)] px-8 md:px-14 py-20 text-center">
-        <h2 className="text-[34px]">Got a Story?</h2>
-        <p className="text-[var(--cream-2)] max-w-lg mx-auto mt-4 leading-relaxed">
-          Best backroad you&apos;ve driven, best pour you&apos;ve had, best tailgate you&apos;ve
-          thrown &mdash; send it our way with a photo. We run the good ones.
-        </p>
-        <Link href="/your-tucky" className="btn btn-cream mt-7 inline-flex">
-          Send It In
-        </Link>
-      </section>
+      <DispatchInvite />
 
       <Footer />
     </div>

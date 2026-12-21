@@ -289,6 +289,9 @@ export default async function Home() {
               The clothing is how we show it. Hats and hoodies for the tailgate, the backyard fire,
               and the back road home.
             </p>
+            <p className="text-[15.5px] font-semibold text-[var(--espresso)] mt-3">
+              Any two hats, $50.
+            </p>
           </div>
           <Link
             href="/shop"

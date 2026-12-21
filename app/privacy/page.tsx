@@ -19,10 +19,22 @@ export default function Privacy() {
 
       <h2>What we collect</h2>
       <p>
-        The only information we ask you for is what you type into our contact form: your first
-        and last name, email address, phone number, business name, and your message. You choose
-        what to share, and nothing on this site requires you to create an account.
+        We only collect what you choose to send us, and nothing on this site requires you to
+        create an account:
       </p>
+      <ul>
+        <li>
+          <strong>Contact form:</strong> your name, email address, and message, plus a phone number
+          and business name if you add them.
+        </li>
+        <li>
+          <strong>What&apos;s Your Tucky?:</strong> your name, email address, town, story, and a
+          photo if you add one.
+        </li>
+        <li>
+          <strong>Email signup:</strong> your email address.
+        </li>
+      </ul>
       <p>
         Like most websites, our hosting provider automatically logs basic technical information
         such as IP addresses and browser type as part of serving and securing the site.
@@ -30,7 +42,8 @@ export default function Privacy() {
 
       <h2>What we don&apos;t collect</h2>
       <p>
-        This site does not take payments, so we never receive or store card or bank details. We
+        This site does not take payments. Our shop runs on Square, so what you enter when you
+        place an order goes to Square, and we never see or store your card number. We
         don&apos;t run advertising trackers, and we don&apos;t sell or rent your information to
         anyone.
       </p>
@@ -38,13 +51,17 @@ export default function Privacy() {
       <h2>How we use it</h2>
       <p>
         We use what you send us to respond to your message and to follow up about your question,
-        order, or inquiry. That&apos;s it.
+        order, or inquiry. If you join the email list, we use your address to send you the
+        Dispatch and news about our gear, and you can ask us to take you off at any time. We
+        only share your story or photo on the site or social media if you checked the box that
+        says we can, or told us yes when we asked.
       </p>
 
       <h2>Who we share it with</h2>
       <p>
         We share information only with the service providers that make this site run &mdash; for
-        example, our website host &mdash; and only as needed to operate it. We may also disclose
+        example, our website host, the service that delivers form messages to our inbox, and
+        Square for orders &mdash; and only as needed to operate it. We may also disclose
         information where the law requires it.
       </p>
 
@@ -57,7 +74,7 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>
         We keep contact messages only as long as we need them to respond and maintain our
-        business records.
+        business records. We keep your email address on our list until you ask us to remove it.
       </p>
 
       <h2>Your choices</h2>

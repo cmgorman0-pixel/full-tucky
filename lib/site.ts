@@ -31,7 +31,7 @@ export const CONTACT_PHONE = "";
 export const MAILING_ADDRESS = "";
 
 /** Date the legal pages were last edited. Bump when their text changes. */
-export const LEGAL_LAST_UPDATED = "December 8, 2026";
+export const LEGAL_LAST_UPDATED = "December 21, 2026";
 
 /** Instagram profile URL. Leave empty to hide the "Follow along" link. */
 export const INSTAGRAM_URL = "https://www.instagram.com/fulltucky/";
