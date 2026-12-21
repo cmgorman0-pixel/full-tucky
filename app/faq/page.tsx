@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import { STORE_LINKS } from "@/lib/store";
 import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL, CONTACT_EMAIL, SITE_LOCATION } from "@/lib/site";
@@ -11,11 +11,12 @@ import {
   FREE_SHIPPING_MIN_LABEL,
 } from "@/lib/commerce";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "FAQ",
   description:
     "Common questions about Full'Tucky sizing, shipping, returns, wholesale, and getting in touch.",
-};
+  path: "/faq",
+});
 
 export default function Faq() {
   return (
@@ -32,10 +33,21 @@ export default function Faq() {
         and we&apos;ll tell you straight what we&apos;d order.
       </p>
 
+      <h2>How do the hats fit?</h2>
+      <p>
+        Both hats have a snap closure in back, and one size fits most.
+      </p>
+
       <h2>Is there a deal on hats?</h2>
       <p>
         Yes. Any two hats are $50 (they&apos;re $30 each). Add both to your cart in the{" "}
         <Link href={STORE_LINKS.hats}>shop</Link> and the price drops on its own.
+      </p>
+
+      <h2>How can I pay?</h2>
+      <p>
+        Checkout runs through Square: cards, Apple Pay, Google Pay, Cash App Pay, or Afterpay if
+        you&apos;d rather split it into four payments.
       </p>
 
       <h2>What does shipping cost?</h2>

@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StoryForm from "./StoryForm";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "What's Your Tucky?",
   description:
     "Kentucky looks different to everybody. Tell Full'Tucky yours and send a photo — we run the good ones in the Bluegrass Dispatch.",
-};
+  path: "/your-tucky",
+  image: "/images/dispatch/campfire.jpg",
+});
 
 export default function YourTucky() {
   return (

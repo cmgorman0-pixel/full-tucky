@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 type Status = "idle" | "sending" | "sent" | "skipped" | "error";
 
 const field =
-  "w-full px-3.5 py-3 border-[1.5px] border-[var(--line)] bg-[var(--cream-2)] text-sm text-[var(--espresso)] focus:outline-none focus:border-[var(--amber)]";
+  "w-full px-3.5 py-3 border-[1.5px] border-[var(--line)] bg-[var(--cream-2)] text-[16px] text-[var(--espresso)] focus:outline-none focus:border-[var(--amber)]";
 const label =
   "block text-[12.5px] font-bold uppercase tracking-wide text-[var(--espresso-2)] mb-2";
 
@@ -16,7 +16,7 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
+      <div role="status" className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
         <div className="eyebrow">Message Sent</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
           Thanks for reaching out &mdash; we got it, and we&apos;ll get back to you shortly.
@@ -27,7 +27,7 @@ export default function ContactForm() {
 
   if (status === "skipped") {
     return (
-      <div className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
+      <div role="status" className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
         <div className="eyebrow">Not Connected Yet</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
           This form isn&apos;t hooked up to send email yet, so nothing was delivered. Email us
@@ -132,11 +132,11 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="btn self-start mt-1.5 disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Submit"}
+        {status === "sending" ? "Sending…" : "Send It"}
       </button>
 
       {status === "error" && (
-        <p className="text-[13.5px] text-[var(--barnred)]">
+        <p className="text-[13.5px] text-[var(--barnred)]" role="alert">
           {error} You can also email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold">
             {CONTACT_EMAIL}

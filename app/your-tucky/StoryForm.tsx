@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 type Status = "idle" | "sending" | "sent" | "skipped" | "error";
 
 const field =
-  "w-full px-3.5 py-3 border-[1.5px] border-[var(--line)] bg-[var(--cream-2)] text-sm text-[var(--espresso)] focus:outline-none focus:border-[var(--amber)]";
+  "w-full px-3.5 py-3 border-[1.5px] border-[var(--line)] bg-[var(--cream-2)] text-[16px] text-[var(--espresso)] focus:outline-none focus:border-[var(--amber)]";
 const label =
   "block text-[12.5px] font-bold uppercase tracking-wide text-[var(--espresso-2)] mb-2";
 
@@ -87,7 +87,7 @@ export default function StoryForm() {
 
   if (status === "sent") {
     return (
-      <div className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
+      <div role="status" className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
         <div className="eyebrow">Got It</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
           Thanks for telling us yours{sentPhoto ? ", photo and all" : ""}. A real person reads
@@ -99,7 +99,7 @@ export default function StoryForm() {
 
   if (status === "skipped") {
     return (
-      <div className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
+      <div role="status" className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
         <div className="eyebrow">Not Connected Yet</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
           This form isn&apos;t hooked up to send yet, so nothing was delivered. Email your story
@@ -161,7 +161,7 @@ export default function StoryForm() {
           <label className={label} htmlFor="name">
             Your Name
           </label>
-          <input id="name" name="name" className={field} type="text" maxLength={100} required />
+          <input id="name" name="name" className={field} type="text" maxLength={100} autoComplete="name" required />
         </div>
         <div>
           <label className={label} htmlFor="town">
@@ -182,7 +182,7 @@ export default function StoryForm() {
         <label className={label} htmlFor="email">
           Email
         </label>
-        <input id="email" name="email" className={field} type="email" maxLength={200} required />
+        <input id="email" name="email" className={field} type="email" maxLength={200} autoComplete="email" required />
         <p className="text-[12.5px] text-[var(--espresso-2)] mt-1.5">
           Only so we can write back. We never show it.
         </p>

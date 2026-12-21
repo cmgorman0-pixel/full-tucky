@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "./ContactForm";
+import { RETURN_WINDOW_DAYS } from "@/lib/commerce";
 import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Contact",
   description:
     "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full'Tucky in Louisville, KY.",
-};
+  path: "/contact",
+});
 
 export default function Contact() {
   return (
@@ -67,7 +69,7 @@ export default function Contact() {
             For anything about an existing order, email{" "}
             <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>. Our{" "}
             <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details &mdash;
-            30 days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
+            {RETURN_WINDOW_DAYS} days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
             most of the rest.
           </p>
 

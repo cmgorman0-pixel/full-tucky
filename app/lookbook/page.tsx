@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Seal from "@/components/Seal";
 import { STORE_LINKS } from "@/lib/store";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Lookbook",
   description:
     "The first Full'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
-};
+  path: "/lookbook",
+  image: "/images/lifestyle/downtown-group.jpg",
+});
 
 // Real stills from the May 2026 shoot only. Tags name what is worn in the
 // frame and open that item in the store.

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/lib/share";
 import { LEGAL_ENTITY, CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy Policy",
   description:
     "How Full'Tucky handles the information you share through this website.",
-};
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

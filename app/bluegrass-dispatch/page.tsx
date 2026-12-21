@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,11 +8,13 @@ import FrontPorch from "@/components/FrontPorch";
 import { answers, questionOfTheWeek } from "@/lib/porch";
 import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "The Bluegrass Dispatch",
   description:
     "Stories worth telling. Miles worth driving. Work, land, people, and pride — Kentucky life told honestly, by the people living it.",
-};
+  path: "/bluegrass-dispatch",
+  image: "/images/dispatch/backroad.jpg",
+});
 
 export default function BluegrassDispatch({
   searchParams,

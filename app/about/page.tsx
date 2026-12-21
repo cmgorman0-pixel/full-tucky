@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/share";
 import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "About",
   description:
     "Full'Tucky is built from the same dirt, sweat, and bourbon that make Kentucky what it is. Beyond Southern — layered, practical, proud, evolving.",
-};
+  path: "/about",
+  image: "/images/lifestyle/statement-band.jpg",
+});
 
 export default function About() {
   return (

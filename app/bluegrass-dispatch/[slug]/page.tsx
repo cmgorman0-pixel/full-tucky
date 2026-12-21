@@ -8,6 +8,7 @@ import DispatchInvite from "@/components/DispatchInvite";
 import BrandFilm from "@/components/BrandFilm";
 import ShareStory from "@/components/ShareStory";
 import { getPost, posts, sortedPosts, formatPostDate } from "@/lib/dispatch";
+import { pageMeta } from "@/lib/share";
 import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -21,17 +22,13 @@ export function generateMetadata({
 }): Metadata {
   const post = getPost(params.slug);
   if (!post) return { title: "Not Found" };
-  return {
+  return pageMeta({
     title: post.title,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: post.date,
-      images: post.image ? [{ url: post.image }] : undefined,
-    },
-  };
+    path: `/bluegrass-dispatch/${post.slug}`,
+    image: post.image,
+    article: post.date,
+  });
 }
 
 export default function DispatchPost({ params }: { params: { slug: string } }) {
