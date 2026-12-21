@@ -10,3 +10,4 @@ tsconfig.tsbuildinfo
 
 # Raw photo/video originals (optimized copies go in public/)
 _source-photos/
+/public/porch-dev/

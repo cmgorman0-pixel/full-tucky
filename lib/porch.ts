@@ -28,9 +28,13 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 /** A Monday, early morning in Kentucky. The first question's week starts here. */
 const FIRST_MONDAY = Date.UTC(2026, 11, 21, 5);
 
+/** Which week this is, counting from the first question (0, 1, 2...). */
+export function weekNumber(now = Date.now()): number {
+  return Math.max(0, Math.floor((now - FIRST_MONDAY) / WEEK_MS));
+}
+
 export function questionOfTheWeek(now = Date.now()): string {
-  const week = Math.max(0, Math.floor((now - FIRST_MONDAY) / WEEK_MS));
-  return QUESTIONS[week % QUESTIONS.length];
+  return QUESTIONS[weekNumber(now) % QUESTIONS.length];
 }
 
 export type PorchAnswer = {
