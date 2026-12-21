@@ -158,13 +158,15 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[oklch(94%_0.012_90)]">
         <FogHills className="absolute inset-0 w-full h-full" />
         {/* A wash of the mist colour over the drawing, heavier at the top, so
-            the words read cleanly with the hills still showing behind them. */}
+            the words read cleanly with the hills still showing behind them.
+            Below desktop width the words run lower, so the wash does too. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className="absolute inset-0 [--wash:.92] [--stop:86%] lg:[--wash:.82] lg:[--stop:55%]"
           style={{
             background:
-              "linear-gradient(to bottom, oklch(94% 0.012 90 / .92), oklch(94% 0.012 90 / .82) 55%, oklch(94% 0.012 90 / .62))",
+              // First a patch of mist behind the closing lines, then the wash.
+              "radial-gradient(ellipse 48% 22% at 24% 74%, oklch(94% 0.012 90 / .9) 55%, transparent), linear-gradient(to bottom, oklch(94% 0.012 90 / .92), oklch(94% 0.012 90 / var(--wash)) var(--stop), oklch(94% 0.012 90 / .62))",
           }}
         />
         <div className="relative z-10 px-8 md:px-14 pt-20 md:pt-24 pb-28 md:pb-40">
@@ -278,7 +280,7 @@ export default function Home() {
             <Link
               key={s.slug}
               href={`/bluegrass-dispatch/${s.slug}`}
-              className="group relative block aspect-[4/3] md:aspect-[4/5] overflow-hidden bg-[var(--espresso)]"
+              className="group relative block aspect-[4/3] md:aspect-[3/5] lg:aspect-[4/5] overflow-hidden bg-[var(--espresso)]"
             >
               {s.image && (
                 <Image
@@ -290,9 +292,9 @@ export default function Home() {
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(20,14,10,.88)] via-[rgba(20,14,10,.25)] to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-5 lg:p-7">
                 <div className="accent text-[15px] text-[var(--cream-2)]">{s.category}</div>
-                <h3 className="text-[26px] md:text-[28px] leading-[1.05] mt-1.5 text-[var(--cream)]">
+                <h3 className="text-[26px] md:text-[23px] lg:text-[28px] leading-[1.05] mt-1.5 text-[var(--cream)]">
                   {s.title}
                 </h3>
               </div>

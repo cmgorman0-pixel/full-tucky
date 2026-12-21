@@ -151,8 +151,8 @@ function HeaderBar({
         <span
           className={
             pinned
-              ? "relative block overflow-hidden w-[46px] h-[46px] md:w-[54px] md:h-[54px]"
-              : "relative block overflow-hidden w-[56px] h-[56px] md:w-[96px] md:h-[96px]"
+              ? "relative block overflow-hidden w-[46px] h-[46px] xl:w-[54px] xl:h-[54px]"
+              : "relative block overflow-hidden w-[56px] h-[56px] md:w-[64px] md:h-[64px] xl:w-[96px] xl:h-[96px]"
           }
         >
           <Image
