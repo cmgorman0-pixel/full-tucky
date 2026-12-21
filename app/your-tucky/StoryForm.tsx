@@ -173,7 +173,7 @@ export default function StoryForm() {
             className={field}
             type="text"
             maxLength={100}
-            placeholder="Pikeville, Paducah, the West End…"
+            placeholder="Pikeville, Paducah…"
           />
         </div>
       </div>

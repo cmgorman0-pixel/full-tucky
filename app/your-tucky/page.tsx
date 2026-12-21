@@ -35,7 +35,7 @@ export default function YourTucky() {
           />
         </div>
         <div className="relative z-10">
-          <Header overlay />
+          <Header active="/your-tucky" overlay />
           <div className="px-8 md:px-14 pt-16 pb-20 md:pt-20 md:pb-24 max-w-2xl">
             <div className="eyebrow text-[var(--cream-2)]">Tell Us Yours</div>
             <h1 className="text-5xl md:text-[60px] leading-[0.95] text-[var(--cream)] mt-3">

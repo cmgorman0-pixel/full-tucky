@@ -85,7 +85,16 @@ function HeaderBar({
   }, [open]);
 
   const idleColor = overlay ? "var(--cream)" : "var(--espresso)";
-  const activeColor = overlay ? "var(--amber)" : "var(--barnred)";
+  // Over a photo a coloured word gets lost, so the current page is underlined.
+  const activeColor = overlay ? "var(--cream)" : "var(--barnred)";
+  // The phone menu sits on solid colour, where the accent reads fine.
+  const menuActive = overlay ? "var(--amber)" : "var(--barnred)";
+  const linkClass = (href: string) =>
+    `text-[13px] font-semibold uppercase tracking-wide${
+      overlay && active === href
+        ? " underline decoration-2 decoration-[var(--amber)] underline-offset-[7px]"
+        : ""
+    }`;
   const barColor = overlay ? "var(--cream)" : "var(--espresso)";
 
   return (
@@ -104,7 +113,8 @@ function HeaderBar({
           <Link
             key={link.href}
             href={link.href}
-            className="text-[13px] font-semibold uppercase tracking-wide"
+            aria-current={active === link.href ? "page" : undefined}
+            className={linkClass(link.href)}
             style={{
               color: active === link.href ? activeColor : idleColor,
               textShadow: overlay ? "0 1px 12px rgba(20,14,10,.55)" : undefined,
@@ -171,7 +181,8 @@ function HeaderBar({
       <div className="flex items-center gap-8 whitespace-nowrap xl:justify-self-end">
         <Link
           href="/your-tucky"
-          className="hidden xl:inline text-[13px] font-semibold uppercase tracking-wide"
+          aria-current={active === "/your-tucky" ? "page" : undefined}
+          className={`hidden xl:inline ${linkClass("/your-tucky")}`}
           style={{
             color: active === "/your-tucky" ? activeColor : idleColor,
             textShadow: overlay ? "0 1px 12px rgba(20,14,10,.55)" : undefined,
@@ -209,7 +220,7 @@ function HeaderBar({
               onClick={() => setOpen(false)}
               className="text-[13px] font-semibold uppercase tracking-wide py-4 border-b"
               style={{
-                color: active === link.href ? activeColor : idleColor,
+                color: active === link.href ? menuActive : idleColor,
                 borderColor: overlay ? "oklch(35% .02 50)" : "var(--line)",
               }}
             >
@@ -221,7 +232,7 @@ function HeaderBar({
             href="/your-tucky"
             onClick={() => setOpen(false)}
             className="accent text-[19px] py-4"
-            style={{ color: active === "/your-tucky" ? activeColor : overlay ? "var(--amber)" : "var(--barnred)" }}
+            style={{ color: menuActive }}
           >
             What&apos;s your Tucky?
           </Link>

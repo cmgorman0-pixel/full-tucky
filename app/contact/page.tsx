@@ -26,7 +26,7 @@ export default function Contact() {
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
           <div
             className="absolute inset-0"
@@ -68,7 +68,7 @@ export default function Contact() {
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
             For anything about an existing order, email{" "}
             <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>. Our{" "}
-            <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details &mdash;
+            <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details &mdash;{" "}
             {RETURN_WINDOW_DAYS} days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
             most of the rest.
           </p>
