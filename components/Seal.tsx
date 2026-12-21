@@ -2,6 +2,8 @@
  * Barrel-head stamp. Ring text plus "LIVE FULL" in the middle. Decorative:
  * hidden from screen readers, and it only repeats words used elsewhere.
  */
+import { useId } from "react";
+
 export default function Seal({
   size = 120,
   color = "var(--cream)",
@@ -14,6 +16,8 @@ export default function Seal({
   spin?: boolean;
   className?: string;
 }) {
+  // Two seals on one page each need their own ring path.
+  const ring = `seal-ring-${useId().replace(/:/g, "")}`;
   return (
     <svg
       aria-hidden="true"
@@ -24,7 +28,7 @@ export default function Seal({
       style={{ color }}
     >
       <defs>
-        <path id="seal-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+        <path id={ring} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
       </defs>
       <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" strokeWidth="0.8" />
@@ -36,7 +40,7 @@ export default function Seal({
           fontWeight="700"
           style={{ fontFamily: "var(--font-body), sans-serif" }}
         >
-          <textPath href="#seal-ring" textLength="470" lengthAdjust="spacing">
+          <textPath href={`#${ring}`} textLength="470" lengthAdjust="spacing">
             FULL&apos;TUCKY • BORN IN KENTUCKY • BEYOND SOUTHERN •
           </textPath>
         </text>

@@ -38,6 +38,12 @@ h1, h2, h3, .font-display {
   letter-spacing: 0.02em;
   font-weight: 400;
 }
+/* A small label that is also a heading keeps the label look. */
+h2.eyebrow {
+  font-family: inherit;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
 
 a {
   color: var(--amber-dark);

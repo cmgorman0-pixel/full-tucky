@@ -34,13 +34,15 @@ export default function BluegrassDispatch({
 
       {/* MASTHEAD */}
       <section className="px-8 md:px-14 pt-16 pb-12 text-center flex flex-col items-center border-b border-[var(--line)]">
-        <Image
-          src="/images/bluegrass-dispatch-logo.png"
-          alt="The Bluegrass Dispatch"
-          width={140}
-          height={147}
-          priority
-        />
+        <h1>
+          <Image
+            src="/images/bluegrass-dispatch-logo.png"
+            alt="The Bluegrass Dispatch"
+            width={140}
+            height={147}
+            priority
+          />
+        </h1>
         <p className="text-[var(--espresso-2)] italic mt-6 text-[17px]">
           Stories worth telling. Miles worth driving.
         </p>

@@ -113,7 +113,7 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
 
       {more.length > 0 && (
         <section className="px-8 md:px-14 py-16 border-t border-[var(--line)]">
-          <div className="eyebrow mb-8">Keep Reading</div>
+          <h2 className="eyebrow mb-8">Keep Reading</h2>
           <div className="grid sm:grid-cols-2 gap-10">
             {more.map((p) => (
               <Link key={p.slug} href={`/bluegrass-dispatch/${p.slug}`} className="group block">
