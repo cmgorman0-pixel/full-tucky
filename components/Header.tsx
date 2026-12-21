@@ -17,7 +17,7 @@ const PIN_AFTER_PX = 150;
 
 /**
  * The header as it sits at the top of the page, plus a slim copy pinned to the
- * top of the screen once that one has scrolled away — so the menu and the cart
+ * top of the screen once that one has scrolled away — so the menu and the shop
  * are always one tap off. A copy rather than `position: sticky` because the
  * home page's header lives inside the hero, which clips and ends.
  */
@@ -78,7 +78,7 @@ function HeaderBar({
       }
     >
       <nav className="hidden xl:flex items-center gap-8 whitespace-nowrap">
-        {navLinks.map((link) => (
+        {navLinks.filter((link) => link.href !== "/shop").map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -144,6 +144,31 @@ function HeaderBar({
         </span>
       </Link>
 
+      {/* Right side: the brand's one question, then the store. The question only
+          fits on the wide bar; on a phone it is in the menu, and Shop stays here. */}
+      <div className="flex items-center gap-8 whitespace-nowrap xl:justify-self-end">
+        <Link
+          href="/your-tucky"
+          className="hidden xl:inline text-[13px] font-semibold uppercase tracking-wide"
+          style={{
+            color: active === "/your-tucky" ? activeColor : idleColor,
+            textShadow: overlay ? "0 1px 12px rgba(20,14,10,.55)" : undefined,
+          }}
+        >
+          What&apos;s your Tucky?
+        </Link>
+        <Link
+          href="/shop"
+          className="inline-flex items-center min-h-[40px] px-4 xl:px-6 border text-[13px] font-semibold uppercase tracking-wide"
+          style={{
+            color: active === "/shop" ? activeColor : idleColor,
+            borderColor: active === "/shop" ? activeColor : idleColor,
+          }}
+        >
+          Shop
+        </Link>
+      </div>
+
       {/* Sign In lived here too. Pulled deliberately: there are no accounts, so
           it was a dead affordance. Bring it back with the Bluegrass Dispatch forum. */}
 
@@ -169,7 +194,7 @@ function HeaderBar({
               {link.label}
             </Link>
           ))}
-          {/* The brand's one question. Phone menu only: the desktop bar has no room. */}
+          {/* The brand's one question. On a wide screen it sits in the bar itself. */}
           <Link
             href="/your-tucky"
             onClick={() => setOpen(false)}

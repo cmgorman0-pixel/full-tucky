@@ -31,6 +31,12 @@ export default function Faq() {
         we&apos;d order.
       </p>
 
+      <h2>Is there a deal on hats?</h2>
+      <p>
+        Yes. Any two hats are $50 (they&apos;re $30 each). Add both to your cart in the{" "}
+        <Link href="/shop?category=Hats">shop</Link> and the price drops on its own.
+      </p>
+
       <h2>What does shipping cost?</h2>
       <p>
         {FREE_SHIPPING_MIN_LABEL ? (
@@ -98,8 +104,7 @@ export default function Faq() {
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for everything else
           </>
         )}
-        . A real
-        person reads both.
+        . A real person reads every one.
       </p>
     </LegalPage>
   );
