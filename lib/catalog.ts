@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { products as localProducts, slugify, type Product } from "@/lib/products";
+import { STORE_ITEMS } from "@/lib/store";
 
 /**
  * The shop reads its catalog from Stripe when a key is configured, so products,
@@ -21,6 +22,8 @@ export type CatalogItem = Product & {
   id?: string;
   /** Stripe price id, present only for Stripe-managed items. */
   priceId?: string;
+  /** The item's page in the Square store; cards open it there. */
+  storeUrl?: string;
 };
 
 /**
@@ -44,6 +47,9 @@ export async function getCatalog(): Promise<{
   items: CatalogItem[];
   source: "stripe" | "local";
 }> {
+  // The store is Square now (lib/store.ts): show what it sells, at its prices.
+  if (process.env.CATALOG_SOURCE !== "stripe") return { items: STORE_ITEMS, source: "local" };
+
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) return { items: fromLocal(), source: "local" };
 

@@ -18,7 +18,7 @@ export default function ProductCard({
       : undefined;
 
   return (
-    <Link href={`/shop/${product.slug}`} className="group flex flex-col text-[var(--espresso)]">
+    <Link href={product.storeUrl ?? `/shop/${product.slug}`} className="group flex flex-col text-[var(--espresso)]">
       <div className="relative w-full aspect-[4/5] overflow-hidden bg-[var(--cream-2)]">
         {product.image ? (
           <Image

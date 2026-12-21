@@ -3,7 +3,7 @@
  * metadata, sitemap, and robots all derive from it.
  */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://full-tucky.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fulltucky.com";
 
 export const SITE_NAME = "Full'Tucky";
 export const LEGAL_ENTITY = "Full Tucky LLC";

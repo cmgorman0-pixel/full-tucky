@@ -27,7 +27,7 @@ export default function Terms() {
       <h2>Orders and pricing</h2>
       <p>
         Prices are in US dollars. We ship within the United States only. Payment is taken at
-        checkout by Stripe, our payment processor; we never see or store your card number. If a
+        checkout by Square, our payment processor; we never see or store your card number. If a
         price or listing is wrong, or an item turns out to be out of stock, we may cancel the
         order and refund you in full. Product details, availability, and pricing may change at
         any time without notice.

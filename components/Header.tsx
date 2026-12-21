@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import CartButton from "@/components/CartButton";
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -147,7 +146,6 @@ function HeaderBar({
 
       {/* Sign In lived here too. Pulled deliberately: there are no accounts, so
           it was a dead affordance. Bring it back with the Bluegrass Dispatch forum. */}
-      <CartButton color={barColor} />
 
       {open && (
         <div

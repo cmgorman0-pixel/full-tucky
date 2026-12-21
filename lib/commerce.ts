@@ -11,7 +11,8 @@
  * Set to 0 to ship everything free. Set to undefined to omit the shipping line
  * entirely; any positive number charges that amount.
  */
-export const SHIPPING_FLAT_CENTS: number | undefined = 700;
+// 2026-12-20: matches the Square store ($7.95 flat, free at $75).
+export const SHIPPING_FLAT_CENTS: number | undefined = 795;
 
 /**
  * Orders whose items total this much or more (in CENTS) ship free. Set to

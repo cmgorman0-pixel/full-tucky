@@ -29,7 +29,7 @@ const VALUES = [
   },
   { Icon: RefreshCw, title: "Free Exchanges", body: `Wrong size? Swap it within ${RETURN_WINDOW_DAYS} days.` },
   { Icon: MapPin, title: "Kentucky Born", body: `Designed in ${SITE_LOCATION}.` },
-  { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Stripe." },
+  { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Square." },
 ];
 
 // Lines from the Full'Tucky Brand Bible, word for word. Phones show six: the
