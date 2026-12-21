@@ -7,7 +7,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <Link href={product.storeUrl} className="group flex flex-col text-[var(--espresso)]">
-      <div className="relative w-full aspect-[4/5] overflow-hidden bg-[var(--cream-2)]">
+      <div className="relative w-full aspect-square overflow-hidden bg-[var(--cream-2)]">
         <Image
           src={product.image}
           alt={product.name}
