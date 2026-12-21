@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { questionOfTheWeek } from "@/lib/porch";
+import { QUESTIONS, questionOfTheWeek } from "@/lib/porch";
+import AnswerCard from "./AnswerCard";
 import CopyCaption from "./CopyCaption";
 
 /**
@@ -50,12 +51,22 @@ export default function PorchCardPage() {
             Add a Link sticker with <strong>fulltucky.com/links</strong> and set it in the open
             space under the question.
           </li>
-          <li>On Friday, share two or three of the best answers (with their OK).</li>
+          <li>
+            On Friday, share two or three of the best answers with the{" "}
+            <a href="#friday" className="underline">answer picture</a> below (with their OK).
+          </li>
         </ol>
 
         <h2 className="text-[26px] mt-10">Caption for a Post</h2>
         <p className="mt-3 text-[15px] leading-relaxed bg-[var(--cream-2)] border border-[var(--line)] p-4">{caption}</p>
         <CopyCaption text={caption} />
+
+        <h2 className="text-[26px] mt-14" id="friday">Friday: Share an Answer</h2>
+        <p className="text-[15px] text-[var(--espresso-2)] mt-2 leading-relaxed">
+          Paste a real answer someone sent, exactly as they wrote it, with their first name and town.
+          The picture is made on your phone; nothing here is sent or posted on the site.
+        </p>
+        <AnswerCard questions={QUESTIONS} current={question} />
       </div>
     </div>
   );
