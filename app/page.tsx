@@ -9,24 +9,23 @@ import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
 import Seal from "@/components/Seal";
 import EmailSignup from "@/components/EmailSignup";
-import { getCatalog } from "@/lib/catalog";
+import { STORE_ITEMS } from "@/lib/store";
+import { questionOfTheWeek } from "@/lib/porch";
 import { productGridClass } from "@/lib/products";
 import { RETURN_WINDOW_DAYS, SHIPPING_FLAT_LABEL, FREE_SHIPPING_MIN_LABEL } from "@/lib/commerce";
 import { INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
 import { sortedPosts } from "@/lib/dispatch";
 import { Truck, RefreshCw, MapPin, Lock } from "lucide-react";
 
-// Pick up new products added in Stripe without a redeploy.
-export const revalidate = 60;
+// Rebuilt hourly, so the porch question changes on its own each week.
+export const revalidate = 3600;
 
 // Every claim here mirrors a setting in lib/commerce.ts — keep them in step.
 const VALUES = [
   {
     Icon: Truck,
-    title: FREE_SHIPPING_MIN_LABEL ? `Free Shipping At ${FREE_SHIPPING_MIN_LABEL}` : "Free Shipping",
-    body: FREE_SHIPPING_MIN_LABEL
-      ? `${SHIPPING_FLAT_LABEL} flat on smaller orders.`
-      : "On every order, no minimum.",
+    title: `Free Shipping At ${FREE_SHIPPING_MIN_LABEL}`,
+    body: `${SHIPPING_FLAT_LABEL} flat on smaller orders.`,
   },
   { Icon: RefreshCw, title: "Free Exchanges", body: `Wrong size? Swap it within ${RETURN_WINDOW_DAYS} days.` },
   { Icon: MapPin, title: "Kentucky Born", body: `Designed in ${SITE_LOCATION}.` },
@@ -63,9 +62,7 @@ const WIDE_ONLY = new Set([
   "Leaning on a horse fence, talking about tomorrow.",
 ]);
 
-export default async function Home() {
-  const { items } = await getCatalog();
-  const featured = items.slice(0, 4);
+export default function Home() {
 
   // Lead with the community post; the brand's own posts follow.
   const all = sortedPosts();
@@ -266,6 +263,22 @@ export default async function Home() {
             </Link>
           ))}
         </div>
+
+        {/* THE FRONT PORCH — this week's question, answered on the Dispatch */}
+        <Link
+          href="/bluegrass-dispatch#front-porch"
+          className="group mt-4 md:mt-6 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-5 bg-[var(--cream-2)] border border-[var(--line)] px-6 py-8 md:px-10"
+        >
+          <span>
+            <span className="eyebrow block">This Week On The Front Porch</span>
+            <span className="block mt-2 text-[24px] md:text-[30px] leading-tight text-[var(--espresso)] font-[family-name:var(--font-display)]">
+              {questionOfTheWeek()}
+            </span>
+          </span>
+          <span className="shrink-0 self-start md:self-auto py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] group-hover:text-[var(--barnred)]">
+            Answer it
+          </span>
+        </Link>
       </section>
 
       {/* THE OLD FASHIONED — the brand in one label */}
@@ -314,8 +327,8 @@ export default async function Home() {
             See the full collection
           </Link>
         </div>
-        <div className={`grid ${productGridClass(featured.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
-          {featured.map((p) => (
+        <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
+          {STORE_ITEMS.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
         </div>

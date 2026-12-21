@@ -4,6 +4,7 @@ import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL, CONTACT_EMAIL, SITE_LOCATION } from "@/lib/site";
 import {
   PROCESSING_TIME,
+  SHIP_TO,
   RETURN_WINDOW_DAYS,
   SHIPPING_FLAT_LABEL,
   FREE_SHIPPING_MIN_LABEL,
@@ -38,16 +39,8 @@ export default function Faq() {
 
       <h2>What does shipping cost?</h2>
       <p>
-        {FREE_SHIPPING_MIN_LABEL ? (
-          <>
-            A flat {SHIPPING_FLAT_LABEL} anywhere in the US, and{" "}
-            <Link href="/shipping">free on orders of {FREE_SHIPPING_MIN_LABEL} or more</Link>.
-          </>
-        ) : (
-          <>
-            Nothing. <Link href="/shipping">Shipping is free</Link> on every order, no minimum.
-          </>
-        )}
+        A flat {SHIPPING_FLAT_LABEL} to {SHIP_TO}, and free on orders of{" "}
+        {FREE_SHIPPING_MIN_LABEL} or more.
       </p>
 
       <h2>How fast will I get it?</h2>
@@ -58,9 +51,10 @@ export default function Faq() {
 
       <h2>What if it doesn&apos;t fit?</h2>
       <p>
-        Send it back within {RETURN_WINDOW_DAYS} days. Exchanges are free &mdash; we cover
-        shipping both ways. For refunds, return shipping is on you. Full details on the{" "}
-        <Link href="/returns">returns page</Link>.
+        You have {RETURN_WINDOW_DAYS} days from delivery to send back anything unworn and unwashed
+        with the tags on. Fill out the form on the <Link href="/returns">returns page</Link> and
+        we&apos;ll email you a prepaid label. Exchanges ship free. For a refund, the label cost
+        comes out of what you get back, unless the mistake was ours.
       </p>
 
       <h2>What is the gear made of?</h2>
@@ -84,8 +78,8 @@ export default function Faq() {
         Once it&apos;s moving, you&apos;ll need to return it instead.
       </p>
 
-      <h2>Do you ship outside the US?</h2>
-      <p>Not yet. Email us if you&apos;re abroad and we&apos;ll see what&apos;s possible.</p>
+      <h2>Do you ship to Alaska, Hawaii, or outside the US?</h2>
+      <p>Not yet. For now we ship to {SHIP_TO}.</p>
 
       <h2>How do I get a story in the Bluegrass Dispatch?</h2>
       <p>

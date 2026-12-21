@@ -45,7 +45,7 @@ export default function FrontPorch({
   }
 
   return (
-    <section className="bg-[var(--cream-2)] border-b border-[var(--line)] px-8 md:px-14 py-14 md:py-16">
+    <section id="front-porch" className="scroll-mt-20 bg-[var(--cream-2)] border-b border-[var(--line)] px-8 md:px-14 py-14 md:py-16">
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
         <div>
           <div className="eyebrow">This Week On The Front Porch</div>

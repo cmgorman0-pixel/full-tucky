@@ -199,13 +199,6 @@ a:hover {
   transform: rotate(45deg);
 }
 
-/* Product pages on phones: room for the fixed Add to Cart bar. */
-@media (max-width: 767px) {
-  body.has-buybar {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
-  }
-}
-
 /* Seal: the ring text turns slowly. */
 @keyframes sealSpin {
   to { transform: rotate(360deg); }

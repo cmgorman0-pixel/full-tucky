@@ -1,10 +1,10 @@
-import type { CatalogItem } from "@/lib/catalog";
+import type { Product } from "@/lib/products";
 
 /**
  * The store is Square Online (decided 2026-12-20): orders, prices, the
  * 2-hats-for-$50 deal, shipping, returns and the email list all live there.
  * This site is where the brand and its people gather, and every way to buy
- * hands off to the Square store. The Stripe checkout here is retired.
+ * hands off to the Square store.
  *
  * Change STORE_URL in one place when the store moves (e.g. shop.fulltucky.com).
  */
@@ -28,7 +28,7 @@ const PHOTOS = "https://156685196.cdn6.editmysite.com/uploads/1/5/6/6/156685196"
  * show these and open the item in the store. Keep names and prices in step with
  * Square when they change there.
  */
-export const STORE_ITEMS: (CatalogItem & { storeUrl: string })[] = [
+export const STORE_ITEMS: Product[] = [
   {
     slug: "sun-hoodie",
     name: "The Full 'Tucky Sun Hoodie",

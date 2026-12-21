@@ -66,7 +66,7 @@ export default function Contact() {
             For anything about an existing order, email{" "}
             <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>. Our{" "}
             <Link href="/returns">returns and exchanges</Link> policy covers the details &mdash;
-            30 days, free exchange shipping &mdash; and the <Link href="/faq">FAQ</Link> answers
+            30 days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
             most of the rest.
           </p>
 
