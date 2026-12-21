@@ -309,7 +309,7 @@ export default async function Home() {
 
       {/* VALUES STRIP — store promises sit with the gear, not at the top */}
       <section className="border-y border-[var(--line)]">
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
+        <ul className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
           {VALUES.map(({ Icon, title, body }) => (
             <li key={title} className="flex items-start gap-4 px-6 md:px-10 py-8 bg-[var(--cream-2)]">
               <Icon className="shrink-0 mt-0.5 text-[var(--amber-dark)]" size={22} strokeWidth={1.6} />

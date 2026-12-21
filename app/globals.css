@@ -21,6 +21,12 @@
   --ink-line: oklch(33% 0.008 70);
 }
 
+/* The scrollbar is always there, so a page never jumps sideways when it grows
+   taller than the window (a form error, an answer sent, a short page). */
+html {
+  overflow-y: scroll;
+}
+
 body {
   background: var(--cream);
   color: var(--espresso);
