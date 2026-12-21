@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import { FogHills } from "@/components/FenceHills";
 import HeroVideo from "@/components/HeroVideo";
+import BrandFilm from "@/components/BrandFilm";
 import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
 import Seal from "@/components/Seal";
@@ -158,6 +159,19 @@ export default async function Home() {
               the everyday moments that make Kentucky home.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* THE FILM — with sound, plays only when asked */}
+      <section className="bg-[var(--espresso)] px-4 sm:px-8 md:px-14 py-16 md:py-24">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="px-4 sm:px-0 mb-8 md:mb-10">
+            <div className="accent text-[19px] text-[var(--amber)]">Sound on</div>
+            <h2 className="text-[42px] md:text-[60px] leading-[0.95] text-[var(--cream)] mt-2">
+              WEAR IT. LIVE IT.
+            </h2>
+          </div>
+          <BrandFilm />
         </div>
       </section>
 
