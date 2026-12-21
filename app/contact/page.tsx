@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -65,7 +66,7 @@ export default function Contact() {
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
             For anything about an existing order, email{" "}
             <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>. Our{" "}
-            <Link href="/returns">returns and exchanges</Link> policy covers the details &mdash;
+            <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details &mdash;
             30 days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
             most of the rest.
           </p>

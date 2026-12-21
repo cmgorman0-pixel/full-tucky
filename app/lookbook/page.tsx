@@ -192,7 +192,7 @@ export default function Lookbook() {
         <Seal size={96} color="var(--espresso)" className="mx-auto" />
         <h2 className="text-[40px] md:text-[52px] leading-[0.95] mt-6">Wear It Proud.</h2>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link href="/shop" className="btn">
+          <Link href={STORE_LINKS.all} className="btn">
             Shop the Collection
           </Link>
           <Link href="/bluegrass-dispatch/behind-the-shoot-golden-hour" className="btn btn-outline">

@@ -10,6 +10,8 @@ import type { Product } from "@/lib/products";
  */
 export const STORE_URL = "https://full-tucky.square.site";
 
+// Link to these, not to /shop, /returns or /shipping: on this site those are
+// redirects, and the app first tries (and fails) to load them in the background.
 export const STORE_LINKS = {
   all: `${STORE_URL}/s/shop`,
   hats: `${STORE_URL}/shop/hats/CGP7WSNO4MSPQ6XMBKIFWFUV`,

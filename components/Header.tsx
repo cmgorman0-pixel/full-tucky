@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 
 const navLinks = [
   { href: "/about", label: "About" },
-  { href: "/shop", label: "Shop" },
+  { href: STORE_LINKS.all, label: "Shop" },
   { href: "/lookbook", label: "Lookbook" },
   { href: "/bluegrass-dispatch", label: "Bluegrass Dispatch" },
   { href: "/contact", label: "Contact" },
@@ -78,7 +79,7 @@ function HeaderBar({
       }
     >
       <nav className="hidden xl:flex items-center gap-8 whitespace-nowrap">
-        {navLinks.filter((link) => link.href !== "/shop").map((link) => (
+        {navLinks.filter((link) => link.href !== STORE_LINKS.all).map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -158,11 +159,11 @@ function HeaderBar({
           What&apos;s your Tucky?
         </Link>
         <Link
-          href="/shop"
+          href={STORE_LINKS.all}
           className="inline-flex items-center min-h-[40px] px-4 xl:px-6 border text-[13px] font-semibold uppercase tracking-wide"
           style={{
-            color: active === "/shop" ? activeColor : idleColor,
-            borderColor: active === "/shop" ? activeColor : idleColor,
+            color: idleColor,
+            borderColor: idleColor,
           }}
         >
           Shop

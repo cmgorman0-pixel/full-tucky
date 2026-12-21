@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 import Hills from "@/components/Hills";
 import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, INSTAGRAM_URL, SITE_LOCATION } from "@/lib/site";
@@ -25,7 +26,7 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
         <div>
           <div className="eyebrow text-[oklch(70%_.02_80)]">Explore</div>
           <div className="flex flex-col mt-2 text-sm">
-            <Link href="/shop" className="text-[var(--cream-2)] py-3">Shop</Link>
+            <Link href={STORE_LINKS.all} className="text-[var(--cream-2)] py-3">Shop</Link>
             <Link href="/about" className="text-[var(--cream-2)] py-3">About</Link>
             <Link href="/lookbook" className="text-[var(--cream-2)] py-3">Lookbook</Link>
             <Link href="/bluegrass-dispatch" className="text-[var(--cream-2)] py-3">Bluegrass Dispatch</Link>
@@ -48,8 +49,8 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
           <div className="eyebrow text-[oklch(70%_.02_80)]">Customer Care</div>
           <div className="flex flex-col mt-2 text-sm">
             <Link href="/faq" className="text-[var(--cream-2)] py-3">FAQ</Link>
-            <Link href="/shipping" className="text-[var(--cream-2)] py-3">Shipping</Link>
-            <Link href="/returns" className="text-[var(--cream-2)] py-3">Returns &amp; Exchanges</Link>
+            <Link href={STORE_LINKS.faq} className="text-[var(--cream-2)] py-3">Shipping</Link>
+            <Link href={STORE_LINKS.returns} className="text-[var(--cream-2)] py-3">Returns &amp; Exchanges</Link>
             <Link href="/terms" className="text-[var(--cream-2)] py-3">Terms &amp; Conditions</Link>
             <Link href="/privacy" className="text-[var(--cream-2)] py-3">Privacy Policy</Link>
           </div>

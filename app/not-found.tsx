@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Seal from "@/components/Seal";
@@ -31,7 +32,7 @@ export default function NotFound() {
             <Link href="/" className="btn">
               Back Home
             </Link>
-            <Link href="/shop" className="btn btn-outline">
+            <Link href={STORE_LINKS.all} className="btn btn-outline">
               Shop the Collection
             </Link>
           </div>

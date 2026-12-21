@@ -9,7 +9,7 @@ import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
 import Seal from "@/components/Seal";
 import EmailSignup from "@/components/EmailSignup";
-import { STORE_ITEMS, STORE_URL } from "@/lib/store";
+import { STORE_ITEMS, STORE_LINKS, STORE_URL } from "@/lib/store";
 import { questionOfTheWeek } from "@/lib/porch";
 import { productGridClass } from "@/lib/products";
 import { RETURN_WINDOW_DAYS, SHIPPING_FLAT_LABEL, FREE_SHIPPING_MIN_LABEL } from "@/lib/commerce";
@@ -143,7 +143,7 @@ export default function Home() {
               <Link href="#whats-your-tucky" className="btn btn-cream">
                 What&apos;s Your Tucky?
               </Link>
-              <Link href="/shop" className="btn btn-ghost">
+              <Link href={STORE_LINKS.all} className="btn btn-ghost">
                 Shop the Collection
               </Link>
             </div>
@@ -357,7 +357,7 @@ export default function Home() {
             </p>
           </div>
           <Link
-            href="/shop"
+            href={STORE_LINKS.all}
             className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
           >
             See the full collection

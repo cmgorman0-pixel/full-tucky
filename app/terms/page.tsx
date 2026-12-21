@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import LegalPage from "@/components/LegalPage";
 import { LEGAL_ENTITY, CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
 
@@ -36,8 +37,8 @@ export default function Terms() {
 
       <h2>Shipping and returns</h2>
       <p>
-        Our <Link href="/shipping">shipping</Link> and{" "}
-        <Link href="/returns">returns and exchanges</Link> pages are part of these terms.
+        Our <Link href={STORE_LINKS.faq}>shipping</Link> and{" "}
+        <Link href={STORE_LINKS.returns}>returns and exchanges</Link> pages are part of these terms.
       </p>
 
       <h2>Our content</h2>

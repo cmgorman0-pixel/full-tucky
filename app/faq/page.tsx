@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL, CONTACT_EMAIL, SITE_LOCATION } from "@/lib/site";
 import {
@@ -34,7 +35,7 @@ export default function Faq() {
       <h2>Is there a deal on hats?</h2>
       <p>
         Yes. Any two hats are $50 (they&apos;re $30 each). Add both to your cart in the{" "}
-        <Link href="/shop?category=Hats">shop</Link> and the price drops on its own.
+        <Link href={STORE_LINKS.hats}>shop</Link> and the price drops on its own.
       </p>
 
       <h2>What does shipping cost?</h2>
@@ -52,7 +53,7 @@ export default function Faq() {
       <h2>What if it doesn&apos;t fit?</h2>
       <p>
         You have {RETURN_WINDOW_DAYS} days from delivery to send back anything unworn and unwashed
-        with the tags on. Fill out the form on the <Link href="/returns">returns page</Link> and
+        with the tags on. Fill out the form on the <Link href={STORE_LINKS.returns}>returns page</Link> and
         we&apos;ll email you a prepaid label. Exchanges ship free. For a refund, the label cost
         comes out of what you get back, unless the mistake was ours.
       </p>

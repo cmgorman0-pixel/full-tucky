@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -193,7 +194,7 @@ export default function About() {
             <Link href="/your-tucky" className="btn btn-cream">
               Tell Us Yours
             </Link>
-            <Link href="/shop" className="btn btn-ghost">
+            <Link href={STORE_LINKS.all} className="btn btn-ghost">
               Shop the Collection
             </Link>
           </div>
