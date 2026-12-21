@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Bebas_Neue, Libre_Franklin, Playfair_Display } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import AnnouncementBar from "@/components/AnnouncementBar";
@@ -75,6 +76,8 @@ export default function RootLayout({
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
+        {/* Page views only, no cookies. Described on the privacy page. */}
+        <Analytics />
       </body>
     </html>
   );

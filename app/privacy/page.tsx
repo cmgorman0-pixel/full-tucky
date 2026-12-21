@@ -20,8 +20,8 @@ export default function Privacy() {
 
       <h2>What we collect</h2>
       <p>
-        We only collect what you choose to send us, and nothing on this site requires you to
-        create an account:
+        Nothing on this site requires you to create an account. This is what you can choose to
+        send us:
       </p>
       <ul>
         <li>
@@ -39,6 +39,11 @@ export default function Privacy() {
       <p>
         Like most websites, our hosting provider automatically logs basic technical information
         such as IP addresses and browser type as part of serving and securing the site.
+      </p>
+      <p>
+        We also count visits with Vercel Web Analytics, which comes from that same host: which
+        pages are viewed, the site a visitor came from, and general details like country, browser,
+        and type of device. It doesn&apos;t use cookies, and we see totals, not who you are.
       </p>
 
       <h2>What we don&apos;t collect</h2>
