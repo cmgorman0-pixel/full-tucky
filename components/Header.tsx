@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { STORE_LINKS } from "@/lib/store";
 import Image from "next/image";
@@ -63,6 +63,26 @@ function HeaderBar({
 }) {
   const [open, setOpen] = useState(false);
   const pad = pinned ? "py-1" : "py-3";
+  const barRef = useRef<HTMLElement>(null);
+
+  // Escape, or a tap anywhere off the menu, closes it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      barRef.current?.querySelector("button")?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!barRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   const idleColor = overlay ? "var(--cream)" : "var(--espresso)";
   const activeColor = overlay ? "var(--amber)" : "var(--barnred)";
@@ -70,6 +90,7 @@ function HeaderBar({
 
   return (
     <header
+      ref={barRef}
       className={
         // Grid on desktop so the logo is truly centred regardless of how wide the
         // nav is; flex on mobile where the logo is absolutely positioned instead.
@@ -96,7 +117,7 @@ function HeaderBar({
 
       <button
         className="xl:hidden flex flex-col justify-center items-start gap-1.5 w-11 h-11 -ml-1"
-        aria-label="Toggle menu"
+        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >

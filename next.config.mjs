@@ -20,6 +20,15 @@ const nextConfig = {
       { protocol: "https", hostname: "156685196.cdn6.editmysite.com" },
     ],
   },
+  // A returning visitor doesn't fetch the films again for a day.
+  async headers() {
+    return [
+      {
+        source: "/video/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
   // Not permanent: the store may move to shop.fulltucky.com.
   async redirects() {
     const to = (source, destination, extra = {}) => ({ source, destination, permanent: false, ...extra });

@@ -24,7 +24,9 @@ export default function HeroVideo() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return; // Still image only.
+    // Still image only: motion turned off, or a phone set to save data.
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (prefersReducedMotion || saveData) return;
 
     const isSmall = window.matchMedia("(max-width: 768px)").matches;
     setSrc(isSmall ? "/video/hero-mobile.mp4" : "/video/hero-desktop.mp4");
