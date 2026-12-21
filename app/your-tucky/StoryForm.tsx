@@ -199,7 +199,7 @@ export default function StoryForm() {
           rows={7}
           maxLength={STORY_MAX}
           required
-          placeholder="The porch, the lake, the shift, the tailgate, the people. A couple of lines is plenty."
+          placeholder="The lake, the campsite, the creek out back, who you were with. A couple of lines is plenty."
         />
       </div>
 

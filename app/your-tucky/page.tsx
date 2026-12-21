@@ -55,8 +55,9 @@ export default function YourTucky() {
         <div>
           <div className="eyebrow">What To Send</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            Best backroad, best pour, best tailgate, the job you&apos;re proud of, the people you
-            do it with. A couple of honest lines beats a polished essay.
+            The fishing hole you learned on, the campsite your grandparents always picked, the
+            people and places that make it home. Only share spots you don&apos;t mind us all
+            finding. A couple of honest lines beats a polished essay.
           </p>
 
           <div className="eyebrow mt-12">The Photo</div>

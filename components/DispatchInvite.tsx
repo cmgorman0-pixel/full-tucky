@@ -9,8 +9,8 @@ export default function DispatchInvite() {
         <div>
           <h2 className="text-[34px] leading-none">Got a Story?</h2>
           <p className="text-[var(--cream-2)] max-w-md mt-4 leading-relaxed">
-            Best backroad you&apos;ve driven, best pour you&apos;ve had, best tailgate you&apos;ve
-            thrown &mdash; send it our way with a photo. We run the good ones.
+            Where you fish, where your family camped, what your Full&apos;Tucky looks like &mdash;
+            send it our way with a photo. We run the good ones.
           </p>
           <Link href="/your-tucky" className="btn btn-cream mt-7 inline-flex">
             Send It In

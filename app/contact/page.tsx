@@ -81,7 +81,7 @@ export default function Contact() {
 
           <div className="eyebrow mt-12">Got a Story?</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            Best backroad, best pour, best tailgate. The{" "}
+            Where you fish, where your family camped, what your Full&apos;Tucky is. The{" "}
             <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link> runs stories from people
             who actually live here. <Link href="/your-tucky">Tell us yours</Link> and send a
             photo.

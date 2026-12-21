@@ -51,7 +51,7 @@ export default function FrontPorch({
           <div className="eyebrow">This Week On The Front Porch</div>
           <h2 className="text-[38px] md:text-[52px] leading-[1.02] mt-3">{question}</h2>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            Pull up a chair. No account, no login. A new question every Monday.
+            Pull up a chair. No account, no login. A new question every Monday. Share the spots you don&apos;t mind the rest of us finding.
           </p>
           <p className="text-[13.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
             <strong>Porch rules:</strong> be neighborly. Tease the team, never the person. No

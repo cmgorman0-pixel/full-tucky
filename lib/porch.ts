@@ -5,20 +5,23 @@
  * on the site only once a person has read it and added it to `answers` below.
  */
 
-/** One a week, in this order, then around again. Keep them light. */
+/**
+ * One a week, in this order, then around again. Each one asks for a short
+ * story: a place, the people, what happened. The first runs Christmas week.
+ */
 export const QUESTIONS = [
-  "What's the best backroad in your county?",
-  "Whose porch do you miss the most?",
-  "Best tailgate food, and who makes it?",
-  "Cats or Cards, and who's to blame?",
-  "What does your grandmother cook that nobody else gets right?",
+  "What holiday tradition does your family still refuse to skip?",
+  "What's your Full'Tucky, in a line or two?",
+  "Where did you first learn to fish, and who taught you?",
+  "Best place you ever camped with your family, and what do you remember most?",
+  "What's a fishing spot you don't mind sharing, and what's biting there?",
+  "What did your grandparents teach you outside that stuck with you?",
+  "Where do you go when you need to clear your head?",
+  "What's the best story you've heard around a fire?",
+  "Which creek, lake, or river did you grow up on?",
+  "Tell us about the one that got away. Where was it?",
   "Where do you take somebody who's never been to Kentucky?",
-  "What's the best fishing hole you're willing to admit to?",
-  "What small-town restaurant is worth the drive?",
-  "What song goes on first at the bonfire?",
-  "What's something only people from your county say?",
-  "Who's the neighbor who always shows up?",
-  "Where were you the last time you saw a perfect sunset?",
+  "Who made your Kentucky what it is?",
 ] as const;
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;

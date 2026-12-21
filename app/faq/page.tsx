@@ -96,7 +96,7 @@ export default function Faq() {
 
       <h2>How do I get a story in the Bluegrass Dispatch?</h2>
       <p>
-        Send it to us. Best backroad, best pour, best tailgate &mdash; the{" "}
+        Send it to us. Where you fish, where your family camped, what your Full&apos;Tucky is &mdash; the{" "}
         <Link href="/bluegrass-dispatch">Dispatch</Link> runs stories from people who actually
         live here, and that includes you.
       </p>
