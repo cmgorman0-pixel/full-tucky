@@ -14,7 +14,7 @@ export const metadata = pageMeta({
   image: "/images/lifestyle/downtown-group.jpg",
 });
 
-// Real stills from the May 2026 shoot only. Tags name what is worn in the
+// Real stills from the May 2026 shoot, plus one from a workday (WORK). Tags name what is worn in the
 // frame and open that item in the store.
 const HOODIE = { label: "Sun Hoodie", href: STORE_LINKS.hoodie };
 const TRUCKER = { label: "Bluegrass Trucker", href: STORE_LINKS.trucker };
@@ -83,6 +83,14 @@ const STONE: Frame = {
   src: "/images/lifestyle/stone-detail.jpg",
   alt: "The chest patch on a stone Full 'Tucky hoodie",
   caption: "The patch, up close.",
+  tags: [HOODIE],
+};
+
+// Not from the shoot, and the caption says so. One only: more reads as staged.
+const WORK: Frame = {
+  src: "/images/lifestyle/work-railing.jpg",
+  alt: "A man in a stone Full 'Tucky hoodie and tool belt setting a stair railing",
+  caption: "Not from the shoot. Just a workday.",
   tags: [HOODIE],
 };
 
@@ -191,6 +199,20 @@ export default function Lookbook() {
         <Pair frames={DETAILS} />
         <Pair frames={PAIR_TWO} />
         <Wide frame={STONE} />
+        <figure className="px-4 md:px-14 max-w-2xl mx-auto">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[var(--cream-2)]">
+            <Image
+              src={WORK.src}
+              alt={WORK.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 672px"
+              className="object-cover"
+            />
+          </div>
+          <figcaption>
+            <Caption frame={WORK} />
+          </figcaption>
+        </figure>
       </div>
 
       <section className="px-8 md:px-14 pb-24 text-center">

@@ -366,7 +366,18 @@ export default function Home() {
 
       {/* THE OLD FASHIONED — the brand in one label */}
       <section className="px-8 md:px-14 pb-28">
-        <div className="label-frame max-w-3xl mx-auto text-center px-7 py-14 md:px-16 md:py-16">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 items-stretch">
+        <div className="relative aspect-[4/5] lg:aspect-auto w-full max-w-3xl mx-auto overflow-hidden bg-[var(--cream-2)]">
+          <Image
+            src="/images/lifestyle/work-railing.jpg"
+            alt="A man in a stone Full 'Tucky hoodie and tool belt setting a stair railing"
+            fill
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover"
+            style={{ objectPosition: "70% 50%" }}
+          />
+        </div>
+        <div className="label-frame w-full max-w-3xl mx-auto text-center px-7 py-14 md:px-16 md:py-16">
           <Seal size={84} color="var(--espresso)" className="mx-auto mb-6" />
           <div className="accent text-[19px] text-[var(--amber-dark)]">Like a good old fashioned</div>
           <h2 className="text-[44px] md:text-[58px] leading-[0.95] mt-3">
@@ -386,6 +397,7 @@ export default function Home() {
             <li className="diamond !hidden sm:!inline-block" aria-hidden="true" />
             <li>A Little Smoke</li>
           </ul>
+        </div>
         </div>
       </section>
 
