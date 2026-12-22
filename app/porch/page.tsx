@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "The Porch",
-  description: "Stories, fishing holes, campsites, and the people who made your Kentucky. The Full'Tucky community.",
+  description: "Stories, fishing holes, campsites, and the people who made your Kentucky. The Full 'Tucky community.",
   alternates: { canonical: "/porch" },
 };
 

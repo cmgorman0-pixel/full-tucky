@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const t = data.topic;
   return {
     title: `${t.title} | The Porch`,
-    description: (t.body || `${t.author.name} on the Full'Tucky Porch`).slice(0, 160),
+    description: (t.body || `${t.author.name} on the Full 'Tucky Porch`).slice(0, 160),
     alternates: { canonical: `/porch/t/${t.id}` },
     openGraph: t.photos[0] ? { images: [t.photos[0]] } : undefined,
   };

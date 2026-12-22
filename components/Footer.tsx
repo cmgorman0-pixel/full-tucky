@@ -13,7 +13,7 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
         <div>
           <Image
             src="/images/fulltucky-logo-light.png"
-            alt="Full'Tucky"
+            alt="Full 'Tucky"
             width={58}
             height={58}
             className="object-contain"
@@ -74,7 +74,7 @@ export default function Footer({ hills = true }: { hills?: boolean }) {
       </div>
 
       <div className="border-t border-[oklch(35%_.02_50)] mt-11 pt-5 text-[12.5px] text-[oklch(65%_.02_80)] max-w-[1440px] mx-auto">
-        &copy;{new Date().getFullYear()} Full&apos;Tucky. All Rights Reserved.
+        &copy;{new Date().getFullYear()} Full &apos;Tucky. All Rights Reserved.
       </div>
     </footer>
     </>

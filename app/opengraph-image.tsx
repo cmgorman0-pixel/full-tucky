@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // Edge runtime: the two pictures are bundled with the route and read by URL.
 export const runtime = "edge";
 
-export const alt = "Full'Tucky — Beyond Southern. Born in Kentucky.";
+export const alt = "Full 'Tucky — Beyond Southern. Born in Kentucky.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

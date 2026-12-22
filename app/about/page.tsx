@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "Full'Tucky is built from the same dirt, sweat, and bourbon that make Kentucky what it is. Beyond Southern — layered, practical, proud, evolving.",
+    "Full 'Tucky is built from the same dirt, sweat, and bourbon that make Kentucky what it is. Beyond Southern: Southern, and then some.",
   path: "/about",
   image: "/images/lifestyle/statement-band.jpg",
 });
@@ -57,29 +57,26 @@ export default function About() {
         </p>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-6">
           Whatever it is, you can put yourself back there in about half a second. That&apos;s the
-          feeling we&apos;re after. Not a state on a map &mdash; the specific places and people
-          that made you, the ones you&apos;d drive four hours to get back to.
+          feeling we&apos;re after: the places and people that made you, the ones you&apos;d drive four hours to get back to.
         </p>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-5">
-          Full&apos;Tucky is for the ones who show up early, stay late, and don&apos;t need an
+          Full &apos;Tucky is for the ones who show up early, stay late, and don&apos;t need an
           excuse to have a good time. Every hoodie and hat is made to feel like that
-          favorite spot &mdash; the tailgate, the backyard fire, the back road you know by heart.
+          favorite spot: the tailgate, the backyard fire, the back road you know by heart.
         </p>
       </section>
 
-      {/* PULL QUOTE */}
+      {/* THE LINE — the same words the store uses */}
       <section className="bg-[var(--espresso)] px-8 md:px-14 py-24">
-        <blockquote className="max-w-3xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center">
           <p className="text-[32px] md:text-[42px] leading-[1.15] text-[var(--cream)] font-[family-name:var(--font-display)]">
-            &ldquo;Southern used to mean something specific.
-            <br />
-            Now it&apos;s a costume.&rdquo;
+            Southern, and then some.
           </p>
           <p className="text-[15px] leading-relaxed text-[var(--cream-2)] mt-8 max-w-xl mx-auto">
-            Accents exaggerated for clicks. Tradition flattened into an aesthetic. That&apos;s not
-            where this comes from.
+            Bourbon and bluegrass, creek bottoms and back roads, a ball game on the radio and a
+            fire that burns past midnight.
           </p>
-        </blockquote>
+        </div>
       </section>
 
       {/* BEYOND SOUTHERN */}
@@ -87,22 +84,16 @@ export default function About() {
         <div className="eyebrow">What Beyond Southern Means</div>
         <h2 className="text-[40px] mt-3 leading-tight">We Don&apos;t Fit In A Box</h2>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-6">
-          Kentucky &mdash; and places like it &mdash; don&apos;t fit neatly into a box. We&apos;re
-          not old South, not Midwest, not Appalachian in the way outsiders expect. We&apos;re
-          layered. Contradictory. Practical. Proud. Evolving.
+          Part South, part Midwest, part mountains, and nobody here agrees on where one stops and
+          the next one starts. There&apos;s a horse farm down the road from a truck plant, and
+          the same folks have worked at both.
         </p>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-5">
-          That&apos;s what Beyond Southern means. It&apos;s the recognition that culture
-          isn&apos;t frozen in time. That respect for where you&apos;re from doesn&apos;t require
-          pretending it&apos;s 1954. That work ethic doesn&apos;t need to be announced. That
-          identity doesn&apos;t need defending every five minutes.
+          That&apos;s what Beyond Southern means. We hold on to the good parts: manners, supper, a
+          front porch, a neighbor with jumper cables. We make room for the rest.
         </p>
         <p className="text-[19px] leading-[1.7] text-[var(--espresso)] mt-6 font-semibold">
-          This isn&apos;t about abandoning tradition. It&apos;s about refusing to reduce it.
-        </p>
-        <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-5">
-          If &ldquo;Southern&rdquo; feels too small a word for what you know this place to be,
-          you&apos;re not alone. That&apos;s why this is here.
+          If &ldquo;Southern&rdquo; has always felt one size too small, this is for you.
         </p>
       </section>
 
@@ -111,7 +102,7 @@ export default function About() {
         <div className="relative min-h-[360px] md:min-h-[560px]">
           <Image
             src="/images/lifestyle/downtown-walk.jpg"
-            alt="Friends in Full'Tucky gear on a Kentucky main street"
+            alt="Friends in Full 'Tucky gear on a Kentucky main street"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
@@ -121,14 +112,12 @@ export default function About() {
           <div className="eyebrow">Our Roots</div>
           <h2 className="text-[38px] mt-2.5 leading-tight">Rooted Where It Matters</h2>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            We didn&apos;t make this to fit in &mdash; we made it to stand out. Our designs pull
-            from what&apos;s real: the rolling hills, the horse barns, the Friday night lights,
-            the sound of gravel under your boots.
+            Our designs come from what&apos;s around us: rolling hills, horse barns, Friday night
+            lights, the sound of gravel under your boots.
           </p>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-            We didn&apos;t want another cookie-cutter brand pretending to understand Kentucky. We
-            wanted something real. Something built from the same dirt roads, smoky barrooms, and
-            Friday night lights that raised us. So we made it ourselves.
+            We wanted a hat and a hoodie that looked like home and couldn&apos;t find the ones we
+            had in mind. So we made them ourselves.
           </p>
         </div>
       </section>
@@ -139,19 +128,18 @@ export default function About() {
           <div className="eyebrow">How It&apos;s Made</div>
           <h2 className="text-[38px] mt-2.5 leading-tight">No Cut Corners</h2>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            We wouldn&apos;t be Full&apos;Tucky if we cut corners. Every piece is designed here
+            We wouldn&apos;t be Full &apos;Tucky if we cut corners. Every piece is designed here
             in Kentucky, with details that mean something.
           </p>
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-            Whether it&apos;s a hat that breaks in perfectly or a hoodie that feels like
-            it&apos;s been yours for years, everything we make is meant to last and meant to
-            represent. We don&apos;t overthink it &mdash; we just do it right.
+            A hat that breaks in right. A hoodie that feels like you&apos;ve had it for years. We
+            keep it simple and take our time getting it right.
           </p>
         </div>
         <div className="relative min-h-[360px] md:min-h-[560px] order-1 md:order-2">
           <Image
             src="/images/lifestyle/hat-back.jpg"
-            alt="Beyond Southern embroidery on a Full'Tucky cap"
+            alt="Beyond Southern embroidery on a Full 'Tucky cap"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
@@ -164,13 +152,11 @@ export default function About() {
         <div className="eyebrow">Who It&apos;s For</div>
         <h2 className="text-[40px] mt-3 leading-tight">For The Ones Who Live Full</h2>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-6">
-          The folks who make their own way. The ones who clock in, grind hard, and still find
-          time to live life wide open. The ones who pour a little extra, laugh a little louder,
-          and don&apos;t care what anyone else thinks.
+          The ones who clock in early and still make it to the tailgate. The ones who pour a
+          little extra, laugh a little louder, and stay to help fold up the chairs.
         </p>
         <p className="text-[17px] leading-[1.8] text-[var(--espresso-2)] mt-5">
-          The everyday legend, the weekend wanderer, the backbone of the Bluegrass. We&apos;re
-          proud to call Kentucky home, and we&apos;re proud to wear it on our sleeves.
+          If that sounds like you, or somebody you&apos;re kin to, pull up a chair.
         </p>
       </section>
 
@@ -189,15 +175,15 @@ export default function About() {
             WHAT&apos;S YOUR TUCKY?
           </h2>
           <p className="text-[var(--cream-2)] max-w-lg mx-auto mt-6 leading-relaxed">
-            A brand every Kentuckian can see themselves in &mdash; east to west, city to country,
-            Cards and Cats, young and old. Welcome to the Full&apos;Tucky Collective.
+            East to west, city to country, Cards and Cats, young and old. Everybody&apos;s got a
+            spot. Tell us about yours.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mt-9">
             <Link href="/your-tucky" className="btn btn-cream">
               Tell Us Yours
             </Link>
             <Link href={STORE_LINKS.all} className="btn btn-ghost">
-              Shop the Collection
+              Shop the Gear
             </Link>
           </div>
         </div>

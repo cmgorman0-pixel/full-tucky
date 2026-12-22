@@ -30,7 +30,7 @@ export default function BrandFilm() {
         playsInline
         preload="none"
         tabIndex={started ? 0 : -1}
-        aria-label="The Full'Tucky film"
+        aria-label="The Full 'Tucky film"
         className="absolute inset-0 w-full h-full"
       >
         <source src="/video/brand-film.mp4" type="video/mp4" />
@@ -39,7 +39,7 @@ export default function BrandFilm() {
         <button
           type="button"
           onClick={start}
-          aria-label="Play the Full'Tucky film, 47 seconds, with sound"
+          aria-label="Play the Full 'Tucky film, 47 seconds, with sound"
           className="group absolute inset-0 w-full h-full"
         >
           <Image

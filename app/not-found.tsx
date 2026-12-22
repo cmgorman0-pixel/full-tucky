@@ -33,7 +33,7 @@ export default function NotFound() {
               Back Home
             </Link>
             <Link href={STORE_LINKS.all} className="btn btn-outline">
-              Shop the Collection
+              Shop the Gear
             </Link>
           </div>
           <p className="text-[14px] text-[var(--espresso-2)] mt-10">

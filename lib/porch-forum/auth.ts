@@ -52,9 +52,9 @@ export async function sendCode(email: string): Promise<boolean> {
       expires_at = excluded.expires_at, created_at = now()`;
   return sendMail({
     to: email,
-    subject: `${code} is your Full'Tucky Porch code`,
+    subject: `${code} is your Full 'Tucky Porch code`,
     html: `<div style="font-family:Arial,sans-serif;background:#f6efe2;padding:28px;color:#2b1d14">
-      <p style="font-size:15px;margin:0 0 14px">Here's your code for the Full'Tucky Porch:</p>
+      <p style="font-size:15px;margin:0 0 14px">Here's your code for the Full 'Tucky Porch:</p>
       <p style="font-size:34px;letter-spacing:8px;font-weight:bold;margin:0 0 14px">${code}</p>
       <p style="font-size:13px;color:#6b5a4c;margin:0">It works for 10 minutes. If you didn't ask for it, you can ignore this email.</p>
     </div>`,

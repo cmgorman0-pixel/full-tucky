@@ -248,7 +248,7 @@ export default function StoryForm() {
       <label className="flex items-start gap-3 text-[13.5px] text-[var(--espresso-2)] leading-relaxed">
         <input type="checkbox" name="share" value="yes" className="mt-1 w-4 h-4 shrink-0" />
         <span>
-          Full&apos;Tucky can share my story and photo on the site and social, with my first name
+          Full &apos;Tucky can share my story and photo on the site and social, with my first name
           and town. Leave this unticked and we&apos;ll ask you first.
         </span>
       </label>

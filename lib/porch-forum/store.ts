@@ -40,7 +40,7 @@ const AUTHOR = `json_build_object('handle', m.handle, 'name', m.name, 'town', m.
 
 export class PorchError extends Error {}
 
-/** The Full'Tucky account that owns the weekly question. */
+/** The Full 'Tucky account that owns the weekly question. */
 async function teamMember(): Promise<string> {
   const sql = db();
   const [row] = await sql<{ id: string }[]>`

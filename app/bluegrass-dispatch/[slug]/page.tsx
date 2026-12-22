@@ -51,8 +51,8 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
     mainEntityOfPage: url,
     url,
     ...(post.image ? { image: [`${SITE_URL}${post.image}`] } : {}),
-    author: { "@type": "Organization", name: "Full'Tucky", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "Full'Tucky", url: SITE_URL },
+    author: { "@type": "Organization", name: "Full 'Tucky", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "Full 'Tucky", url: SITE_URL },
   };
 
   return (

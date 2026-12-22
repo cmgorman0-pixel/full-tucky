@@ -9,7 +9,7 @@ import { STORE_LINKS } from "@/lib/store";
 export const metadata = pageMeta({
   title: "Lookbook",
   description:
-    "The first Full'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
+    "The first Full 'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
   path: "/lookbook",
   image: "/images/lifestyle/downtown-group.jpg",
 });
@@ -24,40 +24,40 @@ type Frame = { src: string; alt: string; caption: string; tags: Tag[] };
 
 const MAIN_STREET: Frame = {
   src: "/images/lifestyle/downtown-group.jpg",
-  alt: "Three friends in Full'Tucky hoodies and hats on a downtown street",
+  alt: "Three friends in Full 'Tucky hoodies and hats on a downtown street",
   caption: "Main street, late light.",
   tags: [HOODIE, TRUCKER, BOURBON],
 };
 const PAIR_ONE: Frame[] = [
   {
     src: "/images/lifestyle/hat-back.jpg",
-    alt: "The back of a Full'Tucky cap, embroidered Beyond Southern",
+    alt: "The back of a Full 'Tucky cap, embroidered Beyond Southern",
     caption: "Beyond Southern, stitched on the back.",
     tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/statement-band.jpg",
-    alt: "A woman in a Full'Tucky hoodie and trucker hat downtown at dusk",
+    alt: "A woman in a Full 'Tucky hoodie and trucker hat downtown at dusk",
     caption: "Nobody doing anything special.",
     tags: [HOODIE, TRUCKER],
   },
 ];
 const FIRE: Frame = {
   src: "/images/dispatch/campfire.jpg",
-  alt: "Friends around a backyard fire pit in Full'Tucky gear",
+  alt: "Friends around a backyard fire pit in Full 'Tucky gear",
   caption: "Backyard fire, until the light went.",
   tags: [HOODIE, BOURBON],
 };
 const PAIR_TWO: Frame[] = [
   {
     src: "/images/lifestyle/street-band.jpg",
-    alt: "Full'Tucky gear worn on a Kentucky main street",
+    alt: "Full 'Tucky gear worn on a Kentucky main street",
     caption: "People who actually know each other.",
     tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/downtown-walk.jpg",
-    alt: "Three friends in Full'Tucky gear crossing a downtown street",
+    alt: "Three friends in Full 'Tucky gear crossing a downtown street",
     caption: "Crossing at the light.",
     tags: [HOODIE, TRUCKER, BOURBON],
   },
@@ -66,20 +66,20 @@ const PAIR_TWO: Frame[] = [
 const DETAILS: Frame[] = [
   {
     src: "/images/lifestyle/slate-detail.jpg",
-    alt: "A slate Full'Tucky hoodie with sunglasses hung on the collar",
+    alt: "A slate Full 'Tucky hoodie with sunglasses hung on the collar",
     caption: "Shades on the collar, nowhere to be.",
     tags: [HOODIE],
   },
   {
     src: "/images/lifestyle/sage-hat-back.jpg",
-    alt: "A sage Full'Tucky trucker hat worn backwards, leather patch showing",
+    alt: "A sage Full 'Tucky trucker hat worn backwards, leather patch showing",
     caption: "Worn backwards, patch out.",
     tags: [TRUCKER],
   },
 ];
 const STONE: Frame = {
   src: "/images/lifestyle/stone-detail.jpg",
-  alt: "The chest patch on a stone Full'Tucky hoodie",
+  alt: "The chest patch on a stone Full 'Tucky hoodie",
   caption: "The patch, up close.",
   tags: [HOODIE],
 };
@@ -147,7 +147,7 @@ export default function Lookbook() {
       <section className="relative min-h-[78vh] flex flex-col overflow-hidden bg-[var(--espresso)]">
         <Image
           src="/images/hero-poster.jpg"
-          alt="Friends around a backyard fire in Full'Tucky gear"
+          alt="Friends around a backyard fire in Full 'Tucky gear"
           fill
           priority
           sizes="100vw"
@@ -163,7 +163,7 @@ export default function Lookbook() {
         <Header active="/lookbook" overlay />
         <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 flex items-end justify-between gap-8">
           <div>
-            <div className="accent text-[19px] text-[var(--cream)]">Kentucky &mdash; May 2026</div>
+            <div className="accent text-[19px] text-[var(--cream)]">Kentucky, May 2026</div>
             <h1 className="text-[64px] md:text-[112px] leading-[0.88] text-[var(--cream)] mt-2">
               THE FIRST
               <br />
@@ -195,7 +195,7 @@ export default function Lookbook() {
         <h2 className="text-[40px] md:text-[52px] leading-[0.95] mt-6">Wear It Proud.</h2>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href={STORE_LINKS.all} className="btn">
-            Shop the Collection
+            Shop the Gear
           </Link>
           <Link href="/bluegrass-dispatch/behind-the-shoot-golden-hour" className="btn btn-outline">
             Behind the Shoot

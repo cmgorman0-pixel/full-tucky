@@ -11,7 +11,7 @@ import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib
 export const metadata = pageMeta({
   title: "Contact",
   description:
-    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full'Tucky.",
+    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full 'Tucky.",
   path: "/contact",
 });
 
@@ -45,7 +45,7 @@ export default function Contact() {
             </h1>
             <p className="text-[var(--cream-2)] mt-5 max-w-md leading-relaxed">
               Questions about an order, wholesale, a story for the Dispatch, or just want to talk
-              Kentucky &mdash; a real person reads every one of these.
+              Kentucky. A real person reads every one of these.
             </p>
           </div>
         </div>
@@ -68,20 +68,20 @@ export default function Contact() {
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
             For anything about an existing order, email{" "}
             <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a>. Our{" "}
-            <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details &mdash;{" "}
-            {RETURN_WINDOW_DAYS} days, and exchanges ship free &mdash; and the <Link href="/faq">FAQ</Link> answers
+            <Link href={STORE_LINKS.returns}>returns and exchanges</Link> policy covers the details:{" "}
+            {RETURN_WINDOW_DAYS} days, and exchanges ship free. The <Link href="/faq">FAQ</Link> answers
             most of the rest.
           </p>
 
           <div className="eyebrow mt-12">Wholesale &amp; Bulk</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            Shops, teams, events, company orders &mdash; we&apos;re open to it. Use the form and
+            Shops, teams, events, company orders: we&apos;re open to it. Use the form and
             tell us what you have in mind.
           </p>
 
           <div className="eyebrow mt-12">Got a Story?</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            Where you fish, where your family camped, what your Full&apos;Tucky is. The{" "}
+            Where you fish, where your family camped, what your Full &apos;Tucky is. The{" "}
             <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link> runs stories from people
             who actually live here. <Link href="/your-tucky">Tell us yours</Link> and send a
             photo.

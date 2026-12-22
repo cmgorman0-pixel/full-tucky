@@ -8,7 +8,7 @@ import StoryForm from "./StoryForm";
 export const metadata = pageMeta({
   title: "What's Your Tucky?",
   description:
-    "Kentucky looks different to everybody. Tell Full'Tucky yours and send a photo — we run the good ones in the Bluegrass Dispatch.",
+    "Kentucky looks different to everybody. Tell Full 'Tucky yours and send a photo. We run the good ones in the Bluegrass Dispatch.",
   path: "/your-tucky",
   image: "/images/dispatch/campfire.jpg",
 });
@@ -43,7 +43,7 @@ export default function YourTucky() {
             </h1>
             <p className="text-[var(--cream-2)] mt-5 max-w-md leading-relaxed">
               A bend in the creek. A tailgate lot. Your grandmother&apos;s porch. Kentucky looks
-              different to everybody &mdash; that&apos;s the point.
+              different to everybody, and that&apos;s the point.
             </p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function YourTucky() {
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
             A real person reads every one. The good ones run in the{" "}
             <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link>, with your first name and
-            town &mdash; and only if you say we can.
+            town, and only if you say we can.
           </p>
         </div>
       </div>

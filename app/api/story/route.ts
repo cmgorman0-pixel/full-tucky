@@ -126,7 +126,7 @@ export async function POST(req: Request) {
         from: fromEmail,
         to: [CONTACT_EMAIL],
         reply_to: email,
-        subject: `Full'Tucky — ${question ? "a porch answer" : "a Tucky story"} from ${name}${town ? ` (${town})` : ""}`,
+        subject: `Full 'Tucky — ${question ? "a porch answer" : "a Tucky story"} from ${name}${town ? ` (${town})` : ""}`,
         html,
         ...(photo
           ? { attachments: [{ filename: "tucky-photo.jpg", content: photo.toString("base64") }] }

@@ -38,7 +38,7 @@ export default function LinksPage() {
   return (
     <div className="min-h-screen bg-[var(--espresso)] px-5 pt-10 pb-16">
       <div className="max-w-[440px] mx-auto flex flex-col items-center">
-        <Link href="/" aria-label="Full'Tucky home">
+        <Link href="/" aria-label="Full 'Tucky home">
           <span className="relative block overflow-hidden w-[104px] h-[104px]">
             <Image
               src="/images/fulltucky-logo-light.png"
@@ -50,11 +50,11 @@ export default function LinksPage() {
             />
           </span>
         </Link>
-        <h1 className="sr-only">Full&apos;Tucky links</h1>
-        <p className="accent text-[18px] text-[var(--cream-2)] mt-3">Kentucky &mdash; {SITE_TAGLINE}</p>
+        <h1 className="sr-only">Full &apos;Tucky links</h1>
+        <p className="accent text-[18px] text-[var(--cream-2)] mt-3">{SITE_TAGLINE}</p>
 
         <a href={STORE_LINKS.all} className="btn btn-cream w-full justify-center mt-8 h-[58px]">
-          Shop the Collection
+          Shop the Gear
         </a>
 
         <ul className="w-full mt-3 flex flex-col gap-3">

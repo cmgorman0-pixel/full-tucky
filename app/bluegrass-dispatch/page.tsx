@@ -11,7 +11,7 @@ import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch
 export const metadata = pageMeta({
   title: "The Bluegrass Dispatch",
   description:
-    "Stories worth telling. Miles worth driving. Work, land, people, and pride — Kentucky life told honestly, by the people living it.",
+    "Stories worth telling. Miles worth driving. Work, land, people, and pride. Kentucky life told honestly, by the people living it.",
   path: "/bluegrass-dispatch",
   image: "/images/dispatch/backroad.jpg",
 });
@@ -47,7 +47,7 @@ export default function BluegrassDispatch({
           Stories worth telling. Miles worth driving.
         </p>
         <p className="text-[var(--espresso-2)] mt-4 max-w-xl leading-relaxed text-[15px]">
-          Documenting a way of life that doesn&apos;t need dressing up &mdash; work, land, people,
+          Documenting a way of life that doesn&apos;t need dressing up: work, land, people,
           stories, mistakes, pride, and progress, told honestly.
         </p>
       </section>
@@ -150,7 +150,7 @@ export default function BluegrassDispatch({
             </p>
             <p className="text-[var(--espresso-2)] mt-4 leading-relaxed">
               If you&apos;re here because you respect craft, community, independence, and the long
-              view &mdash; you&apos;re in the right place.
+              view, you&apos;re in the right place.
             </p>
           </div>
           <div>

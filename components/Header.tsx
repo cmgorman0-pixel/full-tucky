@@ -167,7 +167,7 @@ function HeaderBar({
         >
           <Image
             src={overlay ? "/images/fulltucky-logo-light.png" : "/images/fulltucky-logo-dark.png"}
-            alt="Full'Tucky"
+            alt="Full 'Tucky"
             fill
             sizes="96px"
             priority={!pinned}

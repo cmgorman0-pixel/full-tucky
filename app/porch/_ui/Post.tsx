@@ -17,7 +17,7 @@ export function Byline({ author, at, big = false }: { author: Author; at: Date; 
         </Link>
         {!team && author.role !== "member" && (
           <span className="ml-2 align-middle text-[10px] font-bold uppercase tracking-[0.12em] px-1.5 py-0.5 bg-[var(--bluegrass)] text-[var(--cream)]">
-            {author.role === "admin" ? "Full'Tucky" : "Moderator"}
+            {author.role === "admin" ? "Full 'Tucky" : "Moderator"}
           </span>
         )}
         <div className="text-[13px] text-[var(--espresso-2)] mt-0.5">

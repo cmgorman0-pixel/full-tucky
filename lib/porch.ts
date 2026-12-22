@@ -11,7 +11,7 @@
  */
 export const QUESTIONS = [
   "What holiday tradition does your family still refuse to skip?",
-  "What's your Full'Tucky, in a line or two?",
+  "What's your Full 'Tucky, in a line or two?",
   "Where did you first learn to fish, and who taught you?",
   "Best place you ever camped with your family, and what do you remember most?",
   "What's a fishing spot you don't mind sharing, and what's biting there?",

@@ -5,7 +5,7 @@ import { LEGAL_ENTITY, CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Privacy Policy",
   description:
-    "How Full'Tucky handles the information you share through this website.",
+    "How Full 'Tucky handles the information you share through this website.",
   path: "/privacy",
 });
 

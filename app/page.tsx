@@ -39,7 +39,7 @@ const VALUES = [
   { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Square." },
 ];
 
-// Lines from the Full'Tucky Brand Bible, word for word. Phones show six: the
+// Lines from the Full 'Tucky Brand Bible, word for word. Phones show six: the
 // ones in WIDE_ONLY appear from the two-column layout up.
 const IS_LINES = [
   "Steel-toed boots on concrete at 6 AM.",
@@ -55,11 +55,11 @@ const IS_LINES = [
 
 // Real shoot photography only — never stock images of people in the product.
 const COMMUNITY = [
-  { src: "/images/lifestyle/hat-back.jpg", alt: "Full'Tucky trucker hat, seen from behind" },
-  { src: "/images/lifestyle/slate-walk.jpg", alt: "Full'Tucky hoodie, walking downtown" },
-  { src: "/images/lifestyle/street-band.jpg", alt: "Full'Tucky crew on a Kentucky main street" },
+  { src: "/images/lifestyle/hat-back.jpg", alt: "Full 'Tucky trucker hat, seen from behind" },
+  { src: "/images/lifestyle/slate-walk.jpg", alt: "Full 'Tucky hoodie, walking downtown" },
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
-  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full'Tucky hat on a Kentucky main street" },
+  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full 'Tucky hat on a Kentucky main street" },
   { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
 ];
 
@@ -76,7 +76,7 @@ const ORG_JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#org`,
-      name: "Full'Tucky",
+      name: "Full 'Tucky",
       legalName: LEGAL_ENTITY,
       slogan: SITE_TAGLINE,
       url: SITE_URL,
@@ -86,7 +86,7 @@ const ORG_JSON_LD = {
     },
     {
       "@type": "WebSite",
-      name: "Full'Tucky",
+      name: "Full 'Tucky",
       alternateName: "Full Tucky",
       url: SITE_URL,
       publisher: { "@id": `${SITE_URL}/#org` },
@@ -126,17 +126,17 @@ export default function Home() {
         <div className="relative z-10 mt-auto px-8 md:px-14 pb-14 md:pb-16 flex items-end justify-between gap-8">
           <div>
             <div className="accent text-[19px] text-[var(--cream)]">
-              Kentucky &mdash; Beyond Southern
+              Beyond Southern
             </div>
             <h1 className="text-[58px] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
               IT&apos;S NOT JUST{" "}
               <br />
               SOUTHERN.{" "}
               <br />
-              IT&apos;S FULL&apos;TUCKY.
+              IT&apos;S FULL&nbsp;&apos;TUCKY.
             </h1>
             <p className="text-[16px] md:text-[17px] leading-relaxed text-[var(--cream-2)] mt-5 max-w-md">
-              Not just a brand &mdash; a way of life. For every Kentuckian: east to west, city to
+              Hats and sun hoodies from Kentucky, for every Kentuckian: east to west, city to
               country, Cards and Cats.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -144,7 +144,7 @@ export default function Home() {
                 What&apos;s Your Tucky?
               </Link>
               <Link href={STORE_LINKS.all} className="btn btn-ghost">
-                Shop the Collection
+                Shop the Gear
               </Link>
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FULL'TUCKY IS… — the way of life, in the brand's own lines, set on a
+      {/* FULL 'TUCKY IS… — the way of life, in the brand's own lines, set on a
           foggy Kentucky morning: mist behind the words, hills and fences
           coming up out of it underneath. */}
       <section className="relative overflow-hidden bg-[oklch(94%_0.012_90)]">
@@ -173,7 +173,7 @@ export default function Home() {
           <div className="max-w-[1240px] mx-auto">
             <div className="accent text-[19px] text-[var(--bluegrass)]">A way of life</div>
             <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] mt-2">
-              FULL&apos;TUCKY IS&hellip;
+              FULL &apos;TUCKY IS&hellip;
             </h2>
             <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 border-t border-[oklch(20%_0.03_48_/_0.22)]">
               {IS_LINES.map((line) => (
@@ -189,12 +189,56 @@ export default function Home() {
               Where hard work meets good bourbon, and the view always ends in rolling hills.
             </p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--espresso)] max-w-xl">
-              From farm fences and bonfires to bourbon pours, ball games, and city streets. It&apos;s
-              about more than where you&apos;re from &mdash; it&apos;s the pride, the community, and
-              the everyday moments that make Kentucky home.
+              Farm fences and bonfires, bourbon pours and ball games, back roads and city streets.
+              The people and the everyday moments that make Kentucky home.
             </p>
           </div>
         </div>
+      </section>
+
+      {/* WEAR IT PROUD — the gear, after the way of life */}
+      <section className="px-8 md:px-14 pt-20 md:pt-24 pb-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-14">
+          <div>
+            <div className="eyebrow">The Gear</div>
+            <h2 className="text-[42px] mt-2 leading-none">Wear It Proud.</h2>
+            <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
+              Hats and hoodies for the tailgate, the backyard fire,
+              and the back road home.
+            </p>
+            <p className="text-[15.5px] font-semibold text-[var(--espresso)] mt-3">
+              Any two hats, $50.
+            </p>
+          </div>
+          <Link
+            href={STORE_LINKS.all}
+            className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
+          >
+            Shop all gear
+          </Link>
+        </div>
+        <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
+          {STORE_ITEMS.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* VALUES STRIP — store promises sit with the gear, not at the top */}
+      <section className="border-y border-[var(--line)]">
+        <ul className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
+          {VALUES.map(({ Icon, title, body }) => (
+            <li key={title} className="flex items-start gap-4 px-6 md:px-10 py-8 bg-[var(--cream-2)]">
+              <Icon className="shrink-0 mt-0.5 text-[var(--amber-dark)]" size={22} strokeWidth={1.6} />
+              <div>
+                <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--espresso)]">
+                  {title}
+                </div>
+                <div className="text-[13.5px] text-[var(--espresso-2)] mt-1 leading-snug">{body}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* THE FILM — with sound, plays only when asked */}
@@ -224,7 +268,7 @@ export default function Home() {
           <div>
             <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-md">
               A bend in the creek. A tailgate lot. Your grandmother&apos;s porch. Kentucky looks
-              different to everybody &mdash; that&apos;s the point. Tell us yours and send a photo.
+              different to everybody, and that&apos;s the point. Tell us yours and send a photo.
               We run the good ones in the Bluegrass Dispatch.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -332,7 +376,7 @@ export default function Home() {
           <div className="label-rule w-40 mx-auto my-8" />
           <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-lg mx-auto">
             Built for the work week and the weekend after it. The tailgate, the back porch, or a
-            decent dinner downtown &mdash; nothing fussy, nothing watered down.
+            decent dinner downtown. Nothing fussy, nothing watered down.
           </p>
           <ul className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3 text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--espresso)]">
             <li>Honest Work</li>
@@ -342,51 +386,6 @@ export default function Home() {
             <li>A Little Smoke</li>
           </ul>
         </div>
-      </section>
-
-      {/* WEAR IT PROUD — the gear, after the way of life */}
-      <section className="px-8 md:px-14 pt-4 pb-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-14">
-          <div>
-            <div className="eyebrow">The Gear</div>
-            <h2 className="text-[42px] mt-2 leading-none">Wear It Proud.</h2>
-            <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-              The clothing is how we show it. Hats and hoodies for the tailgate, the backyard fire,
-              and the back road home.
-            </p>
-            <p className="text-[15.5px] font-semibold text-[var(--espresso)] mt-3">
-              Any two hats, $50.
-            </p>
-          </div>
-          <Link
-            href={STORE_LINKS.all}
-            className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
-          >
-            See the full collection
-          </Link>
-        </div>
-        <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
-          {STORE_ITEMS.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
-      </section>
-
-      {/* VALUES STRIP — store promises sit with the gear, not at the top */}
-      <section className="border-y border-[var(--line)]">
-        <ul className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)]">
-          {VALUES.map(({ Icon, title, body }) => (
-            <li key={title} className="flex items-start gap-4 px-6 md:px-10 py-8 bg-[var(--cream-2)]">
-              <Icon className="shrink-0 mt-0.5 text-[var(--amber-dark)]" size={22} strokeWidth={1.6} />
-              <div>
-                <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--espresso)]">
-                  {title}
-                </div>
-                <div className="text-[13.5px] text-[var(--espresso-2)] mt-1 leading-snug">{body}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* LIVE FULL BE KENTUCKY — full-bleed landscape band.
@@ -416,9 +415,8 @@ export default function Home() {
             BE KENTUCKY.
           </h2>
           <p className="text-base leading-relaxed text-[var(--cream-2)] mt-6 max-w-lg">
-            For the ones who take pride in where they&apos;re from, who live full and stand a
-            little taller because of it. A reminder that pride, grit, and good times still mean
-            something.
+            For the ones who are proud of where they&apos;re from, show up when it counts, and
+            stay till the fire&apos;s out.
           </p>
           <Link href="/about" className="btn btn-cream mt-8 inline-flex">
             Read Our Story
@@ -437,7 +435,7 @@ export default function Home() {
               Get The Dispatch.
             </h2>
             <p className="text-[15.5px] leading-relaxed text-[var(--cream-2)] mt-4 max-w-md">
-              Kentucky stories first, new gear second &mdash; straight to your inbox. No spam, just
+              Kentucky stories first, new gear second, straight to your inbox. No spam, just
               Kentucky.
             </p>
           </div>

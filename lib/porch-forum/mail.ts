@@ -56,7 +56,7 @@ export async function noticeWaiting(what: string) {
     const to = process.env.PORCH_NOTICE_EMAIL || CONTACT_EMAIL;
     await sendMail({
       to,
-      subject: "Full'Tucky Porch: something is waiting for a look",
+      subject: "Full 'Tucky Porch: something is waiting for a look",
       html: `<div style="font-family:Arial,sans-serif;padding:24px;color:#2b1d14">
         <p style="font-size:15px">${what}</p>
         <p><a href="${SITE_URL}/porch/mod" style="color:#9a5b1f">Open the moderator page</a></p>

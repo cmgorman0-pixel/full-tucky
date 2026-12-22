@@ -7,7 +7,7 @@ import { LEGAL_ENTITY, CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Terms & Conditions",
   description:
-    "The terms that govern use of the Full'Tucky website.",
+    "The terms that govern use of the Full 'Tucky website.",
   path: "/terms",
 });
 
@@ -15,7 +15,7 @@ export default function Terms() {
   return (
     <LegalPage title="Terms &amp; Conditions" active="/terms">
       <p>
-        These terms govern your use of the Full&apos;Tucky website. By using the site, you agree
+        These terms govern your use of the Full &apos;Tucky website. By using the site, you agree
         to them. {LEGAL_ENTITY} operates this site from Kentucky.
       </p>
 
@@ -44,7 +44,7 @@ export default function Terms() {
 
       <h2>Our content</h2>
       <p>
-        The Full&apos;Tucky name, logo, designs, photography, and written content on this site
+        The Full &apos;Tucky name, logo, designs, photography, and written content on this site
         belong to {LEGAL_ENTITY} and are protected by copyright and trademark law. Please
         don&apos;t copy, reproduce, or use them commercially without our written permission.
       </p>

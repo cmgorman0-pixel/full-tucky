@@ -14,7 +14,7 @@ import {
 export const metadata = pageMeta({
   title: "FAQ",
   description:
-    "Common questions about Full'Tucky sizing, shipping, returns, wholesale, and getting in touch.",
+    "Common questions about Full 'Tucky sizing, shipping, returns, wholesale, and getting in touch.",
   path: "/faq",
 });
 
@@ -28,7 +28,7 @@ export default function Faq() {
     >
       <h2>How do the hoodies fit?</h2>
       <p>
-        Our lightweight outdoor hoodies are a unisex retail cut &mdash; not boxy, not slim. If you&apos;re
+        Our lightweight outdoor hoodies are a unisex retail cut, not boxy, not slim. If you&apos;re
         between sizes or want more room to layer, size up. Still not sure? Email us
         and we&apos;ll tell you straight what we&apos;d order.
       </p>
@@ -79,14 +79,14 @@ export default function Faq() {
 
       <h2>Do you sell wholesale or do bulk orders?</h2>
       <p>
-        We&apos;re open to it &mdash; shops, teams, events, company orders. Email{" "}
+        We&apos;re open to it: shops, teams, events, company orders. Email{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use the{" "}
         <Link href="/contact">contact form</Link> and tell us what you have in mind.
       </p>
 
       <h2>Can I change or cancel an order?</h2>
       <p>
-        If it hasn&apos;t shipped, yes &mdash; email{" "}
+        If it hasn&apos;t shipped, yes. Email{" "}
         <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a> quickly and we&apos;ll catch it.
         Once it&apos;s moving, you&apos;ll need to return it instead.
       </p>
@@ -96,7 +96,7 @@ export default function Faq() {
 
       <h2>How do I get a story in the Bluegrass Dispatch?</h2>
       <p>
-        Send it to us. Where you fish, where your family camped, what your Full&apos;Tucky is &mdash; the{" "}
+        Send it to us. Where you fish, where your family camped, what your Full &apos;Tucky is. The{" "}
         <Link href="/bluegrass-dispatch">Dispatch</Link> runs stories from people who actually
         live here, and that includes you.
       </p>

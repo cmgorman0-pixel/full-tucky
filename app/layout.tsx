@@ -26,15 +26,15 @@ const accent = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Full'Tucky | Beyond Southern",
-    template: "%s | Full'Tucky",
+    default: "Full 'Tucky | Beyond Southern",
+    template: "%s | Full 'Tucky",
   },
   description:
-    "It's not just southern, it's Full'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full.",
+    "It's not just southern, it's Full 'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full.",
   // "./" is each page's own address on the one real domain.
   alternates: { canonical: "./" },
   keywords: [
-    "Full'Tucky",
+    "Full 'Tucky",
     "Kentucky apparel",
     "Kentucky clothing brand",
     "Beyond Southern",
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "Full'Tucky",
-    title: "Full'Tucky | Beyond Southern",
+    siteName: "Full 'Tucky",
+    title: "Full 'Tucky | Beyond Southern",
     description:
       "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
     url: SITE_URL,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Full'Tucky | Beyond Southern",
+    title: "Full 'Tucky | Beyond Southern",
     description:
       "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
   },

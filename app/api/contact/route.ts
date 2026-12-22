@@ -99,7 +99,7 @@ export async function POST(req: Request) {
         from: fromEmail,
         to: [CONTACT_EMAIL],
         reply_to: email,
-        subject: `Full'Tucky — message from ${fullName || email}`,
+        subject: `Full 'Tucky — message from ${fullName || email}`,
         html,
       }),
     });
