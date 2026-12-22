@@ -4,6 +4,8 @@ export type Product = {
   name: string;
   category: string;
   image: string;
+  /** Second photo, shown while a mouse is over the card. */
+  hover?: { src: string; focus?: string };
   /** Retail price in CENTS (3000 = $30.00). */
   priceCents: number;
   /** Smallest to largest. Leave out for one-size items. */
@@ -21,7 +23,9 @@ export function productGridClass(count: number) {
   if (count === 1) return "grid-cols-1 sm:grid-cols-2 max-w-[820px]";
   if (count === 2) return "grid-cols-2 max-w-[820px]";
   if (count === 4) return "grid-cols-2 lg:grid-cols-4";
-  return "grid-cols-2 lg:grid-cols-3";
+  // Three: on a phone the first card takes the full width (see ProductCard's
+  // className), so the other two pair up under it.
+  return "grid-cols-2 sm:grid-cols-3";
 }
 
 export function formatPrice(cents: number) {

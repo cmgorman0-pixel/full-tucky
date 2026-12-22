@@ -38,6 +38,8 @@ export const STORE_ITEMS: Product[] = [
     priceCents: 5000,
     sizes: ["S", "M", "L", "XL"],
     image: `${PHOTOS}/RADDMBZQEGRVYZN65HVTXFGI.jpeg`,
+    // The back logo, on Slate Blue.
+    hover: { src: "/images/dispatch/campfire.jpg", focus: "80% 50%" },
     storeUrl: STORE_LINKS.hoodie,
   },
   {
@@ -46,6 +48,7 @@ export const STORE_ITEMS: Product[] = [
     category: "Hats",
     priceCents: 3000,
     image: `${PHOTOS}/WQL6X563SPE36VEBVF2W55UR.jpeg`,
+    hover: { src: "/images/lifestyle/sage-hat-back.jpg", focus: "53% 50%" },
     storeUrl: STORE_LINKS.trucker,
   },
   {
@@ -54,6 +57,7 @@ export const STORE_ITEMS: Product[] = [
     category: "Hats",
     priceCents: 3000,
     image: `${PHOTOS}/NOG4B4UHWN3HMHYM2NEJ4CNL.jpeg`,
+    hover: { src: "/images/lifestyle/hat-back.jpg", focus: "50% 35%" },
     storeUrl: STORE_LINKS.bourbon,
   },
 ];

@@ -8,6 +8,7 @@ import BrandFilm from "@/components/BrandFilm";
 import ProductCard from "@/components/ProductCard";
 import Hills from "@/components/Hills";
 import Seal from "@/components/Seal";
+import Kentucky, { KentuckyRule } from "@/components/Kentucky";
 import EmailSignup from "@/components/EmailSignup";
 import { STORE_ITEMS, STORE_LINKS, STORE_URL } from "@/lib/store";
 import { questionOfTheWeek } from "@/lib/porch";
@@ -39,35 +40,26 @@ const VALUES = [
   { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Square." },
 ];
 
-// Lines from the Full 'Tucky Brand Bible, word for word. Phones show six: the
-// ones in WIDE_ONLY appear from the two-column layout up.
+// Lines from the Full 'Tucky Brand Bible, word for word. Six of
+// them, so each one has room.
 const IS_LINES = [
-  "Steel-toed boots on concrete at 6 AM.",
-  "A truck bed full of tools on Friday, and coolers on Saturday.",
+  "Steel-toed boots on concrete at 6 AM.",
   "Arguing Cats vs. Cards, but shaking hands after.",
   "Calling in “sick” for Derby Friday.",
-  "Bonfires that burn till the guitars come out.",
-  "Leaning on a horse fence, talking about tomorrow.",
   "Neighbors who show up when your truck won’t start.",
   "“Where you from?” answered with pride, not a map.",
   "Kentucky roots, worn like your favorite hat.",
 ];
 
 // Real shoot photography only — never stock images of people in the product.
+// The first one runs large, so it should be a face.
 const COMMUNITY: { src: string; alt: string; focus?: string }[] = [
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street", focus: "64% 50%" },
   { src: "/images/lifestyle/hat-back.jpg", alt: "The Bourbon Hat, seen from behind" },
   { src: "/images/lifestyle/slate-walk.jpg", alt: "Full 'Tucky hoodie, walking downtown" },
-  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street", focus: "64% 50%" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
-  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full 'Tucky hat on a Kentucky main street", focus: "88% 50%" },
-  { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
+  { src: "/images/lifestyle/stone-detail.jpg", alt: "The chest patch on a stone Full 'Tucky hoodie", focus: "66% 50%" },
 ];
-
-const WIDE_ONLY = new Set([
-  "A truck bed full of tools on Friday, and coolers on Saturday.",
-  "Bonfires that burn till the guitars come out.",
-  "Leaning on a horse fence, talking about tomorrow.",
-]);
 
 // Tells search engines who this is and which store and Instagram are ours.
 const ORG_JSON_LD = {
@@ -169,7 +161,7 @@ export default function Home() {
               "radial-gradient(ellipse 48% 22% at 24% 74%, oklch(94% 0.012 90 / .9) 55%, transparent), linear-gradient(to bottom, oklch(94% 0.012 90 / .92), oklch(94% 0.012 90 / var(--wash)) var(--stop), oklch(94% 0.012 90 / .62))",
           }}
         />
-        <div className="relative z-10 px-8 md:px-14 pt-20 md:pt-24 pb-28 md:pb-40">
+        <div className="relative z-10 px-8 md:px-14 pt-24 md:pt-32 pb-36 md:pb-52">
           <div className="max-w-[1240px] mx-auto">
             <div className="accent text-[19px] text-[var(--bluegrass)]">A way of life</div>
             <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] mt-2">
@@ -179,7 +171,7 @@ export default function Home() {
               {IS_LINES.map((line) => (
                 <li
                   key={line}
-                  className={`${WIDE_ONLY.has(line) ? "hidden sm:block " : ""}border-b border-[oklch(20%_0.03_48_/_0.22)] py-6 font-display text-[22px] md:text-[25px] leading-[1.18] text-[var(--espresso)]`}
+                  className="border-b border-[oklch(20%_0.03_48_/_0.22)] py-7 md:py-9 font-display text-[24px] md:text-[30px] leading-[1.15] text-balance text-[var(--espresso)]"
                 >
                   {line}
                 </li>
@@ -188,25 +180,17 @@ export default function Home() {
             <p className="accent mt-10 text-[21px] md:text-[24px] leading-snug text-[var(--bluegrass)] max-w-2xl">
               Where hard work meets good bourbon, and the view always ends in rolling hills.
             </p>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--espresso)] max-w-xl">
-              Farm fences and bonfires, bourbon pours and ball games, back roads and city streets.
-              The people and the everyday moments that make Kentucky home.
-            </p>
           </div>
         </div>
       </section>
 
       {/* WEAR IT PROUD — the gear, after the way of life */}
-      <section className="px-8 md:px-14 pt-20 md:pt-24 pb-20">
+      <section className="px-8 md:px-14 pt-24 md:pt-32 pb-24 md:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-14">
           <div>
             <div className="eyebrow">The Gear</div>
-            <h2 className="text-[42px] mt-2 leading-none">Wear It Proud.</h2>
-            <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-              Hats and hoodies for the tailgate, the backyard fire,
-              and the back road home.
-            </p>
-            <p className="text-[15.5px] font-semibold text-[var(--espresso)] mt-3">
+            <h2 className="text-[48px] md:text-[64px] mt-2 leading-none">Wear It Proud.</h2>
+            <p className="text-[16px] font-semibold text-[var(--espresso)] mt-3">
               Any two hats, $50.
             </p>
           </div>
@@ -217,9 +201,9 @@ export default function Home() {
             Shop all gear
           </Link>
         </div>
-        <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-6 gap-y-14 md:gap-x-10`}>
-          {STORE_ITEMS.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+        <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-4 gap-y-10 md:gap-x-8 md:gap-y-14`}>
+          {STORE_ITEMS.map((p, i) => (
+            <ProductCard key={p.slug} product={p} wide={i === 0 && STORE_ITEMS.length === 3} />
           ))}
         </div>
       </section>
@@ -255,7 +239,7 @@ export default function Home() {
       </section>
 
       {/* WHAT'S YOUR TUCKY — the invitation, with the shoot photos */}
-      <section id="whats-your-tucky" className="px-8 md:px-14 pt-24 pb-20 scroll-mt-6">
+      <section id="whats-your-tucky" className="px-8 md:px-14 pt-24 md:pt-32 pb-24 md:pb-28 scroll-mt-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-end mb-12">
           <div>
             <div className="eyebrow">Everybody&apos;s got one</div>
@@ -288,14 +272,17 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
-          {COMMUNITY.map((c) => (
-            <div key={c.src} className="group relative aspect-square overflow-hidden bg-[var(--cream-2)]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
+          {COMMUNITY.map((c, i) => (
+            <div
+              key={c.src}
+              className={`group relative aspect-square overflow-hidden bg-[var(--cream-2)] ${i === 0 ? "col-span-2 row-span-2" : ""}`}
+            >
               <Image
                 src={c.src}
                 alt={c.alt}
                 fill
-                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                sizes={i === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 style={{ objectPosition: c.focus }}
               />
@@ -304,12 +291,14 @@ export default function Home() {
         </div>
       </section>
 
+      <KentuckyRule />
+
       {/* DISPATCH — photo-led story tiles */}
-      <section className="px-8 md:px-14 pt-4 pb-28">
+      <section className="px-8 md:px-14 pt-20 md:pt-28 pb-24 md:pb-28">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <div className="eyebrow">The Bluegrass Dispatch</div>
-            <h2 className="text-[36px] md:text-[42px] mt-2 leading-none">
+            <h2 className="text-[42px] md:text-[56px] mt-2 leading-none">
               Stories Worth Telling.
             </h2>
           </div>
@@ -364,8 +353,10 @@ export default function Home() {
         </Link>
       </section>
 
+      <KentuckyRule />
+
       {/* THE OLD FASHIONED — the brand in one label */}
-      <section className="px-8 md:px-14 pb-28">
+      <section className="px-8 md:px-14 pt-20 md:pt-28 pb-28 md:pb-32">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 items-stretch">
         <div className="relative aspect-[4/5] lg:aspect-auto w-full max-w-3xl mx-auto overflow-hidden bg-[var(--cream-2)]">
           <Image
@@ -440,8 +431,11 @@ export default function Home() {
       <Hills />
 
       {/* EMAIL SIGNUP */}
-      <section className="bg-[var(--espresso)] px-8 md:px-14 py-20 md:py-24 border-b border-[oklch(35%_.03_50)]">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+      <section className="relative overflow-hidden bg-[var(--espresso)] px-8 md:px-14 py-24 md:py-32 border-b border-[oklch(35%_.03_50)]">
+        <Kentucky
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] md:w-[46%] max-w-[680px] h-auto text-[var(--copper)] opacity-[.13]"
+        />
+        <div className="relative grid md:grid-cols-2 gap-10 items-center">
           <div>
             <div className="eyebrow text-[var(--amber)]">Join The Family</div>
             <h2 className="text-[40px] md:text-[48px] mt-2.5 leading-[0.95] text-[var(--cream)]">
