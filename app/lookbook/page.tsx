@@ -20,7 +20,8 @@ const HOODIE = { label: "Sun Hoodie", href: STORE_LINKS.hoodie };
 const TRUCKER = { label: "Bluegrass Trucker", href: STORE_LINKS.trucker };
 const BOURBON = { label: "Bourbon Hat", href: STORE_LINKS.bourbon };
 type Tag = typeof HOODIE;
-type Frame = { src: string; alt: string; caption: string; tags: Tag[] };
+// focus: where a crop centers, when the subject is off to one side.
+type Frame = { src: string; alt: string; caption: string; tags: Tag[]; focus?: string };
 
 const MAIN_STREET: Frame = {
   src: "/images/lifestyle/downtown-group.jpg",
@@ -51,6 +52,7 @@ const FIRE: Frame = {
 const PAIR_TWO: Frame[] = [
   {
     src: "/images/lifestyle/street-band.jpg",
+    focus: "64% 50%",
     alt: "Full 'Tucky gear worn on a Kentucky main street",
     caption: "People who actually know each other.",
     tags: [BOURBON],
@@ -129,6 +131,7 @@ function Pair({ frames }: { frames: Frame[] }) {
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
+              style={{ objectPosition: f.focus }}
             />
           </div>
           <figcaption>

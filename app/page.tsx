@@ -54,12 +54,12 @@ const IS_LINES = [
 ];
 
 // Real shoot photography only — never stock images of people in the product.
-const COMMUNITY = [
+const COMMUNITY: { src: string; alt: string; focus?: string }[] = [
   { src: "/images/lifestyle/hat-back.jpg", alt: "The Bourbon Hat, seen from behind" },
   { src: "/images/lifestyle/slate-walk.jpg", alt: "Full 'Tucky hoodie, walking downtown" },
-  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street" },
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street", focus: "64% 50%" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
-  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full 'Tucky hat on a Kentucky main street" },
+  { src: "/images/lifestyle/cream-hat-front.jpg", alt: "Full 'Tucky hat on a Kentucky main street", focus: "88% 50%" },
   { src: "/images/dispatch/grass.jpg", alt: "Kentucky bluegrass" },
 ];
 
@@ -128,7 +128,7 @@ export default function Home() {
             <div className="accent text-[19px] text-[var(--cream)]">
               Beyond Southern
             </div>
-            <h1 className="text-[58px] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
+            <h1 className="text-[min(58px,14.8vw)] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
               IT&apos;S NOT JUST{" "}
               <br />
               SOUTHERN.{" "}
@@ -297,6 +297,7 @@ export default function Home() {
                 fill
                 sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                style={{ objectPosition: c.focus }}
               />
             </div>
           ))}
