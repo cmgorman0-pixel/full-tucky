@@ -107,7 +107,7 @@ export const posts: Post[] = [
     date: "2026-08-28",
     excerpt:
       "From farm fences and bonfires to bourbon pours, ball games, and city streets, Kentucky looks different to everybody. That's the point.",
-    image: "/images/dispatch/backroad.jpg",
+    image: "/images/lifestyle/downtown-walk.jpg",
     body: [
       "For some folks it's a farm fence and a bonfire. For some it's a bourbon pour, a ball game, or a city street with the windows down.",
       "It might be a bend in the creek you've never told anybody about. It might be your grandmother's porch.",

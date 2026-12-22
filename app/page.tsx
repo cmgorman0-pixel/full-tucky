@@ -55,7 +55,7 @@ const IS_LINES = [
 
 // Real shoot photography only — never stock images of people in the product.
 const COMMUNITY = [
-  { src: "/images/lifestyle/hat-back.jpg", alt: "Full 'Tucky trucker hat, seen from behind" },
+  { src: "/images/lifestyle/hat-back.jpg", alt: "The Bourbon Hat, seen from behind" },
   { src: "/images/lifestyle/slate-walk.jpg", alt: "Full 'Tucky hoodie, walking downtown" },
   { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },

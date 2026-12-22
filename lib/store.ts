@@ -45,7 +45,7 @@ export const STORE_ITEMS: Product[] = [
     name: "The Bluegrass Trucker",
     category: "Hats",
     priceCents: 3000,
-    image: `${PHOTOS}/BBNCJZBEIX62JBUKVFMNJSKC.jpeg`,
+    image: `${PHOTOS}/WQL6X563SPE36VEBVF2W55UR.jpeg`,
     storeUrl: STORE_LINKS.trucker,
   },
   {
@@ -53,7 +53,7 @@ export const STORE_ITEMS: Product[] = [
     name: "The Bourbon Hat",
     category: "Hats",
     priceCents: 3000,
-    image: `${PHOTOS}/N5YS2TXVIESUHDMSYKD5QANY.jpeg`,
+    image: `${PHOTOS}/NOG4B4UHWN3HMHYM2NEJ4CNL.jpeg`,
     storeUrl: STORE_LINKS.bourbon,
   },
 ];

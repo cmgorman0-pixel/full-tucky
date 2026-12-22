@@ -13,7 +13,7 @@ export const metadata = pageMeta({
   description:
     "Stories worth telling. Miles worth driving. Work, land, people, and pride. Kentucky life told honestly, by the people living it.",
   path: "/bluegrass-dispatch",
-  image: "/images/dispatch/backroad.jpg",
+  image: "/images/dispatch/horses.jpg",
 });
 
 export default function BluegrassDispatch({
