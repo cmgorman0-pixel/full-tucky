@@ -26,11 +26,12 @@ const accent = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Full 'Tucky | Beyond Southern",
+    // What people see in Google: the name, then what we sell.
+    default: "Full 'Tucky | Kentucky Hats and Sun Hoodies",
     template: "%s | Full 'Tucky",
   },
   description:
-    "It's not just southern, it's Full 'Tucky. Kentucky-born apparel for the ones who show up early, stay late, and live full.",
+    "Full 'Tucky is a Kentucky apparel brand. Trucker hats and sun hoodies for the creek, the tailgate and the backyard fire. Free shipping on orders $75+.",
   // "./" is each page's own address on the one real domain.
   alternates: { canonical: "./" },
   keywords: [
