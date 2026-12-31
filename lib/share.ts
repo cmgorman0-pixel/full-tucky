@@ -10,12 +10,15 @@ import { SITE_NAME } from "@/lib/site";
  */
 export function pageMeta({
   title,
+  fullTitle,
   description,
   path,
   image,
   article,
 }: {
   title: string;
+  /** The whole page title, used as is instead of "title | Full ’Tucky". */
+  fullTitle?: string;
   description: string;
   path: string;
   image?: string;
@@ -23,9 +26,9 @@ export function pageMeta({
   article?: string;
 }): Metadata {
   const images = [{ url: image ?? "/opengraph-image" }];
-  const card = { title: `${title} | ${SITE_NAME}`, description, images };
+  const card = { title: fullTitle ?? `${title} | ${SITE_NAME}`, description, images };
   return {
-    title,
+    title: fullTitle ? { absolute: fullTitle } : title,
     description,
     openGraph: {
       ...card,
