@@ -48,22 +48,20 @@ export default function FrontPorch({
     <section id="front-porch" className="scroll-mt-20 bg-[var(--cream-2)] border-b border-[var(--line)] px-8 md:px-14 py-14 md:py-16">
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
         <div>
-          <div className="eyebrow">This Week On The Front Porch</div>
-          <h2 className="text-[38px] md:text-[52px] leading-[1.02] mt-3">{question}</h2>
-          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-5 max-w-md">
-            Pull up a chair. No account, no login. A new question every Monday. Share the spots you don&apos;t mind the rest of us finding.
+          <h2 className="text-[42px] md:text-[56px] leading-none">ON THE FRONT PORCH.</h2>
+          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
+            A question, a good story, or something we&rsquo;ve been thinking about. Pull up a chair
+            and tell us what you think.
           </p>
-          <p className="text-[13.5px] leading-relaxed text-[var(--espresso-2)] mt-4 max-w-md">
-            <strong>Porch rules:</strong> be neighborly. Tease the team, never the person. No
-            politics, no name-calling. We read every answer before it goes up.
-          </p>
+          <div className="eyebrow mt-9">This Week&rsquo;s Question</div>
+          <h3 className="text-[28px] md:text-[36px] leading-[1.08] mt-2">{question}</h3>
         </div>
 
         {status === "sent" ? (
           <div role="status" className="border border-[var(--line)] bg-[var(--cream)] px-6 py-8">
             <div className="eyebrow">Got It</div>
             <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
-              Thanks for sitting a while. We&apos;ll give it a read, and the good ones go up here.
+              Thanks for sitting a while. We&rsquo;ll give it a read before it goes up.
             </p>
           </div>
         ) : (
@@ -128,6 +126,11 @@ export default function FrontPorch({
             <button type="submit" disabled={status === "sending"} className="btn self-start disabled:opacity-60">
               {status === "sending" ? "Sending…" : "Send My Answer"}
             </button>
+            <p className="text-[13px] leading-relaxed text-[var(--espresso-2)]">
+              <strong>Porch rules:</strong> be neighborly. Tease the team, never the person. No
+              politics, no name-calling. Only share spots you don&rsquo;t mind the rest of us
+              finding. We read every answer before it goes up.
+            </p>
           </form>
         )}
       </div>

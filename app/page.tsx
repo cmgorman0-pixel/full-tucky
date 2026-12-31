@@ -40,25 +40,14 @@ const VALUES = [
   { Icon: Lock, title: "Secure Checkout", body: "Payments handled by Square." },
 ];
 
-// Lines from the Full 'Tucky Brand Bible, word for word. Six of
-// them, so each one has room.
-const IS_LINES = [
-  "Steel-toed boots on concrete at 6 AM.",
-  "Arguing Cats vs. Cards, but shaking hands after.",
-  "Calling in “sick” for Derby Friday.",
-  "Neighbors who show up when your truck won’t start.",
-  "“Where you from?” answered with pride, not a map.",
-  "Kentucky roots, worn like your favorite hat.",
-];
-
 // Real shoot photography only — never stock images of people in the product.
 // The first one runs large, so it should be a face.
 const COMMUNITY: { src: string; alt: string; focus?: string }[] = [
-  { src: "/images/lifestyle/street-band.jpg", alt: "Full 'Tucky crew on a Kentucky main street", focus: "64% 50%" },
+  { src: "/images/lifestyle/street-band.jpg", alt: "Full ’Tucky crew on a Kentucky main street", focus: "64% 50%" },
   { src: "/images/lifestyle/hat-back.jpg", alt: "The Bourbon Hat, seen from behind" },
-  { src: "/images/lifestyle/slate-walk.jpg", alt: "Full 'Tucky hoodie, walking downtown" },
+  { src: "/images/lifestyle/slate-walk.jpg", alt: "Full ’Tucky hoodie, walking downtown" },
   { src: "/images/dispatch/rickhouse.jpg", alt: "A bourbon rickhouse" },
-  { src: "/images/lifestyle/stone-detail.jpg", alt: "The chest patch on a stone Full 'Tucky hoodie", focus: "66% 50%" },
+  { src: "/images/lifestyle/stone-detail.jpg", alt: "The chest patch on a stone Full ’Tucky hoodie", focus: "66% 50%" },
 ];
 
 // Tells search engines who this is and which store and Instagram are ours.
@@ -68,7 +57,7 @@ const ORG_JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#org`,
-      name: "Full 'Tucky",
+      name: "Full ’Tucky",
       legalName: LEGAL_ENTITY,
       slogan: SITE_TAGLINE,
       url: SITE_URL,
@@ -78,8 +67,8 @@ const ORG_JSON_LD = {
     },
     {
       "@type": "WebSite",
-      name: "Full 'Tucky",
-      alternateName: "Full Tucky",
+      name: "Full ’Tucky",
+      alternateName: ["Full Tucky", "Full \u0027Tucky"],
       url: SITE_URL,
       publisher: { "@id": `${SITE_URL}/#org` },
     },
@@ -121,22 +110,21 @@ export default function Home() {
               Beyond Southern
             </div>
             <h1 className="text-[min(58px,14.8vw)] sm:text-[76px] md:text-[104px] leading-[0.9] text-[var(--cream)] mt-3">
-              IT&apos;S NOT JUST{" "}
+              IT&rsquo;S NOT JUST{" "}
               <br />
               SOUTHERN.{" "}
               <br />
-              IT&apos;S FULL&nbsp;&apos;TUCKY.
+              IT&rsquo;S FULL&nbsp;’TUCKY.
             </h1>
             <p className="text-[16px] md:text-[17px] leading-relaxed text-[var(--cream-2)] mt-5 max-w-md">
-              Hats and sun hoodies from Kentucky, for every Kentuckian: east to west, city to
-              country, Cards and Cats.
+              Kentucky looks different to everybody. That&rsquo;s what makes it ours.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="#whats-your-tucky" className="btn btn-cream">
-                What&apos;s Your Tucky?
-              </Link>
-              <Link href={STORE_LINKS.all} className="btn btn-ghost">
+              <Link href={STORE_LINKS.all} className="btn btn-cream">
                 Shop the Gear
+              </Link>
+              <Link href="#whats-your-tucky" className="btn btn-ghost">
+                What&rsquo;s Your Tucky?
               </Link>
             </div>
           </div>
@@ -144,9 +132,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FULL 'TUCKY IS… — the way of life, in the brand's own lines, set on a
-          foggy Kentucky morning: mist behind the words, hills and fences
-          coming up out of it underneath. */}
+      {/* THE LIFE — before the gear. Set on a foggy Kentucky morning: mist behind
+          the words, hills and fences coming up out of it underneath. */}
       <section className="relative overflow-hidden bg-[oklch(94%_0.012_90)]">
         <FogHills className="absolute inset-0 w-full h-full" />
         {/* A wash of the mist colour over the drawing, heavier at the top, so
@@ -163,34 +150,32 @@ export default function Home() {
         />
         <div className="relative z-10 px-8 md:px-14 pt-24 md:pt-32 pb-36 md:pb-52">
           <div className="max-w-[1240px] mx-auto">
-            <div className="accent text-[19px] text-[var(--bluegrass)]">A way of life</div>
-            <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] mt-2">
-              FULL &apos;TUCKY IS&hellip;
+            <h2 className="text-[52px] md:text-[76px] leading-[0.92] text-[var(--espresso)] text-balance">
+              WE&rsquo;RE A LITTLE DIFFERENT HERE.
             </h2>
-            <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 border-t border-[oklch(20%_0.03_48_/_0.22)]">
-              {IS_LINES.map((line) => (
-                <li
-                  key={line}
-                  className="border-b border-[oklch(20%_0.03_48_/_0.22)] py-7 md:py-9 font-display text-[24px] md:text-[30px] leading-[1.15] text-balance text-[var(--espresso)]"
-                >
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <p className="accent mt-10 text-[21px] md:text-[24px] leading-snug text-[var(--bluegrass)] max-w-2xl">
-              Where hard work meets good bourbon, and the view always ends in rolling hills.
-            </p>
+            <div className="mt-8 max-w-2xl space-y-5 text-[17px] md:text-[19px] leading-[1.7] text-[var(--espresso)]">
+              <p>
+                Maybe it&rsquo;s summers at your grandparents&rsquo; place. Opening morning of deer
+                season. Weekends at the lake. The back roads you learned to drive on.
+              </p>
+              <p>
+                Or maybe it&rsquo;s Derby weekend, a good bourbon downtown, or a night around the
+                fire with people you&rsquo;ve known your whole life.
+              </p>
+              <p>Kentucky can be rugged, refined, and a little bit of everything in between.</p>
+              <p className="font-semibold">Wouldn&rsquo;t have it any other way.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* WEAR IT PROUD — the gear, after the way of life */}
+      {/* THE GEAR — after the way of life */}
       <section className="px-8 md:px-14 pt-24 md:pt-32 pb-24 md:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-14">
           <div>
-            <div className="eyebrow">The Gear</div>
-            <h2 className="text-[48px] md:text-[64px] mt-2 leading-none">Wear It Proud.</h2>
-            <p className="text-[16px] font-semibold text-[var(--espresso)] mt-3">
+            <h2 className="text-[48px] md:text-[64px] leading-none">WEAR WHERE YOU&rsquo;RE FROM.</h2>
+            <p className="text-[16px] text-[var(--espresso-2)] mt-3">Good gear. A little piece of home.</p>
+            <p className="text-[16px] font-semibold text-[var(--espresso)] mt-1">
               Any two hats, $50.
             </p>
           </div>
@@ -198,7 +183,7 @@ export default function Home() {
             href={STORE_LINKS.all}
             className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
           >
-            Shop all gear
+            Shop the Gear
           </Link>
         </div>
         <div className={`grid ${productGridClass(STORE_ITEMS.length)} gap-x-4 gap-y-10 md:gap-x-8 md:gap-y-14`}>
@@ -229,9 +214,8 @@ export default function Home() {
       <section className="bg-[var(--espresso)] px-4 sm:px-8 md:px-14 py-16 md:py-24">
         <div className="max-w-[1240px] mx-auto">
           <div className="px-4 sm:px-0 mb-8 md:mb-10">
-            <div className="accent text-[19px] text-[var(--amber)]">Sound on</div>
-            <h2 className="text-[42px] md:text-[60px] leading-[0.95] text-[var(--cream)] mt-2">
-              WEAR IT. LIVE IT.
+            <h2 className="text-[42px] md:text-[60px] leading-[0.95] text-[var(--cream)]">
+              THIS IS FULL&nbsp;’TUCKY.
             </h2>
           </div>
           <BrandFilm />
@@ -242,22 +226,27 @@ export default function Home() {
       <section id="whats-your-tucky" className="px-8 md:px-14 pt-24 md:pt-32 pb-24 md:pb-28 scroll-mt-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-end mb-12">
           <div>
-            <div className="eyebrow">Everybody&apos;s got one</div>
-            <h2 className="text-[52px] md:text-[72px] mt-2 leading-[0.92]">
-              WHAT&apos;S YOUR
+            <h2 className="text-[52px] md:text-[72px] leading-[0.92]">
+              WHAT&rsquo;S YOUR
               <br />
               TUCKY?
             </h2>
           </div>
           <div>
-            <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-md">
-              A bend in the creek. A tailgate lot. Your grandmother&apos;s porch. Kentucky looks
-              different to everybody, and that&apos;s the point. Tell us yours and send a photo.
-              We run the good ones in the Bluegrass Dispatch.
-            </p>
+            <div className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-md space-y-3">
+              <p className="font-semibold text-[var(--espresso)]">Everybody&rsquo;s got one.</p>
+              <p>
+                A fishing hole. A family farm. A favorite stretch of road. A weekend you still talk
+                about years later.
+              </p>
+              <p>
+                Ours might look a little different than yours. That&rsquo;s the best part. Tell us
+                yours.
+              </p>
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/your-tucky" className="btn btn-outline">
-                Tell Us Yours
+                Tell Us Your Tucky
               </Link>
               {INSTAGRAM_URL && (
                 <a
@@ -266,7 +255,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="inline-block py-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[var(--espresso)] border-b-2 border-[var(--amber)] hover:text-[var(--barnred)]"
                 >
-                  Follow along on Instagram
+                  Follow Along<span className="sr-only"> on Instagram</span>
                 </a>
               )}
             </div>
@@ -297,10 +286,10 @@ export default function Home() {
       <section className="px-8 md:px-14 pt-20 md:pt-28 pb-24 md:pb-28">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
-            <div className="eyebrow">The Bluegrass Dispatch</div>
-            <h2 className="text-[42px] md:text-[56px] mt-2 leading-none">
-              Stories Worth Telling.
-            </h2>
+            <h2 className="text-[42px] md:text-[56px] leading-none">THE BLUEGRASS DISPATCH</h2>
+            <p className="text-[16px] text-[var(--espresso-2)] mt-3">
+              Places worth visiting. People worth knowing. Stories worth telling.
+            </p>
           </div>
           <Link
             href="/bluegrass-dispatch"
@@ -355,13 +344,13 @@ export default function Home() {
 
       <KentuckyRule />
 
-      {/* THE OLD FASHIONED — the brand in one label */}
+      {/* RUGGED & REFINED — the brand in one label */}
       <section className="px-8 md:px-14 pt-20 md:pt-28 pb-28 md:pb-32">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[5fr_7fr] gap-6 lg:gap-10 items-stretch">
         <div className="relative aspect-[4/5] lg:aspect-auto w-full max-w-3xl mx-auto overflow-hidden bg-[var(--cream-2)]">
           <Image
             src="/images/lifestyle/work-railing.jpg"
-            alt="A man in a stone Full 'Tucky hoodie and tool belt setting a stair railing"
+            alt="A man in a stone Full ’Tucky hoodie and tool belt setting a stair railing"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover"
@@ -370,29 +359,23 @@ export default function Home() {
         </div>
         <div className="label-frame w-full max-w-3xl mx-auto text-center px-7 py-14 md:px-16 md:py-16">
           <Seal size={84} color="var(--espresso)" className="mx-auto mb-6" />
-          <div className="accent text-[19px] text-[var(--amber-dark)]">Like a good old fashioned</div>
-          <h2 className="text-[44px] md:text-[58px] leading-[0.95] mt-3">
-            Blue Collar.
+          <h2 className="text-[44px] md:text-[58px] leading-[0.95]">
+            BLUE COLLAR.
             <br />
-            Cleans Up Nicely.
+            CLEANS UP NICELY.
           </h2>
           <div className="label-rule w-40 mx-auto my-8" />
-          <p className="text-[15.5px] leading-relaxed text-[var(--espresso-2)] max-w-lg mx-auto">
-            Built for the work week and the weekend after it. The tailgate, the back porch, or a
-            decent dinner downtown. Nothing fussy, nothing watered down.
-          </p>
-          <ul className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3 text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--espresso)]">
-            <li>Honest Work</li>
-            <li className="diamond !hidden sm:!inline-block" aria-hidden="true" />
-            <li>Good Company</li>
-            <li className="diamond !hidden sm:!inline-block" aria-hidden="true" />
-            <li>A Little Smoke</li>
-          </ul>
+          <div className="text-[16px] leading-relaxed text-[var(--espresso-2)] max-w-lg mx-auto space-y-4">
+            <p>A morning in the woods. An afternoon on the lake. A night downtown.</p>
+            <p>We like a good pair of boots and a good glass of bourbon. Sometimes on the same day.</p>
+            <p>Rugged when it calls for it. Refined when we feel like it.</p>
+            <p className="font-semibold text-[var(--espresso)]">That&rsquo;s Beyond Southern.</p>
+          </div>
         </div>
         </div>
       </section>
 
-      {/* LIVE FULL BE KENTUCKY — full-bleed landscape band.
+      {/* THROUGH AND THROUGH — full-bleed landscape band.
           Swap this image for a licensed Kentucky landscape (rolling hills, horse
           fence line, bourbon barrel run) when one is available; the layout and
           scrim are already sized for a wide horizon shot. */}
@@ -412,18 +395,17 @@ export default function Home() {
           }}
         />
         <div className="relative z-10 px-8 md:px-14 py-24 max-w-2xl">
-          <div className="accent text-[19px] text-[var(--amber)]">Our promise</div>
-          <h2 className="text-[46px] md:text-[58px] leading-[0.95] text-[var(--cream)] mt-2">
-            LIVE FULL.
+          <h2 className="text-[46px] md:text-[58px] leading-[0.95] text-[var(--cream)]">
+            KENTUCKY.
             <br />
-            BE KENTUCKY.
+            THROUGH AND THROUGH.
           </h2>
           <p className="text-base leading-relaxed text-[var(--cream-2)] mt-6 max-w-lg">
-            For the ones who are proud of where they&apos;re from, show up when it counts, and
-            stay till the fire&apos;s out.
+            No matter where life takes us, there&rsquo;s something about this place that stays with
+            us.
           </p>
           <Link href="/about" className="btn btn-cream mt-8 inline-flex">
-            Read Our Story
+            Our Story
           </Link>
         </div>
       </section>
@@ -437,13 +419,15 @@ export default function Home() {
         />
         <div className="relative grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <div className="eyebrow text-[var(--amber)]">Join The Family</div>
-            <h2 className="text-[40px] md:text-[48px] mt-2.5 leading-[0.95] text-[var(--cream)]">
-              Get The Dispatch.
+            <h2 className="text-[40px] md:text-[48px] leading-[0.95] text-[var(--cream)]">
+              PULL UP A CHAIR.
             </h2>
             <p className="text-[15.5px] leading-relaxed text-[var(--cream-2)] mt-4 max-w-md">
-              Kentucky stories first, new gear second, straight to your inbox. No spam, just
-              Kentucky.
+              Good stories, new gear, places worth checking out, and whatever else we&rsquo;ve been
+              up to.
+            </p>
+            <p className="text-[15.5px] leading-relaxed text-[var(--cream-2)] mt-2">
+              Straight to your inbox.
             </p>
           </div>
           <div className="md:justify-self-end w-full md:max-w-md">

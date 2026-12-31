@@ -2,22 +2,49 @@
  * The Bluegrass Dispatch — editorial posts.
  *
  * To publish a new one, add an entry to `posts` below. Newest first.
- * Categories come from the Bluegrass Dispatch positioning doc.
+ * Categories come from the brand direction of December 2026.
  *
- * NOTE: the seeded entries below are drawn from Full 'Tucky's own existing brand
+ * NOTE: the seeded entries below are drawn from Full ’Tucky's own existing brand
  * copy (the website content and brand docs) — not invented stories.
  * Replace or expand them with real trail tips, tailgate lore, and road finds.
  */
 
 export const DISPATCH_CATEGORIES = [
-  "Trails & Trips",
-  "Food & Bourbon",
-  "Local Life",
+  "Outdoors",
+  "Kentucky Culture",
+  "People",
+  "Places",
   "Field Notes",
-  "Beyond Southern Stories",
 ] as const;
 
 export type DispatchCategory = (typeof DISPATCH_CATEGORIES)[number];
+
+/** Shown under the filter when a category is picked. */
+export const CATEGORY_BLURBS: Record<DispatchCategory, string> = {
+  Outdoors: "Hunting, fishing, camping, lakes, rivers, and time spent outside.",
+  "Kentucky Culture":
+    "Bourbon, horses, basketball, food, traditions, and the things that make Kentucky different.",
+  People:
+    "Business owners, farmers, craftsmen, outdoorsmen, personalities, and everyday people with good stories.",
+  Places:
+    "Small towns, local establishments, destinations, back roads, and overlooked parts of Kentucky.",
+  "Field Notes":
+    "Behind the scenes at Full ’Tucky, trips, experiences, new gear, and what we're working on.",
+};
+
+/** The names used before December 2026, so links to them still open a list. */
+const OLD_CATEGORIES: Record<string, DispatchCategory> = {
+  "Trails & Trips": "Outdoors",
+  "Food & Bourbon": "Kentucky Culture",
+  "Local Life": "People",
+  "Beyond Southern Stories": "Kentucky Culture",
+};
+
+/** The category a link asks for, by its current or old name. */
+export function toCategory(name?: string): DispatchCategory | undefined {
+  if (!name) return undefined;
+  return DISPATCH_CATEGORIES.find((c) => c === name) ?? OLD_CATEGORIES[name];
+}
 
 export type Post = {
   slug: string;
@@ -38,7 +65,7 @@ export const posts: Post[] = [
   {
     slug: "cats-cards-and-the-handshake-after",
     title: "Cats, Cards, and the Handshake After",
-    category: "Beyond Southern Stories",
+    category: "Kentucky Culture",
     date: "2026-12-08",
     excerpt:
       "The only argument in Kentucky that ends with both sides still invited to supper.",
@@ -58,11 +85,11 @@ export const posts: Post[] = [
     category: "Field Notes",
     date: "2026-08-28",
     excerpt:
-      "Main street in the late light, then a backyard fire until dark. A look at the day the first Full 'Tucky footage got made.",
+      "Main street in the late light, then a backyard fire until dark. A look at the day the first Full ’Tucky footage got made.",
     image: "/images/dispatch/campfire.jpg",
     film: true,
     body: [
-      "The first real Full 'Tucky shoot happened in May, and it ran the way most good Kentucky evenings do — start downtown while the light is still good, end around a fire once it isn't.",
+      "The first real Full ’Tucky shoot happened in May, and it ran the way most good Kentucky evenings do — start downtown while the light is still good, end around a fire once it isn't.",
       "The afternoon half was simple: friends walking a downtown main street, crossing at the light, storefronts and brick behind them, nobody doing anything special. Lightweight hoodies in slate and stone, trucker hats in cream and sage. The kind of footage that only works if the people in it actually know each other, which is why we didn't hire anybody who didn't.",
       "By early evening we moved to a backyard fire pit and stayed until the light went. Adirondack chairs, a cooler doing double duty as a seat, somebody always getting up to move a log around. That stretch is where the footage got good — nobody performing, just a group of people who'd been at it long enough to forget the camera was running.",
       "It was shot on a cinema camera in Canon RAW, which is a technical way of saying the files are enormous and the color holds up. Forty-one clips came out of that evening, a little over ninety minutes of footage and roughly two hundred gigabytes of it. Most of what you see across this site — the fire on the homepage, the downtown photos, the whole lookbook — came from that one night's work.",
@@ -72,10 +99,10 @@ export const posts: Post[] = [
   {
     slug: "rooted-where-it-matters",
     title: "Rooted Where It Matters",
-    category: "Beyond Southern Stories",
+    category: "Kentucky Culture",
     date: "2026-08-28",
     excerpt:
-      "Rolling hills, horse barns, Friday night lights and gravel. Where the look of Full 'Tucky comes from.",
+      "Rolling hills, horse barns, Friday night lights and gravel. Where the look of Full ’Tucky comes from.",
     image: "/images/dispatch/horses.jpg",
     body: [
       "Our designs come from what's around us: the rolling hills, the horse barns, the Friday night lights, the sound of gravel under your boots.",
@@ -90,12 +117,12 @@ export const posts: Post[] = [
     category: "Field Notes",
     date: "2026-08-28",
     excerpt:
-      "We wouldn't be Full 'Tucky if we cut corners. What we care about when we make the gear.",
+      "We wouldn't be Full ’Tucky if we cut corners. What we care about when we make the gear.",
     image: "/images/dispatch/rickhouse.jpg",
     // No fabric or "made in" claims in this post: those belong on the product
     // they are true of, matching its label.
     body: [
-      "We wouldn't be Full 'Tucky if we cut corners. Every piece is designed here in Kentucky, and every detail on it is there for a reason.",
+      "We wouldn't be Full ’Tucky if we cut corners. Every piece is designed here in Kentucky, and every detail on it is there for a reason.",
       "A hat that breaks in right. A hoodie that feels like you've had it for years. That's the whole test, and we keep it simple on purpose.",
       "The ideas come from close by: bourbon barrels, horse fences, gravel drives. If it feels like home when you put it on, we did our job.",
     ],
@@ -103,7 +130,7 @@ export const posts: Post[] = [
   {
     slug: "whats-your-tucky",
     title: "What's Your Tucky?",
-    category: "Local Life",
+    category: "People",
     date: "2026-08-28",
     excerpt:
       "From farm fences and bonfires to bourbon pours, ball games, and city streets, Kentucky looks different to everybody. That's the point.",

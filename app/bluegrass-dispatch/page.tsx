@@ -6,12 +6,12 @@ import Footer from "@/components/Footer";
 import DispatchInvite from "@/components/DispatchInvite";
 import FrontPorch from "@/components/FrontPorch";
 import { answers, questionOfTheWeek } from "@/lib/porch";
-import { sortedPosts, formatPostDate, DISPATCH_CATEGORIES } from "@/lib/dispatch";
+import { sortedPosts, formatPostDate, toCategory, DISPATCH_CATEGORIES, CATEGORY_BLURBS } from "@/lib/dispatch";
 
 export const metadata = pageMeta({
   title: "The Bluegrass Dispatch",
   description:
-    "Stories worth telling. Miles worth driving. Work, land, people, and pride. Kentucky life told honestly, by the people living it.",
+    "Places worth visiting. People worth knowing. Stories worth telling. Kentucky fishing holes, small towns, hunting traditions, good food, and back roads.",
   path: "/bluegrass-dispatch",
   image: "/images/dispatch/horses.jpg",
 });
@@ -22,7 +22,7 @@ export default function BluegrassDispatch({
   searchParams?: { category?: string };
 }) {
   const all = sortedPosts();
-  const active = searchParams?.category;
+  const active = toCategory(searchParams?.category);
   const posts = active ? all.filter((p) => p.category === active) : all;
   // Only offer a category once it has a story in it: an empty tab is a dead end.
   const categories = DISPATCH_CATEGORIES.filter((c) => all.some((p) => p.category === c));
@@ -43,13 +43,21 @@ export default function BluegrassDispatch({
             priority
           />
         </h1>
-        <p className="text-[var(--espresso-2)] italic mt-6 text-[17px]">
-          Stories worth telling. Miles worth driving.
+        <p className="text-[var(--espresso)] italic mt-6 text-[18px]">
+          Places worth visiting. People worth knowing. Stories worth telling.
         </p>
-        <p className="text-[var(--espresso-2)] mt-4 max-w-xl leading-relaxed text-[15px]">
-          Documenting a way of life that doesn&apos;t need dressing up: work, land, people,
-          stories, mistakes, pride, and progress, told honestly.
-        </p>
+        <div className="text-[var(--espresso-2)] mt-5 max-w-xl leading-relaxed text-[15.5px] space-y-3">
+          <p>There&rsquo;s a lot more to Kentucky than most people ever get around to seeing.</p>
+          <p>
+            Good fishing holes, small towns, hunting traditions, good food, interesting people, back
+            roads, and stories that deserve to be told.
+          </p>
+          <p>The Bluegrass Dispatch is where we get into all of it.</p>
+          <p>
+            Some of it&rsquo;s familiar. Some of it might surprise you. That&rsquo;s what makes it
+            worth exploring.
+          </p>
+        </div>
       </section>
 
       {!active && <FrontPorch question={questionOfTheWeek()} answers={answers} />}
@@ -67,6 +75,9 @@ export default function BluegrassDispatch({
             />
           ))}
         </div>
+        {active && (
+          <p className="text-[15px] text-[var(--espresso-2)] mt-5">{CATEGORY_BLURBS[active]}</p>
+        )}
       </div>
 
       {posts.length === 0 ? (
@@ -137,39 +148,6 @@ export default function BluegrassDispatch({
           )}
         </section>
       )}
-
-      {/* WHAT THE DISPATCH IS (AND ISN'T) — from the Dispatch's own pinned post */}
-      <section className="px-8 md:px-14 py-20 border-t border-[var(--line)]">
-        <div className="max-w-[1000px] mx-auto grid md:grid-cols-2 gap-x-16 gap-y-10">
-          <div>
-            <div className="eyebrow">House Rules</div>
-            <h2 className="text-[34px] mt-2.5 leading-none">What The Dispatch Is</h2>
-            <p className="text-[var(--espresso-2)] mt-5 leading-relaxed">
-              Photos, short essays, observations, local stories, and conversations. Some polished.
-              Some rough. All real.
-            </p>
-            <p className="text-[var(--espresso-2)] mt-4 leading-relaxed">
-              If you&apos;re here because you respect craft, community, independence, and the long
-              view, you&apos;re in the right place.
-            </p>
-          </div>
-          <div>
-            <div className="eyebrow">And What It Isn&apos;t</div>
-            <ul className="mt-4 border-t border-[var(--line)]">
-              {["Political posturing", "Culture-war bait", "Picking on people", "Merch spam", "Influencer noise"].map(
-                (line) => (
-                  <li
-                    key={line}
-                    className="border-b border-[var(--line)] py-4 font-display text-[21px] text-[var(--espresso)]"
-                  >
-                    Not {line.toLowerCase()}.
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <DispatchInvite />
 

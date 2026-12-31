@@ -91,7 +91,7 @@ export default function StoryForm() {
         <div className="eyebrow">Got It</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
           Thanks for telling us yours{sentPhoto ? ", photo and all" : ""}. A real person reads
-          every one of these, and we&apos;ll be in touch if we&apos;d like to share it.
+          every one of these, and we&rsquo;ll be in touch if we&rsquo;d like to share it.
         </p>
       </div>
     );
@@ -102,12 +102,12 @@ export default function StoryForm() {
       <div role="status" className="border border-[var(--line)] bg-[var(--cream-2)] px-6 py-8">
         <div className="eyebrow">Not Connected Yet</div>
         <p className="text-[var(--espresso-2)] mt-3 leading-relaxed">
-          This form isn&apos;t hooked up to send yet, so nothing was delivered. Email your story
+          This form isn&rsquo;t hooked up to send yet, so nothing was delivered. Email your story
           and photo to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold">
             {CONTACT_EMAIL}
           </a>{" "}
-          and we&apos;ll get it.
+          and we&rsquo;ll get it.
         </p>
       </div>
     );
@@ -190,7 +190,7 @@ export default function StoryForm() {
 
       <div>
         <label className={label} htmlFor="story">
-          What&apos;s Your Tucky?
+          What&rsquo;s Your Tucky?
         </label>
         <textarea
           id="story"
@@ -248,8 +248,8 @@ export default function StoryForm() {
       <label className="flex items-start gap-3 text-[13.5px] text-[var(--espresso-2)] leading-relaxed">
         <input type="checkbox" name="share" value="yes" className="mt-1 w-4 h-4 shrink-0" />
         <span>
-          Full &apos;Tucky can share my story and photo on the site and social, with my first name
-          and town. Leave this unticked and we&apos;ll ask you first.
+          Full ’Tucky can share my story and photo on the site and social, with my first name
+          and town. Leave this unticked and we&rsquo;ll ask you first.
         </span>
       </label>
 

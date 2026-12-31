@@ -11,7 +11,7 @@ import { CONTACT_EMAIL, ORDERS_EMAIL, CONTACT_PHONE, SITE_LOCATION } from "@/lib
 export const metadata = pageMeta({
   title: "Contact",
   description:
-    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full 'Tucky.",
+    "Questions about an order, wholesale, or just want to talk Kentucky? Get in touch with Full ’Tucky.",
   path: "/contact",
 });
 
@@ -81,7 +81,7 @@ export default function Contact() {
 
           <div className="eyebrow mt-12">Got a Story?</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            Where you fish, where your family camped, what your Full &apos;Tucky is. The{" "}
+            Where you fish, where your family camped, what your Full ’Tucky is. The{" "}
             <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link> runs stories from people
             who actually live here. <Link href="/your-tucky">Tell us yours</Link> and send a
             photo.
