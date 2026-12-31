@@ -76,11 +76,12 @@ const ORG_JSON_LD = {
 };
 
 export default function Home() {
-  // Lead with the community post; the brand's own posts follow.
-  const all = sortedPosts();
+  // The newest story leads, then the community post, then the rest.
+  const [newest, ...older] = sortedPosts();
   const stories = [
-    ...all.filter((p) => p.slug === "whats-your-tucky"),
-    ...all.filter((p) => p.slug !== "whats-your-tucky"),
+    newest,
+    ...older.filter((p) => p.slug === "whats-your-tucky"),
+    ...older.filter((p) => p.slug !== "whats-your-tucky"),
   ].slice(0, 3);
 
   return (

@@ -12,6 +12,7 @@
 export const DISPATCH_CATEGORIES = [
   "Outdoors",
   "Kentucky Culture",
+  "Kentucky Lifestyle",
   "People",
   "Places",
   "Field Notes",
@@ -24,6 +25,7 @@ export const CATEGORY_BLURBS: Record<DispatchCategory, string> = {
   Outdoors: "Hunting, fishing, camping, lakes, rivers, and time spent outside.",
   "Kentucky Culture":
     "Bourbon, horses, basketball, food, traditions, and the things that make Kentucky different.",
+  "Kentucky Lifestyle": "The places, the people, the traditions, and the way we live.",
   People:
     "Business owners, farmers, craftsmen, outdoorsmen, personalities, and everyday people with good stories.",
   Places:
@@ -57,11 +59,40 @@ export type Post = {
   image?: string;
   /** Shows the brand film (the one on Home) under the story. */
   film?: boolean;
+  /** Page title for search and shared links, when it differs from the headline. */
+  seoTitle?: string;
+  /** Description for search and shared links. Falls back to the excerpt. */
+  seoDescription?: string;
+  /** Closing line of the story, linked. */
+  closing?: { text: string; href: string };
   /** Body paragraphs. */
   body: string[];
 };
 
 export const posts: Post[] = [
+  {
+    slug: "the-places-we-keep-going-back-to",
+    title: "The Places We Keep Going Back To",
+    category: "Kentucky Lifestyle",
+    date: "2026-12-31",
+    excerpt:
+      "Everybody's got a place. It might not mean much to somebody else, but to you, it's a little piece of home.",
+    seoTitle: "The Places We Keep Going Back To | Bluegrass Dispatch",
+    seoDescription:
+      "From Kentucky's family farms and fishing holes to campgrounds and familiar back roads, everybody has a place that feels like home.",
+    image: "/images/hero-poster.jpg",
+    body: [
+      "Everybody's got a place.",
+      "Maybe it's your grandparents' farm. A fishing hole you won't give directions to. A campsite your family's been visiting for years.",
+      "It might not look like much to somebody else. That's fine. It doesn't have to.",
+      "Sometimes it's not even the place itself. It's the people you went there with, the conversations you had, and the things that didn't quite go as planned but somehow became the best stories.",
+      "Kentucky's full of places like that.",
+      "Some are down a gravel road. Some are right in the middle of town. Some are better left off the map altogether.",
+      "We're looking forward to sharing a few of ours through the Bluegrass Dispatch.",
+      "We'd love to hear about yours, too.",
+    ],
+    closing: { text: "What's your Tucky?", href: "/your-tucky" },
+  },
   {
     slug: "cats-cards-and-the-handshake-after",
     title: "Cats, Cards, and the Handshake After",

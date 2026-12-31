@@ -24,7 +24,8 @@ export function generateMetadata({
   if (!post) return { title: "Not Found" };
   return pageMeta({
     title: post.title,
-    description: post.excerpt,
+    fullTitle: post.seoTitle,
+    description: post.seoDescription ?? post.excerpt,
     path: `/bluegrass-dispatch/${post.slug}`,
     image: post.image,
     article: post.date,
@@ -45,7 +46,7 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.excerpt,
+    description: post.seoDescription ?? post.excerpt,
     datePublished: post.date,
     articleSection: post.category,
     mainEntityOfPage: url,
@@ -100,6 +101,13 @@ export default function DispatchPost({ params }: { params: { slug: string } }) {
               {para}
             </p>
           ))}
+          {post.closing && (
+            <p className="text-[19px] leading-[1.8] font-semibold">
+              <Link href={post.closing.href} className="underline decoration-[var(--amber)] decoration-2 underline-offset-4">
+                {post.closing.text}
+              </Link>
+            </p>
+          )}
           {post.film && (
             <div className="mt-10">
               <BrandFilm />
