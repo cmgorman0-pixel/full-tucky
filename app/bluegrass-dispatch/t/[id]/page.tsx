@@ -44,7 +44,7 @@ export default async function TopicPage({ params, searchParams }: { params: { id
         </Link>
         {t.status !== "live" && <div className="mt-4"><Waiting reason={t.hold_reason} mod={mod} /></div>}
         {searchParams.waiting && t.status === "pending" && !mod && (
-          <p className="text-[15px] text-[var(--forest)] mt-2">Thanks for posting. It&apos;ll show for everyone once Ben or Joe have had a look.</p>
+          <p className="text-[15px] text-[var(--forest)] mt-2">Thanks for posting. It&apos;ll show for everyone once one of us has had a look.</p>
         )}
 
         <article className="mt-4">

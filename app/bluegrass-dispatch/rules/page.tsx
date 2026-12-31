@@ -25,7 +25,7 @@ export default async function Rules() {
         <p>No ads, links to sell things, or chain posts. Talking gear you love is fine.</p>
         <h2>How we keep it this way</h2>
         <ul>
-          <li>A new member&apos;s first couple of posts get a quick look from Ben or Joe before they show up.</li>
+          <li>A new member&apos;s first couple of posts get a quick look from one of us before they show up.</li>
           <li>If something&apos;s wrong, tap Report under it. Enough reports hide a post until we look.</li>
           <li>We remove posts that break these rules, and we ban accounts that keep at it.</li>
         </ul>

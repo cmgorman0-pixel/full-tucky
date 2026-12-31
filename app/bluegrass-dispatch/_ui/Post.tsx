@@ -56,7 +56,7 @@ export function Photos({ photos }: { photos: string[] }) {
 export function Waiting({ reason, mod }: { reason: string | null; mod: boolean }) {
   return (
     <div className="text-[13px] px-3 py-2 bg-[var(--amber)]/15 border-l-2 border-[var(--amber)] text-[var(--espresso)] mb-3">
-      {mod ? `Waiting for a look${reason ? `: ${reason}` : ""}.` : "Only you can see this until Ben or Joe have had a quick look."}
+      {mod ? `Waiting for a look${reason ? `: ${reason}` : ""}.` : "Only you can see this until one of us has had a quick look."}
     </div>
   );
 }

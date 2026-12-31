@@ -35,7 +35,7 @@ export const POSTS_PER_HOUR = { new: 4, trusted: 25 };
 
 /**
  * Words and phrases that hold a post for a moderator instead of posting it.
- * Nothing is thrown away: Ben or Joe read it and decide.
+ * Nothing is thrown away: a moderator reads it and decides.
  */
 const HOLD: RegExp[] = [
   /\bf+u+c+k/i,

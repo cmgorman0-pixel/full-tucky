@@ -155,10 +155,10 @@ export default function Composer({
       </div>
       {!trusted && (
         <p className="text-[13px] text-[var(--espresso-2)] mt-3">
-          Your first couple of posts get a quick look from Ben or Joe before they show up.
+          Your first couple of posts get a quick look from one of us before they show up.
         </p>
       )}
-      {sentPending && <p className="text-[14px] text-[var(--forest)] mt-3">Thanks. Your reply will show once Ben or Joe have had a look.</p>}
+      {sentPending && <p className="text-[14px] text-[var(--forest)] mt-3">Thanks. Your reply will show once one of us has had a look.</p>}
       {error && <p className={errorText}>{error}</p>}
     </form>
   );
