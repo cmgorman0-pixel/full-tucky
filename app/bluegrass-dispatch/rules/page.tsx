@@ -5,16 +5,16 @@ import { porchOpen } from "@/lib/porch-forum/db";
 import Shell from "../_ui/Shell";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "House Rules | The Porch", alternates: { canonical: "/porch/rules" } };
+export const metadata: Metadata = { title: "House Rules | The Bluegrass Dispatch", alternates: { canonical: "/bluegrass-dispatch/rules" } };
 
 export default async function Rules() {
   const me = porchOpen() ? await currentMember().catch(() => null) : null;
   return (
     <Shell me={me}>
       <div className="max-w-2xl legal-body">
-        <div className="accent text-[var(--amber-dark)] text-[19px]">The Porch</div>
+        <div className="accent text-[var(--amber-dark)] text-[19px]">The Bluegrass Dispatch</div>
         <h1 className="text-[46px] leading-none mt-1 mb-6">House Rules</h1>
-        <p>The Porch is for fun and good company. Treat it like a real front porch: you&apos;re a guest, and so is everybody else.</p>
+        <p>The Dispatch is for fun and good company. Treat it like a real front porch: you&apos;re a guest, and so is everybody else.</p>
         <h2>Keep it friendly</h2>
         <p>No bullying, name-calling, threats, or picking on anybody for who they are. Disagree all you like about lures and ball teams, just do it like neighbors.</p>
         <h2>Keep it true</h2>

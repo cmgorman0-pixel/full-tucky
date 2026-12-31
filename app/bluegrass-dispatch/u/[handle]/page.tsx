@@ -10,7 +10,7 @@ import Closed from "../../_ui/Closed";
 import Avatar from "../../_ui/Avatar";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "The Porch", robots: { index: false } };
+export const metadata: Metadata = { title: "The Bluegrass Dispatch", robots: { index: false } };
 
 export default async function Profile({ params }: { params: { handle: string } }) {
   if (!porchOpen()) return <Closed />;
@@ -26,7 +26,7 @@ export default async function Profile({ params }: { params: { handle: string } }
           <div>
             <h1 className="text-[40px] leading-none">{m.name}</h1>
             <div className="text-[15px] text-[var(--espresso-2)] mt-1.5">
-              {m.town} · On the Porch since {since}
+              {m.town} · On the Dispatch since {since}
             </div>
             <div className="text-[13px] text-[var(--espresso-2)] mt-1">
               {m.topics} {m.topics === 1 ? "topic" : "topics"} · {m.replies} {m.replies === 1 ? "reply" : "replies"}
@@ -35,7 +35,7 @@ export default async function Profile({ params }: { params: { handle: string } }
         </div>
         {m.bio && <p className="accent text-[19px] leading-relaxed text-[var(--espresso)] mt-6 whitespace-pre-line">{m.bio}</p>}
         {me?.id === m.id && (
-          <Link href="/porch/me" className="btn btn-outline !py-2.5 !px-4 mt-6">Edit Profile</Link>
+          <Link href="/bluegrass-dispatch/me" className="btn btn-outline !py-2.5 !px-4 mt-6">Edit Profile</Link>
         )}
         <h2 className="text-[24px] mt-10 pb-3 border-b-2 border-[var(--espresso)]">Topics</h2>
         {topics.length === 0 ? (
@@ -44,7 +44,7 @@ export default async function Profile({ params }: { params: { handle: string } }
           <ul className="divide-y divide-[var(--line)]">
             {topics.map((t) => (
               <li key={t.id}>
-                <Link href={`/porch/t/${t.id}`} className="block py-4 group">
+                <Link href={`/bluegrass-dispatch/t/${t.id}`} className="block py-4 group">
                   <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--amber-dark)]">{categoryName(t.category)}</div>
                   <div className="font-bold text-[17px] text-[var(--espresso)] group-hover:underline">{t.title}</div>
                   <div className="text-[13px] text-[var(--espresso-2)] mt-0.5">

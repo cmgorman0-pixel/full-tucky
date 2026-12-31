@@ -106,13 +106,13 @@ export default function ProfileForm(p: Props) {
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 w-4 h-4 shrink-0 accent-[var(--espresso)]" />
           <span>
             I&apos;ll keep it friendly and follow the{" "}
-            <Link href="/porch/rules" target="_blank" className="underline">house rules</Link>.
+            <Link href="/bluegrass-dispatch/rules" target="_blank" className="underline">house rules</Link>.
           </span>
         </label>
       )}
 
       <button type="submit" disabled={busy || photoBusy} className="btn w-full justify-center mt-6 disabled:opacity-40">
-        {busy ? "Saving…" : p.agreed ? "Save" : "Join the Porch"}
+        {busy ? "Saving…" : p.agreed ? "Save" : "Join the Dispatch"}
       </button>
       {saved && <p className="text-[14px] text-[var(--forest)] mt-3">Saved.</p>}
       {error && <p className={errorText}>{error}</p>}

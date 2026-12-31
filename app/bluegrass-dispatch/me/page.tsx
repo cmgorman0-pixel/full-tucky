@@ -9,14 +9,14 @@ import ProfileForm from "../_ui/ProfileForm";
 import SignOut from "../_ui/SignOut";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Your Profile | The Porch", robots: { index: false } };
+export const metadata: Metadata = { title: "Your Profile | The Bluegrass Dispatch", robots: { index: false } };
 
-const safeNext = (n?: string) => (n && /^\/porch(\/[\w\-/?=&]*)?$/.test(n) ? n : "/porch");
+const safeNext = (n?: string) => (n && /^\/bluegrass-dispatch(\/[\w\-/?=&]*)?$/.test(n) ? n : "/bluegrass-dispatch");
 
 export default async function Me({ searchParams }: { searchParams: { welcome?: string; next?: string } }) {
   if (!porchOpen()) return <Closed />;
   const me = await currentMember();
-  if (!me) redirect("/porch/join");
+  if (!me) redirect("/bluegrass-dispatch/join");
   const first = !profileDone(me);
   return (
     <Shell me={first ? null : me}>
@@ -30,7 +30,7 @@ export default async function Me({ searchParams }: { searchParams: { welcome?: s
         ) : (
           <div className="flex items-end justify-between mb-7">
             <h1 className="text-[44px] leading-none">Your Profile</h1>
-            <Link href={`/porch/u/${me.handle}`} className="text-[13px] underline text-[var(--espresso-2)]">See it as others do</Link>
+            <Link href={`/bluegrass-dispatch/u/${me.handle}`} className="text-[13px] underline text-[var(--espresso-2)]">See it as others do</Link>
           </div>
         )}
         <ProfileForm

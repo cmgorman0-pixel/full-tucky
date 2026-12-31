@@ -55,7 +55,7 @@ export default function PostActions(p: Props) {
             type="button"
             className={btn}
             disabled={busy}
-            onClick={() => confirm("Take this down? It can't be put back.") && run("delete", { kind: p.kind, id: p.id }, "Taken down.", p.kind === "topic" ? "/porch" : undefined)}
+            onClick={() => confirm("Take this down? It can't be put back.") && run("delete", { kind: p.kind, id: p.id }, "Taken down.", p.kind === "topic" ? "/bluegrass-dispatch" : undefined)}
           >
             Take Down
           </button>

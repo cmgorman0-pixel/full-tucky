@@ -14,14 +14,14 @@ import { Body, Byline, Photos, Waiting } from "../../_ui/Post";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  if (!porchOpen()) return { title: "The Porch" };
+  if (!porchOpen()) return { title: "The Bluegrass Dispatch" };
   const data = await getTopic(params.id, null).catch(() => null);
-  if (!data) return { title: "The Porch", robots: { index: false } };
+  if (!data) return { title: "The Bluegrass Dispatch", robots: { index: false } };
   const t = data.topic;
   return {
-    title: `${t.title} | The Porch`,
-    description: (t.body || `${t.author.name} on the Full ’Tucky Porch`).slice(0, 160),
-    alternates: { canonical: `/porch/t/${t.id}` },
+    title: `${t.title} | The Bluegrass Dispatch`,
+    description: (t.body || `${t.author.name} on the Bluegrass Dispatch`).slice(0, 160),
+    alternates: { canonical: `/bluegrass-dispatch/t/${t.id}` },
     openGraph: t.photos[0] ? { images: [t.photos[0]] } : undefined,
   };
 }
@@ -39,7 +39,7 @@ export default async function TopicPage({ params, searchParams }: { params: { id
   return (
     <Shell me={me} waiting={waiting}>
       <div className="max-w-3xl">
-        <Link href={`/porch?c=${t.category}`} className="text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--amber-dark)] hover:underline">
+        <Link href={`/bluegrass-dispatch?c=${t.category}`} className="text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--amber-dark)] hover:underline">
           ← {categoryName(t.category)}
         </Link>
         {t.status !== "live" && <div className="mt-4"><Waiting reason={t.hold_reason} mod={mod} /></div>}
@@ -97,10 +97,10 @@ export default async function TopicPage({ params, searchParams }: { params: { id
           ) : (
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-[16px] text-[var(--espresso)] flex-1 min-w-[200px]">
-                {weekly ? "Got an answer? Join the Porch to add it." : "Join the Porch to reply."} It takes a minute.
+                {weekly ? "Got an answer? Join the Dispatch to add it." : "Join the Dispatch to reply."} It takes a minute.
               </p>
-              <Link href={me ? `/porch/me?welcome=1&next=/porch/t/${t.id}` : `/porch/join?next=/porch/t/${t.id}`} className="btn">
-                {me ? "Finish Your Profile" : "Join the Porch"}
+              <Link href={me ? `/bluegrass-dispatch/me?welcome=1&next=/bluegrass-dispatch/t/${t.id}` : `/bluegrass-dispatch/join?next=/bluegrass-dispatch/t/${t.id}`} className="btn">
+                {me ? "Finish Your Profile" : "Join the Dispatch"}
               </Link>
             </div>
           )}

@@ -57,7 +57,7 @@ export default function Composer({
     try {
       if (isTopic) {
         const r = await act<{ id: string; pending: boolean }>("topic", { category, title, body, photos });
-        router.push(`/porch/t/${r.id}${r.pending ? "?waiting=1" : ""}`);
+        router.push(`/bluegrass-dispatch/t/${r.id}${r.pending ? "?waiting=1" : ""}`);
         router.refresh();
       } else {
         const r = await act<{ pending: boolean }>("reply", { topicId, body, photos });

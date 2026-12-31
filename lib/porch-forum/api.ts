@@ -22,7 +22,7 @@ export async function handle(
   fn: (me: Member | null) => Promise<Response>,
   { signedIn = true } = {},
 ): Promise<Response> {
-  if (!porchOpen()) return fail("The Porch isn't open yet.", 503);
+  if (!porchOpen()) return fail("The Dispatch forum isn't open yet.", 503);
   const origin = req.headers.get("origin");
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
   if (origin && host && new URL(origin).host !== host) return fail("Not allowed.", 403);

@@ -13,13 +13,13 @@ import MemberActions from "../_ui/MemberActions";
 import { Body, Photos } from "../_ui/Post";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Moderate | The Porch", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Moderate | The Bluegrass Dispatch", robots: { index: false, follow: false } };
 
 export default async function Moderate({ searchParams }: { searchParams: { tab?: string } }) {
   if (!porchOpen()) return <Closed />;
   const me = await currentMember();
-  if (!me) redirect("/porch/join?next=/porch/mod");
-  if (!isMod(me)) redirect("/porch");
+  if (!me) redirect("/bluegrass-dispatch/join?next=/bluegrass-dispatch/mod");
+  if (!isMod(me)) redirect("/bluegrass-dispatch");
   const tab = searchParams.tab === "members" ? "members" : "queue";
   const queue = await modQueue();
   const people = tab === "members" ? await members() : [];
@@ -30,8 +30,8 @@ export default async function Moderate({ searchParams }: { searchParams: { tab?:
     <Shell me={me} waiting={queue.length}>
       <h1 className="text-[44px] leading-none">Moderate</h1>
       <div className="flex gap-2 mt-5">
-        <Link href="/porch/mod" className={pill(tab === "queue")}>Waiting ({queue.length})</Link>
-        <Link href="/porch/mod?tab=members" className={pill(tab === "members")}>Members</Link>
+        <Link href="/bluegrass-dispatch/mod" className={pill(tab === "queue")}>Waiting ({queue.length})</Link>
+        <Link href="/bluegrass-dispatch/mod?tab=members" className={pill(tab === "members")}>Members</Link>
       </div>
 
       {tab === "queue" ? (
@@ -44,7 +44,7 @@ export default async function Moderate({ searchParams }: { searchParams: { tab?:
                 <div className="flex items-center gap-3">
                   <Avatar member={q.author} size={36} />
                   <div className="text-[14px] leading-tight">
-                    <Link href={`/porch/u/${q.author.handle}`} className="font-bold hover:underline">{q.author.name}</Link>, {q.author.town}
+                    <Link href={`/bluegrass-dispatch/u/${q.author.handle}`} className="font-bold hover:underline">{q.author.name}</Link>, {q.author.town}
                     <div className="text-[12px] text-[var(--espresso-2)]">
                       {q.member_status === "new" ? "New member" : q.member_status === "banned" ? "Banned" : "Member"} · {ago(q.created_at)}
                     </div>
@@ -55,7 +55,7 @@ export default async function Moderate({ searchParams }: { searchParams: { tab?:
                   </span>
                 </div>
                 <div className="text-[12px] text-[var(--espresso-2)] mt-3">
-                  {q.kind === "topic" ? "New topic" : <>Reply in <Link href={`/porch/t/${q.topic_id}#r${q.id}`} className="underline">{q.topic_title}</Link></>}
+                  {q.kind === "topic" ? "New topic" : <>Reply in <Link href={`/bluegrass-dispatch/t/${q.topic_id}#r${q.id}`} className="underline">{q.topic_title}</Link></>}
                 </div>
                 {q.title && <div className="font-bold text-[18px] mt-1">{q.title}</div>}
                 <div className="mt-2"><Body text={q.body} /></div>
