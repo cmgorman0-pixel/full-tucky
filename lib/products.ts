@@ -3,6 +3,8 @@ export type Product = {
   slug: string;
   name: string;
   category: string;
+  /** One line on where it gets worn. Specs stay on the store page. */
+  blurb: string;
   image: string;
   /** Second photo, shown while a mouse is over the card. */
   hover?: { src: string; focus?: string };

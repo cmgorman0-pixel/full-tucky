@@ -27,15 +27,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     // What people see in Google: the name, then what we sell.
-    default: "Full 'Tucky | Kentucky Hats and Sun Hoodies",
-    template: "%s | Full 'Tucky",
+    default: "Full ’Tucky | Kentucky Hats and Sun Hoodies",
+    template: "%s | Full ’Tucky",
   },
   description:
-    "Full 'Tucky is a Kentucky apparel brand. Trucker hats and sun hoodies for the creek, the tailgate and the backyard fire. Free shipping on orders $75+.",
+    "Full ’Tucky is a Kentucky lifestyle brand. Trucker hats and sun hoodies for the creek, the tailgate and the backyard fire. Free shipping on orders $75+.",
   // "./" is each page's own address on the one real domain.
   alternates: { canonical: "./" },
   keywords: [
-    "Full 'Tucky",
+    "Full ’Tucky",
+    "Kentucky lifestyle brand",
     "Kentucky apparel",
     "Kentucky clothing brand",
     "Beyond Southern",
@@ -44,18 +45,18 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "Full 'Tucky",
-    title: "Full 'Tucky | Beyond Southern",
+    siteName: "Full ’Tucky",
+    title: "Full ’Tucky | Beyond Southern",
     description:
-      "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
+      "Kentucky looks different to everybody. That's what makes it ours.",
     url: SITE_URL,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Full 'Tucky | Beyond Southern",
+    title: "Full ’Tucky | Beyond Southern",
     description:
-      "Kentucky-born apparel for the ones who show up early, stay late, and live full.",
+      "Kentucky looks different to everybody. That's what makes it ours.",
   },
 };
 

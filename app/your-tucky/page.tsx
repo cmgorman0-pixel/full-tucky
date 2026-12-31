@@ -8,7 +8,7 @@ import StoryForm from "./StoryForm";
 export const metadata = pageMeta({
   title: "What's Your Tucky?",
   description:
-    "Kentucky looks different to everybody. Tell Full 'Tucky yours and send a photo. We run the good ones in the Bluegrass Dispatch.",
+    "Everybody's got a place, a person, or a memory that makes Kentucky feel like home. Tell Full ’Tucky yours, and send a photo if you've got one.",
   path: "/your-tucky",
   image: "/images/dispatch/campfire.jpg",
 });
@@ -37,14 +37,21 @@ export default function YourTucky() {
         <div className="relative z-10">
           <Header active="/your-tucky" overlay />
           <div className="px-8 md:px-14 pt-16 pb-20 md:pt-20 md:pb-24 max-w-2xl">
-            <div className="eyebrow text-[var(--cream-2)]">Tell Us Yours</div>
-            <h1 className="text-5xl md:text-[60px] leading-[0.95] text-[var(--cream)] mt-3">
-              WHAT&apos;S YOUR TUCKY?
+            <h1 className="text-5xl md:text-[60px] leading-[0.95] text-[var(--cream)]">
+              WHAT&rsquo;S YOUR TUCKY?
             </h1>
-            <p className="text-[var(--cream-2)] mt-5 max-w-md leading-relaxed">
-              A bend in the creek. A tailgate lot. Your grandmother&apos;s porch. Kentucky looks
-              different to everybody, and that&apos;s the point.
-            </p>
+            <div className="text-[var(--cream-2)] mt-5 max-w-lg leading-relaxed space-y-3">
+              <p>
+                Everybody&rsquo;s got a place, a person, or a memory that makes Kentucky feel like
+                home.
+              </p>
+              <p>
+                Maybe it&rsquo;s where you learned to fish. Where your family used to camp. Your
+                grandparents&rsquo; porch. The friends you&rsquo;ve been watching ballgames with for
+                twenty years.
+              </p>
+              <p>Whatever it is, we want to hear it.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -55,22 +62,21 @@ export default function YourTucky() {
         <div>
           <div className="eyebrow">What To Send</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            The fishing hole you learned on, the campsite your grandparents always picked, the
-            people and places that make it home. Only share spots you don&apos;t mind us all
-            finding. A couple of honest lines beats a polished essay.
+            It doesn&rsquo;t need to be a long story. A few lines will do.
           </p>
-
-          <div className="eyebrow mt-12">The Photo</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            One you took, or one you have the OK to share. It doesn&apos;t need to be pretty and
-            you don&apos;t need to be wearing anything of ours.
+            Send a photo if you&rsquo;ve got one. You don&rsquo;t have to be wearing Full ’Tucky,
+            and it doesn&rsquo;t have to look like something out of a magazine.
+          </p>
+          <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
+            Just make it yours.
           </p>
 
           <div className="eyebrow mt-12">What Happens Next</div>
           <p className="mt-4 text-[14.5px] leading-relaxed text-[var(--espresso-2)]">
-            A real person reads every one. The good ones run in the{" "}
-            <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link>, with your first name and
-            town, and only if you say we can.
+            We read every story. We may share yours through the{" "}
+            <Link href="/bluegrass-dispatch">Bluegrass Dispatch</Link> or on our social pages, with
+            your permission.
           </p>
         </div>
       </div>

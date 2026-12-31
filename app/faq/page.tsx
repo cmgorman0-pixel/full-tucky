@@ -14,7 +14,7 @@ import {
 export const metadata = pageMeta({
   title: "FAQ",
   description:
-    "Common questions about Full 'Tucky sizing, shipping, returns, wholesale, and getting in touch.",
+    "Common questions about Full ’Tucky sizing, shipping, returns, wholesale, and getting in touch.",
   path: "/faq",
 });
 
@@ -96,7 +96,7 @@ export default function Faq() {
 
       <h2>How do I get a story in the Bluegrass Dispatch?</h2>
       <p>
-        Send it to us. Where you fish, where your family camped, what your Full &apos;Tucky is. The{" "}
+        Send it to us. Where you fish, where your family camped, what your Full ’Tucky is. The{" "}
         <Link href="/bluegrass-dispatch">Dispatch</Link> runs stories from people who actually
         live here, and that includes you.
       </p>

@@ -1,5 +1,5 @@
 /**
- * The Kentucky shape, traced from the Full 'Tucky logo. Decorative only, so it
+ * The Kentucky shape, traced from the Full ’Tucky logo. Decorative only, so it
  * is hidden from screen readers. Use sparingly: a divider or one faint stamp.
  */
 const PATH =

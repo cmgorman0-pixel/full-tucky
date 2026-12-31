@@ -35,11 +35,12 @@ export default function ProductCard({
         )}
       </div>
 
-      {/* Name, sizes, price: stacked, so nothing collides in a narrow column. */}
+      {/* Name, line, sizes, price: stacked, so nothing collides in a narrow column. */}
       <div className="pt-4">
         <h3 className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight leading-snug text-[var(--espresso)] font-[family-name:var(--font-body)] group-hover:text-[var(--barnred)]">
           {product.name}
         </h3>
+        <p className="mt-1.5 text-[13.5px] leading-snug text-[var(--espresso-2)]">{product.blurb}</p>
         {sizes && <div className="mt-1 text-[13px] text-[var(--espresso-2)]">{sizes}</div>}
         <div className="mt-1.5 text-[14.5px] text-[var(--espresso)]">{formatPrice(product.priceCents)}</div>
       </div>

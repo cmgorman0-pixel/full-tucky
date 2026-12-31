@@ -29,7 +29,7 @@ export default function EmailSignup() {
   if (status === "done") {
     return (
       <p className="text-lg text-[var(--cream)]">
-        You&apos;re on the list. Welcome to the family.
+        You&rsquo;re on the list. Pull up a chair.
       </p>
     );
   }
@@ -62,16 +62,16 @@ export default function EmailSignup() {
           disabled={status === "loading"}
           className="btn btn-cream justify-center h-[50px] disabled:opacity-60"
         >
-          {status === "loading" ? "Joining…" : "Join"}
+          {status === "loading" ? "Joining…" : "Count Me In"}
         </button>
       </div>
       {status === "skipped" && (
         <p className="mt-3 text-[13px] text-[var(--cream-2)]">
-          Signups aren&apos;t connected yet &mdash; email{" "}
+          Signups aren&rsquo;t connected yet &mdash; email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline text-[var(--cream)]">
             {CONTACT_EMAIL}
           </a>{" "}
-          and we&apos;ll add you.
+          and we&rsquo;ll add you.
         </p>
       )}
       {status === "error" && (

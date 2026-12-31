@@ -9,7 +9,7 @@ import { STORE_LINKS } from "@/lib/store";
 export const metadata = pageMeta({
   title: "Lookbook",
   description:
-    "The first Full 'Tucky shoot: a downtown main street in the late light, then a backyard fire until dark.",
+    "Life in Full ’Tucky. Good company, familiar places, and no big production. Sun hoodies and hats on a Kentucky main street and around a backyard fire.",
   path: "/lookbook",
   image: "/images/lifestyle/downtown-group.jpg",
 });
@@ -25,27 +25,27 @@ type Frame = { src: string; alt: string; caption: string; tags: Tag[]; focus?: s
 
 const MAIN_STREET: Frame = {
   src: "/images/lifestyle/downtown-group.jpg",
-  alt: "Three friends in Full 'Tucky hoodies and hats on a downtown street",
+  alt: "Three friends in Full ’Tucky hoodies and hats on a downtown street",
   caption: "Main street, late light.",
   tags: [HOODIE, TRUCKER, BOURBON],
 };
 const PAIR_ONE: Frame[] = [
   {
     src: "/images/lifestyle/hat-back.jpg",
-    alt: "The back of a Full 'Tucky cap, embroidered Beyond Southern",
+    alt: "The back of a Full ’Tucky cap, embroidered Beyond Southern",
     caption: "Beyond Southern, stitched on the back.",
     tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/statement-band.jpg",
-    alt: "A woman in a Full 'Tucky hoodie and trucker hat downtown at dusk",
-    caption: "Nobody doing anything special.",
+    alt: "A woman in a Full ’Tucky hoodie and trucker hat downtown at dusk",
+    caption: "Downtown, close to dusk.",
     tags: [HOODIE, TRUCKER],
   },
 ];
 const FIRE: Frame = {
   src: "/images/dispatch/campfire.jpg",
-  alt: "Friends around a backyard fire pit in Full 'Tucky gear",
+  alt: "Friends around a backyard fire pit in Full ’Tucky gear",
   caption: "Backyard fire, until the light went.",
   tags: [HOODIE, BOURBON],
 };
@@ -53,13 +53,13 @@ const PAIR_TWO: Frame[] = [
   {
     src: "/images/lifestyle/street-band.jpg",
     focus: "64% 50%",
-    alt: "Full 'Tucky gear worn on a Kentucky main street",
-    caption: "People who actually know each other.",
+    alt: "Full ’Tucky gear worn on a Kentucky main street",
+    caption: "Out on Main Street.",
     tags: [BOURBON],
   },
   {
     src: "/images/lifestyle/downtown-walk.jpg",
-    alt: "Three friends in Full 'Tucky gear crossing a downtown street",
+    alt: "Three friends in Full ’Tucky gear crossing a downtown street",
     caption: "Crossing at the light.",
     tags: [HOODIE, TRUCKER, BOURBON],
   },
@@ -68,29 +68,29 @@ const PAIR_TWO: Frame[] = [
 const DETAILS: Frame[] = [
   {
     src: "/images/lifestyle/slate-detail.jpg",
-    alt: "A slate Full 'Tucky hoodie with sunglasses hung on the collar",
+    alt: "A slate Full ’Tucky hoodie with sunglasses hung on the collar",
     caption: "Shades on the collar, nowhere to be.",
     tags: [HOODIE],
   },
   {
     src: "/images/lifestyle/sage-hat-back.jpg",
-    alt: "A sage Full 'Tucky trucker hat worn backwards, leather patch showing",
+    alt: "A sage Full ’Tucky trucker hat worn backwards, leather patch showing",
     caption: "Worn backwards, patch out.",
     tags: [TRUCKER],
   },
 ];
 const STONE: Frame = {
   src: "/images/lifestyle/stone-detail.jpg",
-  alt: "The chest patch on a stone Full 'Tucky hoodie",
+  alt: "The chest patch on a stone Full ’Tucky hoodie",
   caption: "The patch, up close.",
   tags: [HOODIE],
 };
 
-// Not from the shoot, and the caption says so. One only: more reads as staged.
+// Not from the May shoot. One only: more reads as staged.
 const WORK: Frame = {
   src: "/images/lifestyle/work-railing.jpg",
-  alt: "A man in a stone Full 'Tucky hoodie and tool belt setting a stair railing",
-  caption: "Not from the shoot. Just a workday.",
+  alt: "A man in a stone Full ’Tucky hoodie and tool belt setting a stair railing",
+  caption: "A workday.",
   tags: [HOODIE],
 };
 
@@ -158,7 +158,7 @@ export default function Lookbook() {
       <section className="relative min-h-[78vh] flex flex-col overflow-hidden bg-[var(--espresso)]">
         <Image
           src="/images/hero-poster.jpg"
-          alt="Friends around a backyard fire in Full 'Tucky gear"
+          alt="Friends around a backyard fire in Full ’Tucky gear"
           fill
           priority
           sizes="100vw"
@@ -176,9 +176,9 @@ export default function Lookbook() {
           <div>
             <div className="accent text-[19px] text-[var(--cream)]">Kentucky, May 2026</div>
             <h1 className="text-[64px] md:text-[112px] leading-[0.88] text-[var(--cream)] mt-2">
-              THE FIRST
+              LIFE IN
               <br />
-              SHOOT
+              FULL&nbsp;’TUCKY.
             </h1>
           </div>
           <Seal size={132} spin className="hidden md:block shrink-0 opacity-90" />
@@ -187,8 +187,7 @@ export default function Lookbook() {
 
       <section className="px-8 md:px-14 py-16 md:py-20 max-w-3xl">
         <p className="text-[19px] md:text-[22px] leading-relaxed text-[var(--espresso)]">
-          Start downtown while the light is still good. End around a fire once it isn&apos;t.
-          One evening, a few friends, nobody hired who didn&apos;t already know each other.
+          Good company, familiar places, and no big production. Just us, around here.
         </p>
       </section>
 
@@ -217,7 +216,7 @@ export default function Lookbook() {
 
       <section className="px-8 md:px-14 pb-24 text-center">
         <Seal size={96} color="var(--espresso)" className="mx-auto" />
-        <h2 className="text-[40px] md:text-[52px] leading-[0.95] mt-6">Wear It Proud.</h2>
+        <h2 className="text-[40px] md:text-[52px] leading-[0.95] mt-6">WEAR WHERE YOU&rsquo;RE FROM.</h2>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href={STORE_LINKS.all} className="btn">
             Shop the Gear
