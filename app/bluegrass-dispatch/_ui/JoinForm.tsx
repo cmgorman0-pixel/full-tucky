@@ -35,7 +35,7 @@ export default function JoinForm({ next }: { next: string }) {
     setError("");
     try {
       const r = await act<{ needsProfile: boolean }>("verify", { email, code });
-      router.replace(r.needsProfile ? `/porch/me?welcome=1&next=${encodeURIComponent(next)}` : next);
+      router.replace(r.needsProfile ? `/bluegrass-dispatch/me?welcome=1&next=${encodeURIComponent(next)}` : next);
       router.refresh();
     } catch (err) {
       setError((err as Error).message);

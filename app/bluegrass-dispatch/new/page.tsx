@@ -8,13 +8,13 @@ import Closed from "../_ui/Closed";
 import Composer from "../_ui/Composer";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Start a Topic | The Porch", robots: { index: false } };
+export const metadata: Metadata = { title: "Start a Topic | The Bluegrass Dispatch", robots: { index: false } };
 
 export default async function NewTopic({ searchParams }: { searchParams: { c?: string } }) {
   if (!porchOpen()) return <Closed />;
   const me = await currentMember();
-  if (!me) redirect("/porch/join?next=/porch/new");
-  if (!profileDone(me)) redirect("/porch/me?welcome=1&next=/porch/new");
+  if (!me) redirect("/bluegrass-dispatch/join?next=/bluegrass-dispatch/new");
+  if (!profileDone(me)) redirect("/bluegrass-dispatch/me?welcome=1&next=/bluegrass-dispatch/new");
   return (
     <Shell me={me}>
       <div className="max-w-2xl">

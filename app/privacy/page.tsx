@@ -46,7 +46,7 @@ export default function Privacy() {
         and type of device. It doesn&apos;t use cookies, and we see totals, not who you are.
       </p>
       <p>
-        If you join The Porch, our community, we keep your email (to send your sign-in codes; it is
+        If you join the Bluegrass Dispatch, our community, we keep your email (to send your sign-in codes; it is
         never shown to anyone), the name, town, short bio and profile picture you choose to show, and
         what you post there, including photos. Photos are redrawn when you add them, which removes
         the hidden location details phones save in them. You can take down your own posts at any time,
@@ -82,7 +82,7 @@ export default function Privacy() {
       <p>
         This site does not use advertising or analytics cookies. Any cookies present are those
         strictly necessary for the site to function, such as the one that keeps you signed in to
-        The Porch.
+        the Bluegrass Dispatch.
       </p>
 
       <h2>How long we keep it</h2>

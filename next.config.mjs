@@ -42,6 +42,9 @@ const nextConfig = {
       to("/shop/:path*", STORE_PAGES.all),
       to("/returns", STORE_PAGES.returns),
       to("/shipping", STORE_PAGES.faq),
+      // The forum was built at /porch; it is the Dispatch now.
+      to("/porch", "/bluegrass-dispatch"),
+      to("/porch/:path*", "/bluegrass-dispatch/:path*"),
     ];
   },
 };

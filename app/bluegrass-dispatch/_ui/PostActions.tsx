@@ -55,7 +55,7 @@ export default function PostActions(p: Props) {
             type="button"
             className={btn}
             disabled={busy}
-            onClick={() => confirm("Take this down? It can't be put back.") && run("delete", { kind: p.kind, id: p.id }, "Taken down.", p.kind === "topic" ? "/porch" : undefined)}
+            onClick={() => confirm("Take this down? It can't be put back.") && run("delete", { kind: p.kind, id: p.id }, "Taken down.", p.kind === "topic" ? "/bluegrass-dispatch" : undefined)}
           >
             Take Down
           </button>
@@ -88,7 +88,7 @@ export default function PostActions(p: Props) {
             <input value={reason} maxLength={300} onChange={(e) => setReason(e.target.value)} className="w-full mt-1.5 px-3 py-2 text-[15px] border border-[var(--line)] bg-white" placeholder="Mean, spam, not true…" />
           </label>
           <div className="flex gap-3 mt-3">
-            <button type="button" disabled={busy} onClick={() => run("report", { kind: p.kind, id: p.id, reason }, "Thanks. Ben or Joe will take a look.")} className="btn !py-2.5 !px-4">
+            <button type="button" disabled={busy} onClick={() => run("report", { kind: p.kind, id: p.id, reason }, "Thanks. One of us will take a look.")} className="btn !py-2.5 !px-4">
               Send Report
             </button>
             <button type="button" onClick={() => setOpen("")} className="text-[13px] underline">

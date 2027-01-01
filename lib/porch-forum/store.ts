@@ -40,12 +40,12 @@ const AUTHOR = `json_build_object('handle', m.handle, 'name', m.name, 'town', m.
 
 export class PorchError extends Error {}
 
-/** The Full 'Tucky account that owns the weekly question. */
+/** The Full ’Tucky account that owns the weekly question. */
 async function teamMember(): Promise<string> {
   const sql = db();
   const [row] = await sql<{ id: string }[]>`
     insert into porch_members (handle, name, town, role, status, agreed_at)
-    values ('fulltucky', 'Full''Tucky', 'Kentucky', 'admin', 'trusted', now())
+    values ('fulltucky', 'Full ’Tucky', 'Kentucky', 'admin', 'trusted', now())
     on conflict (handle) do update set handle = excluded.handle
     returning id`;
   return row.id;

@@ -8,11 +8,11 @@ export function Byline({ author, at, big = false }: { author: Author; at: Date; 
   const team = author.handle === "fulltucky";
   return (
     <div className="flex items-center gap-3">
-      <Link href={`/porch/u/${author.handle}`} className="shrink-0">
+      <Link href={`/bluegrass-dispatch/u/${author.handle}`} className="shrink-0">
         <Avatar member={author} size={big ? 48 : 40} />
       </Link>
       <div className="min-w-0 leading-tight">
-        <Link href={`/porch/u/${author.handle}`} className="font-bold text-[15px] text-[var(--espresso)] hover:underline">
+        <Link href={`/bluegrass-dispatch/u/${author.handle}`} className="font-bold text-[15px] text-[var(--espresso)] hover:underline">
           {author.name}
         </Link>
         {!team && author.role !== "member" && (
@@ -56,7 +56,7 @@ export function Photos({ photos }: { photos: string[] }) {
 export function Waiting({ reason, mod }: { reason: string | null; mod: boolean }) {
   return (
     <div className="text-[13px] px-3 py-2 bg-[var(--amber)]/15 border-l-2 border-[var(--amber)] text-[var(--espresso)] mb-3">
-      {mod ? `Waiting for a look${reason ? `: ${reason}` : ""}.` : "Only you can see this until Ben or Joe have had a quick look."}
+      {mod ? `Waiting for a look${reason ? `: ${reason}` : ""}.` : "Only you can see this until one of us has had a quick look."}
     </div>
   );
 }

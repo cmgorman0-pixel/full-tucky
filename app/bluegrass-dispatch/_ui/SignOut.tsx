@@ -10,7 +10,7 @@ export default function SignOut() {
       type="button"
       onClick={async () => {
         await act("signout", {}).catch(() => {});
-        router.replace("/porch");
+        router.replace("/bluegrass-dispatch");
         router.refresh();
       }}
       className="text-[13px] underline text-[var(--espresso-2)]"
