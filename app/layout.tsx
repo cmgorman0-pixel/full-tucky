@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Bebas_Neue, Libre_Franklin, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import "./globals.css";
 
-const display = Bebas_Neue({
-  subsets: ["latin"],
+// Kept in the project (Google Fonts, Open Font License) so a build never
+// depends on what Google Fonts sends back.
+const display = localFont({
+  src: "./fonts/bebas-neue.woff2",
   weight: "400",
   variable: "--font-display",
 });
-const body = Libre_Franklin({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const body = localFont({
+  src: "./fonts/libre-franklin.woff2",
+  weight: "400 800",
   variable: "--font-body",
 });
 
-const accent = Playfair_Display({
-  subsets: ["latin"],
-  style: ["italic"],
-  weight: ["500"],
+const accent = localFont({
+  src: "./fonts/playfair-display-italic.woff2",
+  weight: "500",
+  style: "italic",
   variable: "--font-accent",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
